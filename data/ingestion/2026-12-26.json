@@ -1,27 +1,27 @@
 {
   "receipt_date": "2026-12-26",
   "schema_version": "us-cn-campus-ai-tracker-v1",
-  "payload_sha256": "1b916ce87e9c5046b585356e8387ff3e4e8da2c5bea42b867edc3fb1c6c2870c",
+  "payload_sha256": "cd1fb5203e9fcfbd44cbb6bcfcd569dad9a936cbe50b5dba9ed689b532e2165f",
   "payload": {
     "date": "2026-12-26",
-    "generated_at_bj": "2026-12-26T07:03:43+08:00",
+    "generated_at_bj": "2026-12-26T07:43:27+08:00",
     "schema_version": "us-cn-campus-ai-tracker-v1",
     "method": "stratified-public-api-plus-github-firstparty-v1",
-    "crawl_mode": "MOE 24365 Live Stratified Crawl (fast, 2,428 deduplicated postings)",
-    "cn_24365_postings": 2428,
-    "cn_24365_headcount": 31954,
+    "crawl_mode": "MOE 24365 Live Stratified Crawl (fast, 2,434 deduplicated postings)",
+    "cn_24365_postings": 2434,
+    "cn_24365_headcount": 31941,
     "cn_24365_soe_postings": 293,
-    "cn_24365_digital97_postings": 233,
-    "cn_24365_genai_postings": 22,
+    "cn_24365_digital97_postings": 241,
+    "cn_24365_genai_postings": 23,
     "cn_24365_median_pay_k": 6.5,
-    "cn_24365_masters_plus_share": 0.0787,
+    "cn_24365_masters_plus_share": 0.0789,
     "us_indeed_latest_date": "2026-12-04",
     "us_indeed_total_sa": 107.13,
     "us_indeed_q4_high_ai": 95.2,
     "us_indeed_q1_low_ai": 128.22,
     "us_indeed_ai_share_pct": 8.076,
     "source_hashes": {
-      "cn_24365_source_sha256": "91fd0bedb4a7652158b9f8655e9ced9489d495b45b88e4ef134ad74f510977d1",
+      "cn_24365_source_sha256": "5b41c3c0b8a2ce106bd3e673d507bb96dbeed97e763a1e9a35aef6640d519d85",
       "indeed_us_aggregate_sha256": "ead8d15efb4aed2e775d2e53114a3a9ac5b809c3711dbc08e2ea92947bf6fc0b",
       "indeed_us_sector_sha256": "c9dc8435caceae4b70e9348baa59ab80be4f5c15870f0518dd76ff4119ef8b95",
       "indeed_ai_share_sha256": "36b74436d77e8efbc4c86707c8834a295d3156bc4b93ce41ad33449d584194bc"
@@ -29,9 +29,9 @@
     "moe_live_probe": {
       "status": "LIVE_OK",
       "endpoint": "https://www.ncss.cn/student/jobs/jobslist/ajax/",
-      "latency_ms": 1594,
+      "latency_ms": 1486,
       "sample_count": 10,
-      "latest_observed_posting_ts": "2026-12-26 06:00:00+08:00",
+      "latest_observed_posting_ts": "2026-12-26 07:00:00+08:00",
       "sample_title": "中央纪委国家监委机关直属单位2027年度公开招聘工作人员公告"
     },
     "compliance": {

@@ -328,7 +328,7 @@
   </section>
 
   <footer>
-    <span>数据来源：教育部 24365 (ncss.cn) · Indeed Hiring Lab (GitHub) · 全国 73 所分层高校 .edu.cn 官方就业质量报告 (219 份) · Eloundou et al. (2024 Science)</span>
+    <span id="footer-src">数据来源：教育部 24365 (ncss.cn) · Indeed Hiring Lab (GitHub) · 全国分层高校 .edu.cn 官方就业质量报告 · Eloundou et al. (2024 Science)</span>
     <span id="footer-hash" class="mono"></span>
   </footer>
 </div>
@@ -658,7 +658,9 @@ const TIER_LABELS = {
   'Regional_Applied_Private': '民办应用型本科',
   'SinoForeign_Joint_Univ': '中外合作办学',
   'Vocational_Undergrad_Public': '公办职业本科',
-  'Vocational_College_Public': '公办高职高专'
+  'Vocational_Undergrad_Private': '民办职业本科',
+  'Vocational_College_Public': '公办高职高专',
+  'Vocational_College_Private': '民办高职高专'
 };
 
 function renderUni() {
@@ -769,6 +771,8 @@ async function init() {
     <span class="badge">全国 ${uniCount} 所高校 · ${(DATA.cn_uni_panel||[]).length} 份报告</span>
     <span class="badge mono">SHA-256: ${m.latest_receipt_sha256.slice(0,12)}…</span>
   `;
+  const repCount = (DATA.cn_uni_panel || []).length;
+  document.getElementById('footer-src').textContent = `数据来源：教育部 24365 (ncss.cn) · Indeed Hiring Lab (GitHub) · 全国 ${uniCount} 所分层高校 .edu.cn 官方就业质量报告 (${repCount} 份) · Eloundou et al. (2024 Science)`;
   document.getElementById('footer-hash').textContent = `Receipt SHA-256: ${m.latest_receipt_sha256}`;
 
   document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
@@ -797,7 +801,7 @@ async function init() {
     downloadCSV(`us_indeed_47sectors_${DATA.us_indeed.latest_date}.csv`, ['sector','ai_quartile','eloundou_beta','index_2022_11','index_latest','pct_change_post_chatgpt'], (window.__usRows||[]).map(r=>[r.sector,r.ai_quartile,r.eloundou_beta,r.index_2022_11,r.index_latest,r.pct_change_post_chatgpt]));
   });
   document.getElementById('btn-export-uni').addEventListener('click', () => {
-    downloadCSV(`cn_73uni_employment_panel_${m.report_date}.csv`, ['uni_name_cn','tier','province','year','graduates','dest_rate','further_study','ba_further_study','direct_emp','flexible_emp','soe_rate','it_rate','sha256','source_url'], (window.__uniRows||[]).map(r=>[r.uni_name_cn,r.uni_tier,r.province,r.cohort_year,r.total_graduates,r.dest_rate,r.further_study_rate,r.ba_further_study_rate,r.direct_emp_rate,r.flexible_emp_rate,r.soe_emp_rate,r.it_tech_ind_rate,r.sha256,r.source_url]));
+    downloadCSV(`cn_${uniCount}uni_employment_panel_${m.report_date}.csv`, ['uni_name_cn','tier','province','year','graduates','dest_rate','further_study','ba_further_study','direct_emp','flexible_emp','soe_rate','it_rate','sha256','source_url'], (window.__uniRows||[]).map(r=>[r.uni_name_cn,r.uni_tier,r.province,r.cohort_year,r.total_graduates,r.dest_rate,r.further_study_rate,r.ba_further_study_rate,r.direct_emp_rate,r.flexible_emp_rate,r.soe_emp_rate,r.it_tech_ind_rate,r.sha256,r.source_url]));
   });
   window.addEventListener('resize', renderActive);
   renderDual();

@@ -2,32 +2,34 @@
   "crawl_finished_at": "2026-12-25T14:58:01.988625+00:00",
   "elapsed_sec": 549.3,
   "seed_universities_probed": 184,
-  "total_verified_universities": 73,
-  "total_verified_school_years": 219,
+  "total_verified_universities": 150,
+  "total_verified_school_years": 379,
   "new_school_years_added": 178,
-  "provinces_covered": 19,
+  "provinces_covered": 27,
   "tier_breakdown": {
-    "211_DoubleFirstClass": 16,
+    "211_DoubleFirstClass": 22,
     "211_DoubleFirstClass_Eng": 2,
-    "985_DoubleFirstClass_A": 13,
+    "985_DoubleFirstClass_A": 18,
     "985_DoubleFirstClass_B": 2,
-    "DoubleFirstClass": 4,
-    "Provincial_Key_Public": 12,
-    "Regional_Applied_Private": 7,
-    "Regional_Applied_Public": 9,
+    "DoubleFirstClass": 9,
+    "Provincial_Key_Public": 32,
+    "Regional_Applied_Private": 14,
+    "Regional_Applied_Public": 26,
     "SinoForeign_Joint_Univ": 2,
-    "Vocational_College_Public": 5,
-    "Vocational_Undergrad_Public": 1
+    "Vocational_College_Private": 1,
+    "Vocational_College_Public": 17,
+    "Vocational_Undergrad_Private": 2,
+    "Vocational_Undergrad_Public": 3
   },
   "year_breakdown": {
-    "2018": 22,
-    "2019": 29,
-    "2020": 29,
-    "2021": 32,
-    "2022": 30,
-    "2023": 29,
-    "2024": 29,
-    "2025": 18,
+    "2018": 36,
+    "2019": 44,
+    "2020": 44,
+    "2021": 57,
+    "2022": 56,
+    "2023": 56,
+    "2024": 49,
+    "2025": 36,
     "2026": 1
   },
   "per_university_audit": [
@@ -3147,5 +3149,147 @@
         "ba_graduates": 4380
       }
     }
-  ]
+  ],
+  "wave3_deep_finished_at": "2026-12-25T23:30:35.183165+00:00",
+  "wave3_deep_elapsed_sec": 241.8,
+  "wave3_deep_probed": 456,
+  "wave3_deep_new_records_added": 40,
+  "mineru_scanned_queue_total": 12,
+  "wave4_direct_finished_at": "2026-12-25T23:18:11.482910+00:00",
+  "wave4_direct_elapsed_sec": 79.3,
+  "wave4_direct_probed": 69,
+  "wave4_direct_new_records_added": 13,
+  "mineru_ocr_finished_at": "2026-12-25T23:38:47.563774+00:00",
+  "mineru_ocr_elapsed_sec": 4.7,
+  "mineru_ocr_attempted": 12,
+  "mineru_ocr_added_records": 4,
+  "mineru_ocr_new_universities": [
+    "哈尔滨理工大学"
+  ],
+  "mineru_ocr_details": [
+    {
+      "uni_name_cn": "北京大学",
+      "sha256": "7a0f3dc6a1fe",
+      "status": "OCR_OK_NO_METRICS",
+      "md_chars": 8251,
+      "evidence": null
+    },
+    {
+      "uni_name_cn": "甘肃医学院",
+      "sha256": "021cc0612c00",
+      "status": "OCR_OK_NO_METRICS",
+      "md_chars": 57978,
+      "evidence": null
+    },
+    {
+      "uni_name_cn": "北京化工大学",
+      "sha256": "d73c500a2948",
+      "status": "EXTRACTED_VIA_MINERU",
+      "md_chars": 32225,
+      "evidence": {
+        "ba_graduates": "6332人。从学历结构来看，本科毕业生3761人，占毕业生总数的59.40%，硕士毕",
+        "ma_graduates": "占毕业生总数的59.40%，硕士毕业生2287人，占36.12%，博士毕业生284人",
+        "phd_graduates": "2287人，占36.12%，博士毕业生284人，占4.49%；从性别来看，男生37",
+        "dest_rate": "实情况截至2025年8月31日，2025届毕业生毕业去向落实率为91.22%。其中，就业3611人，占57.",
+        "it_tech_ind_rate": "究和技术服务业（16.98%）和信息传输、软件和信息技术服务业（9.95%）。 ![Image block]"
+      }
+    },
+    {
+      "uni_name_cn": "北京化工大学",
+      "sha256": "c1e4a11f8ffd",
+      "status": "EXTRACTED_VIA_MINERU",
+      "md_chars": 43856,
+      "evidence": {
+        "ba_graduates": "6199人。从学历结构来看，本科毕业生3722人，占毕业生总数的 $60.04\\%$",
+        "ma_graduates": "数的 $60.04\\%$ ，硕士毕业生2212人，占 $35.68\\%$ ，博士毕业",
+        "phd_graduates": "，占 $35.68\\%$ ，博士毕业生265人，占 $4.27\\%$ ；从性别来看",
+        "dest_rate": "实情况截至2024年8月31日，2024届毕业生毕业去向落实率为92.56%。就业3457人，占55.77%",
+        "it_tech_ind_rate": "究和技术服务业（14.35%）和信息传输、软件和信息技术服务业（10.66%）。 科学研究和技术服务业14.3"
+      }
+    },
+    {
+      "uni_name_cn": "哈尔滨理工大学",
+      "sha256": "5a3125ef5ebe",
+      "status": "EXTRACTED_VIA_MINERU",
+      "md_chars": 68388,
+      "evidence": {
+        "ba_graduates": "全校毕业生8315人。其中，本科毕业生7132人（校本部5100人，荣成学院2032",
+        "it_tech_ind_rate": "通信、家电等）（20.81%）、信息传输/软件和信息技术服务业（12.47%）、建筑业（10.53%）。 !["
+      }
+    },
+    {
+      "uni_name_cn": "华中科技大学",
+      "sha256": "599ed5399205",
+      "status": "EXTRACTED_VIA_MINERU",
+      "md_chars": 16627,
+      "evidence": {
+        "total_graduates": "2021年12月15日，我校2021届毕业生总人数为14740人，已落实毕业去向13944人，占毕业",
+        "ba_graduates": "届毕业生共14740人，其中本科毕业生6764人，硕士毕业生6659人，博士毕业生1",
+        "ma_graduates": "，其中本科毕业生6764人，硕士毕业生6659人，博士毕业生1317人。工科类842",
+        "phd_graduates": "4人，硕士毕业生6659人，博士毕业生1317人。工科类8425人，占总人数的57."
+      }
+    },
+    {
+      "uni_name_cn": "对外经济贸易大学",
+      "sha256": "7920e54dac24",
+      "status": "EXTRACTED_VIA_MINERU",
+      "md_chars": 64976,
+      "evidence": {
+        "ba_graduates": "占就业总人数57.64% ·本科生336人，占本科生就业总人数52.34% ·",
+        "dest_rate": "至2022年8月31日我校毕业生总体毕业去向落实率为96.08% } 本科生35.19% 16."
+      }
+    },
+    {
+      "uni_name_cn": "上海第二工业大学",
+      "sha256": "7755cac874da",
+      "status": "EXTRACTED_VIA_MINERU",
+      "md_chars": 6006,
+      "evidence": {
+        "total_graduates": ") 总体落实率98.19% 毕业生总数3694人研究生307人、本科生2819人、专",
+        "ba_graduates": "94人（其中研究生307人、本科生2819人、专科高职568人）。数据截止至8月",
+        "dest_rate": "校毕业去向落实人数为3627人，初次毕业去向落实率为98.19%。我校研究生毕业去向落实率为95",
+        "ba_further_study_rate": "国人民大学、华东师范大学等。其中本科毕业生深造率为11.49%。 <!-- page 5 of",
+        "further_study_rate": "、华东师范大学等。其中本科毕业生深造率为11.49%。 <!-- page 5 of"
+      }
+    },
+    {
+      "uni_name_cn": "焦作工贸职业学院",
+      "sha256": "5131359929fc",
+      "status": "OCR_OK_NO_METRICS",
+      "md_chars": 9934,
+      "evidence": null
+    },
+    {
+      "uni_name_cn": "对外经济贸易大学",
+      "sha256": "5c1d70551995",
+      "status": "EXTRACTED_VIA_MINERU",
+      "md_chars": 67713,
+      "evidence": {
+        "total_graduates": "s 毕业生人数4,297. 我校2021届毕业生共4297人。按学历统计，本科生1967人，硕士",
+        "ba_graduates": "生共4297人。按学历统计，本科生1967人，硕士生2182人，博士生148人。",
+        "ma_graduates": "学历统计，本科生1967人，硕士生2182人，博士生148人。按性别统计，男生1",
+        "phd_graduates": "967人，硕士生2182人，博士生148人。按性别统计，男生1258人，女生3"
+      }
+    },
+    {
+      "uni_name_cn": "南京林业大学",
+      "sha256": "f1049ebfd60f",
+      "status": "EXTRACTED_VIA_MINERU",
+      "md_chars": 46373,
+      "evidence": {
+        "total_graduates": "业生基本情况一毕业生规模我校2019届毕业生总数为7902人，其中研究生1263人，本科生663",
+        "ba_graduates": "2人，其中研究生1263人，本科生6639人，公办本科生4108人，民办本科生（"
+      }
+    },
+    {
+      "uni_name_cn": "山东财经大学",
+      "sha256": "44529625266f",
+      "status": "OCR_OK_NO_METRICS",
+      "md_chars": 83942,
+      "evidence": null
+    }
+  ],
+  "final_audit_finished_at": "2026-12-25T23:43:04.943871+00:00",
+  "mineru_ocr_total_reports": 10,
+  "mineru_ocr_total_universities": 8
 }

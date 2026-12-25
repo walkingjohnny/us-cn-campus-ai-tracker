@@ -1,0 +1,134 @@
+[
+  {
+    "uni_name_cn": "华中科技大学",
+    "uni_tier": "985_DoubleFirstClass_A",
+    "province": "湖北省",
+    "guessed_year": 2021,
+    "title": "华中科技大学2021年毕业生就业质量年度报告.pdf",
+    "source_url": "https://job.hust.edu.cn/common/downloadFile?fileName=FQohr1vI4255QSPHacF8nt2SU1xjJDiMHc1xr4rOJq6G%2BFrHCFOZo9YIxRRW7lNt",
+    "sha256": "599ed53992058efe489886ac8230c05c0d4d86c66165a62fbc5025c002a78981",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/华中科技大学_2021_599ed539.pdf",
+    "bytes": 2614617
+  },
+  {
+    "uni_name_cn": "哈尔滨理工大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "黑龙江省",
+    "guessed_year": 2021,
+    "title": "（33）-哈尔滨理工大学2021年毕业生就业质量年度报告.pdf",
+    "source_url": "https://xxgk.hrbust.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1500567112&wbfileid=5096945",
+    "sha256": "5a3125ef5ebe05c452d61dba22b078353e05867ce7c8bd5e809ab72cddc9dc3d",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/哈尔滨理工大学_2021_5a3125ef.pdf",
+    "bytes": 3077837
+  },
+  {
+    "uni_name_cn": "南京林业大学",
+    "uni_tier": "DoubleFirstClass",
+    "province": "江苏省",
+    "guessed_year": 2019,
+    "title": "南京林业大学2019年毕业生就业质量年度报告（10-09）",
+    "source_url": "http://xxgk.njfu.edu.cn/bcms/DFS//file/2020/12/21/20201221171932843vydx7j.pdf",
+    "sha256": "f1049ebfd60f274e3604b4242bd7993399147915a41c0096d8f1a30e24f37900",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/南京林业大学_2019_f1049ebf.pdf",
+    "bytes": 9769483
+  },
+  {
+    "uni_name_cn": "上海第二工业大学",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "上海市",
+    "guessed_year": 2025,
+    "title": "上海第二工业大学2025届毕业生就业质量报告.pdf",
+    "source_url": "https://xxgk.sspu.edu.cn/_upload/article/files/26/fa/33c8d8bc4583a1f38de0a4553738/2c3ea6b8-f918-4494-9ecf-6a829e547305.pdf",
+    "sha256": "7755cac874dac457f8caa3bae440f4d9a49bcc5cb8b382c69aa1b7166df921e9",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/上海第二工业大学_2025_7755cac8.pdf",
+    "bytes": 4028673
+  },
+  {
+    "uni_name_cn": "山东财经大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "山东省",
+    "guessed_year": null,
+    "title": "virtual_attach_file.vsb",
+    "source_url": "https://xxgk.sdufe.edu.cn/virtual_attach_file.vsb?afc=-L4nWfnN-ZU4vDMHlL8M4NPL7M7UmWg2U4MRU4MkMz7DL4G0gihFp2hmCIa0UYyDM1hVM1ysUmGDnRTfnzlsnlC4L8UYUmCiU4Nsol7aL8rFozlbL7CYMNQFLmC4LmGZMYbaQ2Ceo4Oe_dAjqYhXptQ0g47PM4U0LmGPLSbw62L8c&oid=1239297722&tid=1174&nid=2011&e=.pdf",
+    "sha256": "44529625266fd9c2eaf608010b2c4ef6662d4fb0eff91942a55210db9218dd71",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/山东财经大学_unk_0a9a0d55.pdf",
+    "bytes": 40050823
+  },
+  {
+    "uni_name_cn": "北京化工大学",
+    "uni_tier": "211_DoubleFirstClass",
+    "province": "北京市",
+    "guessed_year": 2025,
+    "title": "adea242d-5e5c-41af-9ec1-282d5b86c7f8.pdf",
+    "source_url": "https://xxgk.buct.edu.cn/_upload/article/files/ad/b5/b2b44d2442299fc8ca3e33bbbc3f/adea242d-5e5c-41af-9ec1-282d5b86c7f8.pdf",
+    "sha256": "d73c500a2948e48e693353ce55729f3f6536c01c895a5020ae44de2fda7265af",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/北京化工大学_2025_7554d135.pdf",
+    "bytes": 62850896
+  },
+  {
+    "uni_name_cn": "北京化工大学",
+    "uni_tier": "211_DoubleFirstClass",
+    "province": "北京市",
+    "guessed_year": 2024,
+    "title": "78d33083-0487-4c9d-84d4-c6a9b3eb7994.pdf",
+    "source_url": "https://xxgk.buct.edu.cn/_upload/article/files/c5/fe/a922b2444b73a146776c3b04d42d/78d33083-0487-4c9d-84d4-c6a9b3eb7994.pdf",
+    "sha256": "c1e4a11f8ffdae64b7a9451e0d1536d5b9791fb21399c8b8980c447aa68df97b",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/北京化工大学_2024_c1e4a11f.pdf",
+    "bytes": 9916681
+  },
+  {
+    "uni_name_cn": "对外经济贸易大学",
+    "uni_tier": "211_DoubleFirstClass",
+    "province": "北京市",
+    "guessed_year": 2022,
+    "title": "对外经济贸易大学2022年毕业生就业质量报告",
+    "source_url": "https://aeo.uibe.edu.cn/uploadfile/zjc_v3/front/default/upload_file_66364.pdf",
+    "sha256": "7920e54dac24c5adca8befd281302e4d9dacde943f66eae58a53588e0c76bb13",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/对外经济贸易大学_2022_75b52d07.pdf",
+    "bytes": 101388250
+  },
+  {
+    "uni_name_cn": "对外经济贸易大学",
+    "uni_tier": "211_DoubleFirstClass",
+    "province": "北京市",
+    "guessed_year": 2021,
+    "title": "对外经济贸易大学2021年毕业生就业质量报告",
+    "source_url": "https://aeo.uibe.edu.cn/uploadfile/zjc_v3/front/default/upload_file_62682.pdf",
+    "sha256": "5c1d70551995b80ddc76456f1146ee760bf604a882e44f391e2485d7856e6556",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/对外经济贸易大学_2021_9aa0f163.pdf",
+    "bytes": 132687479
+  },
+  {
+    "uni_name_cn": "焦作工贸职业学院",
+    "uni_tier": "Vocational_College_Private",
+    "province": "河南省",
+    "guessed_year": 2024,
+    "title": "03ba987e-ee0b-49f2-a95b-9a3f4a3f054e.pdf",
+    "source_url": "https://www.jzcit.edu.cn/_upload/article/files/6d/f1/636db9f34f27811523569f5b102b/03ba987e-ee0b-49f2-a95b-9a3f4a3f054e.pdf",
+    "sha256": "5131359929fcf64a618e6346ccbc390144ad4a72126eface74a4d2de7156245d",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/焦作工贸职业学院_2024_51313599.pdf",
+    "bytes": 8973542
+  },
+  {
+    "uni_name_cn": "北京大学",
+    "uni_tier": "985_DoubleFirstClass_A",
+    "province": "北京市",
+    "guessed_year": null,
+    "title": "%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%AD%A62023%E5%B9%B4%E6%AF%95%E4%B8%9A%E7%94%9F%E5%B0%B1%E4%B8%9A%E8%B4%A8%E9%87%8F%E5%B9%B",
+    "source_url": "https://scc.pku.edu.cn/userfiles/ff80808158467de901584bc7b814030d/files/cms/article/attachment/2024/10/%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%AD%A62023%E5%B9%B4%E6%AF%95%E4%B8%9A%E7%94%9F%E5%B0%B1%E4%B8%9A%E8%B4%A8%E9%87%8F%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A.pdf",
+    "sha256": "7a0f3dc6a1fee69decea8ef75f3530f7386d9dc8c40ec192d837264ce2d0feb6",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/北京大学_unk_7a0f3dc6.pdf",
+    "bytes": 22751121
+  },
+  {
+    "uni_name_cn": "甘肃医学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "甘肃省",
+    "guessed_year": 2022,
+    "title": "virtual_attach_file.vsb",
+    "source_url": "https://www.gsmc.edu.cn/virtual_attach_file.vsb?afc=zL47laU4vanm74MrmLPMmWknN-4L4LIaMRNZUlCaUlUPLmN0gihFp2hmCIa0nSyZMYy4n1hfUm7DM8l4nmMfM4LZM8CsM4n2nRf2MlUDLNVFnm9PnR-sM7nFnRW7M7rVgjfNQmOeo4x/_5AZgDTJQty0LzG4MYyYozNZgtA8pU5cc&oid=1471598838&tid=1037&nid=2998&e=.pdf",
+    "sha256": "021cc0612c00870b310dfe3b723611bb75d74e96c4536b65ed5a11dada69c742",
+    "local_path": "/home/antigravity/workspace/us_cn_campus_ai_tracker/data/cn_uni_scanned/甘肃医学院_2022_021cc061.pdf",
+    "bytes": 13817070
+  }
+]

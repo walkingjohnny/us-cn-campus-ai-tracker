@@ -8,12 +8,13 @@
 | :--- | :--- | :--- | :--- |
 | **中国校招需求侧** | 教育部 24365 国家大学生就业服务平台公开接口 (`ncss.cn`) | 每日自动分层采集 (`00:30` 北京时间) | 29 职业大类 × 7 类企业所有制（含国聘央国企）× 5 级学历门槛 × 33 省 × 人社部 97 数字职业 × GenAI 显性岗位 × 月薪分位数 × Eloundou AI 暴露度 |
 | **美国高频招聘侧** | Indeed Hiring Lab 官方 GitHub 仓库 (`hiring-lab/job_postings_tracker` & `ai-tracker`) | 每日自动拉取官方 CSV | 全美总岗位/新发岗位 SA 指数（2020 至今）× 47 行业按 Eloundou AI 暴露度四分位（Q4 高 AI vs Q1 低 AI 极化剪刀差）× 美国/全球 AI 岗位占比 |
-| **中国高校就业基准** | 全国多层次高校 `.edu.cn` 官网就业质量年度报告（2018–2026，持续扩容至 73→150+ 所） | 年度/季度归档校验 + MinerU OCR | 去向落实率、本科深造率、直接就业率、灵活就业率、国企/IT 行业去向（附原始 PDF SHA-256 哈希与直链） |
+| **中国高校就业基准** | 全国多层次高校 `.edu.cn` 官网就业质量年度报告（2018–2026，已验证 **150 所高校 / 379 份报告 / 27 省**） | 年度/季度归档校验 + MinerU 4.5.3 OCR | 去向落实率、本科深造率、直接就业率、灵活就业率、国企/IT 行业去向（含 20 所 985、24 所 211、9 所双一流、32 所省属重点、40 所地方应用型、23 所职业本科/高职高专、2 所中外合办，100% 附原始 PDF SHA-256 哈希与直链） |
 
 ## 2. 自动化流水线与 SHA-256 审计链
 
 - **每日 `00:30`（北京时间）**：`.github/workflows/update-tracker.yml` 自动运行 `scripts/collect_daily_snapshot.py`，采集最新一手数据，校验非负与模式完整性，写入 `data/ingestion/YYYY-MM-DD.json`（含 `payload_sha256` 哈希指纹），合并更新 `data/tracker-data.json` 并自动提交推送至 GitHub Pages。
 - **每日 `03:17`（北京时间）**：自动执行 `--check-freshness` 只读核验，若昨日回执缺失或哈希不匹配则立即报错告警。
+- **扫描版 PDF 解析（MinerU 4.5.3）**：针对无文本层的高校官方扫描版 PDF，`scripts/mineru_ocr_scanned_pdfs.py` 自动切片并调用 MinerU 4.5.3 OCR 还原表格与关键统计指标（已解锁华中科技大学、北京化工大学、对外经济贸易大学、南京林业大学、哈尔滨理工大学、山东财经大学、上海第二工业大学、甘肃医学院等 8 所高校 10 份扫描版报告）。
 
 ## 3. 在线访问与 GitHub Actions 触发
 
@@ -32,4 +33,7 @@ python3 scripts/collect_daily_snapshot.py --mode full
 
 # 执行只读新鲜度与 SHA-256 完整性校验
 python3 scripts/collect_daily_snapshot.py --check-freshness
+
+# 运行高校就业质量面板异常值与逐字审计
+python3 scripts/audit_cn_uni_panel.py
 ```
