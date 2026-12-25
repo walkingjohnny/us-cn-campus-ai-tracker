@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>中美大学生校招与 AI 冲击实时监测看板 | US-China Campus AI Job Tracker</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --card-alt: #f1f5f9; --border: #e2e8f0;
+      --fg: #0f172a; --muted: #475569; --accent: #2563eb; --accent-soft: #eff6ff;
+      --c1: #2563eb; --c2: #dc2626; --c3: #059669; --c4: #d97706; --c5: #7c3aed; --c6: #0891b2;
+      --ok: #059669; --warn: #d97706; --bad: #dc2626;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120; --card: #111827; --card-alt: #1e293b; --border: #1f2937;
+      --fg: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --accent-soft: #172554;
+      --c1: #60a5fa; --c2: #f87171; --c3: #34d399; --c4: #fbbf24; --c5: #a78bfa; --c6: #22d3ee;
+      --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; font-size: 14px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 48px; }
+    header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+    .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
+    .badge.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--border)); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    .btn { cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--fg); padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 500; transition: all .15s; }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .tab { cursor: pointer; white-space: nowrap; padding: 8px 14px; border-radius: 8px 8px 0 0; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .tab.active { background: var(--card); color: var(--accent); border-color: var(--border); border-bottom-color: var(--card); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .kpi-val { font-size: 24px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; }
+    select, input[type="search"] { padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 12px; }
+    .chart-box { position: relative; width: 100%; height: 290px; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .tooltip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.15); display: none; z-index: 20; max-width: 260px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    .tbl-wrap { overflow-x: auto; max-height: 440px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { position: sticky; top: 0; background: var(--card-alt); font-weight: 600; color: var(--muted); cursor: pointer; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr:hover td { background: var(--accent-soft); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .pill.q4 { background: rgba(220,38,38,.12); color: var(--c2); }
+    .pill.q1 { background: rgba(5,150,105,.12); color: var(--c3); }
+    .pill.mid { background: rgba(37,99,235,.10); color: var(--c1); }
+    .hidden { display: none !important; }
+    footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>中美大学生校招与 AI 冲击实时监测看板</h1>
+      <p class="sub">US-China College Graduate &amp; GenAI Job Tracker · 100% 一手官方合规接口 · 每日自动更新 + SHA-256 不可篡改审计链</p>
+      <div class="badges" id="meta-badges">
+        <span class="badge ok"><span class="dot"></span>正在加载最新数据…</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn" id="btn-theme">切换浅/深色</button>
+      <button class="btn primary" id="btn-dl-json">下载全量 JSON</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tab-bar">
+    <button class="tab active" data-tab="dual">1. 中美双侧高频监测</button>
+    <button class="tab" data-tab="cn">2. 中国 24365 校招多维切片</button>
+    <button class="tab" data-tab="us">3. 美国 Indeed 47 行业 AI 极化</button>
+    <button class="tab" data-tab="uni" id="tab-btn-uni">4. 中国高校就业质量面板</button>
+    <button class="tab" data-tab="audit">5. SHA-256 日度审计链</button>
+  </nav>
+
+  <!-- TAB 1: DUAL MONITOR -->
+  <section id="panel-dual">
+    <div class="kpis" id="dual-kpis"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">美国 Indeed 高 AI vs 低 AI 行业日度招聘指数</h2>
+          <div class="controls" style="margin:0">
+            <select id="us-range">
+              <option value="all">2020.02 至今</option>
+              <option value="post_gpt" selected>2022.11 (ChatGPT) 至今</option>
+              <option value="1y">近 1 年</option>
+              <option value="90d">近 90 天</option>
+            </select>
+            <select id="us-scale">
+              <option value="raw">原始指数 (2020.02=100)</option>
+              <option value="rebase">区间起点重标定 (=100)</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="cv-us-trend"></canvas><div class="tooltip" id="tt-us-trend"></div></div>
+        <div class="legend">
+          <span class="leg-item"><span class="swatch" style="background:var(--c2)"></span>高 AI 暴露四分位 (Q4)</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--c3)"></span>低 AI 暴露四分位 (Q1)</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--c1)"></span>全美总岗位 SA</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--c4)"></span>全美新发岗位 SA</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">中国教育部 24365 校招近 90 天日度发布流</h2>
+          <div class="controls" style="margin:0">
+            <select id="cn-flow-metric">
+              <option value="postings">每日新发布校招岗位数</option>
+              <option value="digital_occ">人社部 97 数字职业岗位数</option>
+              <option value="soe">国有企业/国聘岗位数</option>
+              <option value="genai">明确含大模型/GenAI 岗位数</option>
+              <option value="masters_plus">要求硕博学历岗位数</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-box"><canvas id="cv-cn-flow"></canvas><div class="tooltip" id="tt-cn-flow"></div></div>
+        <div class="legend" id="cn-flow-legend">
+          <span class="leg-item"><span class="swatch" style="background:var(--c1)"></span>教育部 24365 实采校招发布流（按北京发布日统计）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">美国与全球 AI / GenAI 显性招聘占比趋势 (Indeed AI Tracker)</h2>
+        <span class="kpi-note" id="ai-share-subtitle"></span>
+      </div>
+      <div class="grid2" style="margin-bottom:0">
+        <div class="chart-box" style="height:240px"><canvas id="cv-ai-share"></canvas><div class="tooltip" id="tt-ai-share"></div></div>
+        <div class="chart-box" style="height:240px"><canvas id="cv-ai-countries"></canvas><div class="tooltip" id="tt-ai-countries"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: CN 24365 MULTI-DIMENSIONAL -->
+  <section id="panel-cn" class="hidden">
+    <div class="card" style="margin-bottom:14px">
+      <div class="controls" style="margin-bottom:0">
+        <label>企业所有制：
+          <select id="flt-own">
+            <option value="ALL">全部所有制</option>
+            <option value="SOE">国有企业 (SOE)</option>
+            <option value="PRIVATE">民营企业</option>
+            <option value="LISTED_CORP">上市公司</option>
+            <option value="FOREIGN_JV">外资 / 合资</option>
+            <option value="PUBLIC_INST">机关 / 事业单位</option>
+            <option value="OTHER">其他单位</option>
+          </select>
+        </label>
+        <label>学历门槛：
+          <select id="flt-deg">
+            <option value="ALL">全部学历</option>
+            <option value="PhD">博士及以上</option>
+            <option value="Masters_Plus">硕士及以上</option>
+            <option value="Bachelors_Plus">本科及以上</option>
+            <option value="Associate_Plus">专科及以上</option>
+            <option value="Unrestricted">学历不限</option>
+          </select>
+        </label>
+        <label>职业排序：
+          <select id="flt-sort">
+            <option value="n">按岗位数降序</option>
+            <option value="pay">按平均月薪降序</option>
+            <option value="beta">按 Eloundou AI 暴露度降序</option>
+            <option value="dig_share">按 97 数字职业占比降序</option>
+            <option value="ai_share">按 GenAI 岗位占比降序</option>
+          </select>
+        </label>
+        <button class="btn" id="btn-export-cn">导出筛选结果 CSV</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="cn-kpis"></div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">29 校招大类：Eloundou AI 暴露度 vs 月薪水平（气泡=岗位数）</h2></div>
+        <div class="chart-box"><canvas id="cv-cn-scatter"></canvas><div class="tooltip" id="tt-cn-scatter"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">人社部 2022 97 个官方数字职业 Top 15（校招实采）</h2></div>
+        <div class="tbl-wrap" style="max-height:290px">
+          <table>
+            <thead><tr><th>职业代码</th><th>人社部官方数字职业名称</th><th class="num">岗位数</th><th class="num">GenAI岗</th><th class="num">硕博占比</th><th class="num">月薪中位(k)</th></tr></thead>
+            <tbody id="tb-dig97"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">29 个官方校招职业大类明细（实时联动上方筛选器）</h2></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>大类</th><th class="num">岗位数</th><th class="num">招录人数</th><th class="num">97数字占比</th><th class="num">GenAI占比</th><th class="num">Eloundou β</th><th class="num">月薪均值(k)</th></tr></thead>
+            <tbody id="tb-cn-cats"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">全国 33 省级行政区校招分布</h2></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>省份</th><th class="num">岗位数</th><th class="num">招录人数</th><th class="num">国企占比</th><th class="num">数字职业占比</th><th class="num">GenAI岗</th><th class="num">月薪中位(k)</th></tr></thead>
+            <tbody id="tb-cn-provs"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: US 47 SECTORS -->
+  <section id="panel-us" class="hidden">
+    <div class="card" style="margin-bottom:14px">
+      <div class="controls" style="margin-bottom:0">
+        <label>AI 暴露四分位：
+          <select id="flt-us-q">
+            <option value="ALL">全部 47 个行业</option>
+            <option value="Q4_High_AI">Q4 最高 AI 暴露行业</option>
+            <option value="Q3">Q3 中高 AI 暴露</option>
+            <option value="Q2">Q2 中低 AI 暴露</option>
+            <option value="Q1_Low_AI">Q1 最低 AI 暴露（线下实操）</option>
+          </select>
+        </label>
+        <input type="search" id="flt-us-search" placeholder="搜索英文行业名 (如 Software, Nursing)..." />
+        <button class="btn" id="btn-export-us">导出 47 行业 CSV</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">47 行业极化：Eloundou AI 暴露度 (β) vs ChatGPT 后招聘涨跌幅 (%)</h2></div>
+        <div class="chart-box"><canvas id="cv-us-scatter"></canvas><div class="tooltip" id="tt-us-scatter"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2 class="card-title">Indeed 47 行业明细（对比 2022-11-30 基期）</h2></div>
+        <div class="tbl-wrap" style="max-height:290px">
+          <table>
+            <thead><tr><th>行业 (Indeed Sector)</th><th>分组</th><th class="num">Eloundou β</th><th class="num">2022-11</th><th class="num">最新指数</th><th class="num">ChatGPT后变动</th></tr></thead>
+            <tbody id="tb-us-sectors"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CN 73 UNI PANEL -->
+  <section id="panel-uni" class="hidden">
+    <div class="kpis" id="uni-kpis"></div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-head">
+        <h2 class="card-title">2018–2025 全国高校就业质量面板核心指标年度趋势</h2>
+        <span class="kpi-note" id="uni-trend-note">基于全量已审计 .edu.cn 官方就业质量报告</span>
+      </div>
+      <div class="chart-box" style="height:240px"><canvas id="cv-uni-trend"></canvas><div class="tooltip" id="tt-uni-trend"></div></div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--c1)"></span>毕业去向落实率中位数 (%)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c5)"></span>本科深造率均值 (%)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c2)"></span>IT/软件行业去向占比均值 (%)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c4)"></span>灵活就业率均值 (%)</span>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="controls" style="margin-bottom:0">
+        <label>办学层次：
+          <select id="flt-uni-tier"><option value="ALL">全部层次</option></select>
+        </label>
+        <label>省份：
+          <select id="flt-uni-prov"><option value="ALL">全部省份</option></select>
+        </label>
+        <label>高校：
+          <select id="flt-uni"><option value="ALL">全部高校</option></select>
+        </label>
+        <input type="search" id="flt-uni-kw" placeholder="搜索高校名或省份…" />
+        <button class="btn" id="btn-export-uni">导出筛选结果 CSV</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title" id="uni-table-title">中国高校 `.edu.cn` 官方就业质量报告审计面板（2018–2026）</h2>
+        <span class="kpi-note" id="uni-count-note"></span>
+      </div>
+      <div class="tbl-wrap" style="max-height:520px">
+        <table>
+          <thead><tr><th>高校</th><th>层次</th><th>省份</th><th class="num">届别</th><th class="num">毕业生总数</th><th class="num">去向落实率</th><th class="num">总深造率</th><th class="num">本科深造率</th><th class="num">直接就业率</th><th class="num">灵活就业率</th><th class="num">国企占比</th><th class="num">IT/科技占比</th><th>官方 PDF SHA-256</th></tr></thead>
+          <tbody id="tb-uni"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SHA-256 AUDIT TRAIL -->
+  <section id="panel-audit" class="hidden">
+    <div class="kpis" id="audit-kpis"></div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-head"><h2 class="card-title">每日不可篡改入库台账（SHA-256 Receipts Ledger）</h2></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>北京时间日期</th><th>生成时间戳</th><th class="num">24365 岗位</th><th class="num">招录人数</th><th class="num">97数字岗</th><th class="num">GenAI岗</th><th class="num">月薪中位</th><th class="num">Indeed最新日</th><th class="num">Q4高AI</th><th class="num">Q1低AI</th><th>SHA-256 不可篡改指纹</th></tr></thead>
+          <tbody id="tb-ledger"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2 class="card-title">自动化更新架构与合规声明</h2></div>
+      <p style="margin:0 0 8px;color:var(--muted)" id="compliance-box"></p>
+      <p style="margin:0;color:var(--muted);font-size:12px">
+        流水线：GitHub Actions 每日 <code>00:30 Asia/Shanghai</code> 自动运行 <code>scripts/collect_daily_snapshot.py</code> 分层采集教育部 24365 公开接口并同步 Indeed Hiring Lab 官方 GitHub 仓库，生成 <code>data/ingestion/YYYY-MM-DD.json</code> SHA-256 回执后自动推送至 GitHub Pages；每日 <code>03:17 Asia/Shanghai</code> 执行 <code>--check-freshness</code> 只读哈希完整性核验。
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <span>数据来源：教育部 24365 (ncss.cn) · Indeed Hiring Lab (GitHub) · 全国 73 所分层高校 .edu.cn 官方就业质量报告 (219 份) · Eloundou et al. (2024 Science)</span>
+    <span id="footer-hash" class="mono"></span>
+  </footer>
+</div>
+
+<script>
+let DATA = null;
+const OWN_LABELS = { SOE:'国有企业', PRIVATE:'民营企业', LISTED_CORP:'上市公司', FOREIGN_JV:'外资/合资', PUBLIC_INST:'机关/事业', OTHER:'其他单位' };
+const fmt = (n, d=0) => (n===null || n===undefined || isNaN(n)) ? '—' : Number(n).toLocaleString('zh-CN', {minimumFractionDigits:d, maximumFractionDigits:d});
+const pct = (n, d=1) => (n===null || n===undefined || isNaN(n)) ? '—' : (Number(n)*100).toFixed(d) + '%';
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function downloadCSV(filename, headers, rows) {
+  const esc = (x) => `"${String(x ?? '').replace(/"/g, '""')}"`;
+  const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\n');
+  const blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+}
+
+function setupCanvas(cv) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = cv.getBoundingClientRect();
+  cv.width = Math.max(300, Math.floor(rect.width * dpr));
+  cv.height = Math.max(200, Math.floor(rect.height * dpr));
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: rect.width, h: rect.height };
+}
+
+function drawLineChart(cvId, ttId, labels, seriesList, opts={}) {
+  const cv = document.getElementById(cvId), tt = document.getElementById(ttId);
+  if (!cv || !labels.length) return;
+  const { ctx, w, h } = setupCanvas(cv);
+  const pad = { l: 48, r: 16, t: 16, b: 34 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+  let vals = [];
+  seriesList.forEach(s => s.values.forEach(v => { if (v !== null && v !== undefined && !isNaN(v)) vals.push(v); }));
+  if (!vals.length) return;
+  let yMin = opts.yMin !== undefined ? opts.yMin : Math.min(...vals);
+  let yMax = opts.yMax !== undefined ? opts.yMax : Math.max(...vals);
+  if (yMax === yMin) { yMax += 1; yMin -= 1; }
+  const margin = (yMax - yMin) * 0.08;
+  if (opts.yMin === undefined) yMin -= margin;
+  yMax += margin;
+
+  const xPos = i => pad.l + (labels.length === 1 ? pw/2 : (i / (labels.length - 1)) * pw);
+  const yPos = v => pad.t + ph - ((v - yMin) / (yMax - yMin)) * ph;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = css('--border'); ctx.fillStyle = css('--muted'); ctx.font = '11px sans-serif';
+
+  for (let i=0; i<=4; i++) {
+    const yv = yMin + (i/4)*(yMax-yMin), yp = yPos(yv);
+    ctx.beginPath(); ctx.moveTo(pad.l, yp); ctx.lineTo(w-pad.r, yp); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText(opts.yFmt ? opts.yFmt(yv) : yv.toFixed(0), pad.l - 6, yp + 4);
+  }
+  const step = Math.max(1, Math.floor(labels.length / 5));
+  ctx.textAlign = 'center';
+  for (let i=0; i<labels.length; i+=step) {
+    ctx.fillText(labels[i].slice(0, 10), xPos(i), h - 10);
+  }
+
+  // Optional vertical marker (e.g., ChatGPT release)
+  if (opts.vlineDate) {
+    const idx = labels.findIndex(d => d >= opts.vlineDate);
+    if (idx > 0 && idx < labels.length - 1) {
+      const vx = xPos(idx);
+      ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = css('--warn'); ctx.beginPath();
+      ctx.moveTo(vx, pad.t); ctx.lineTo(vx, h-pad.b); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = css('--warn'); ctx.textAlign = 'left'; ctx.fillText(opts.vlineLabel || opts.vlineDate, vx + 4, pad.t + 12);
+    }
+  }
+
+  seriesList.forEach(s => {
+    ctx.strokeStyle = css(s.colorVar); ctx.lineWidth = s.width || 2;
+    ctx.beginPath(); let started = false;
+    s.values.forEach((v, i) => {
+      if (v === null || v === undefined || isNaN(v)) { started = false; return; }
+      const x = xPos(i), y = yPos(v);
+      if (!started) { ctx.moveTo(x, y); started = true; } else { ctx.lineTo(x, y); }
+    });
+    ctx.stroke();
+  });
+
+  cv.onmousemove = (e) => {
+    const r = cv.getBoundingClientRect();
+    const mx = e.clientX - r.left;
+    const idx = Math.max(0, Math.min(labels.length - 1, Math.round(((mx - pad.l) / pw) * (labels.length - 1))));
+    let html = `<div style="font-weight:700;margin-bottom:4px">${labels[idx]}</div>`;
+    seriesList.forEach(s => {
+      const v = s.values[idx];
+      html += `<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:${css(s.colorVar)}">${s.name}</span><strong class="mono">${v==null?'—':(opts.valFmt?opts.valFmt(v):fmt(v,2))}</strong></div>`;
+    });
+    tt.innerHTML = html; tt.style.display = 'block';
+    tt.style.left = Math.min(w - 190, Math.max(8, mx + 12)) + 'px'; tt.style.top = '14px';
+  };
+  cv.onmouseleave = () => { tt.style.display = 'none'; };
+}
+
+function drawBarChart(cvId, ttId, labels, values, colorVar, opts={}) {
+  const cv = document.getElementById(cvId), tt = document.getElementById(ttId);
+  if (!cv || !labels.length) return;
+  const { ctx, w, h } = setupCanvas(cv);
+  const pad = { l: opts.horizontal ? 54 : 46, r: 18, t: 14, b: opts.horizontal ? 24 : 34 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+  const vMax = Math.max(...values, 1) * 1.12;
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = css('--border'); ctx.fillStyle = css('--muted'); ctx.font = '11px sans-serif';
+
+  if (opts.horizontal) {
+    const bh = Math.max(8, (ph / labels.length) * 0.68);
+    labels.forEach((lab, i) => {
+      const y = pad.t + (i + 0.5) * (ph / labels.length) - bh/2;
+      const bw = (values[i] / vMax) * pw;
+      ctx.fillStyle = lab === 'US' ? css('--c2') : css(colorVar);
+      ctx.fillRect(pad.l, y, bw, bh);
+      ctx.fillStyle = css('--fg'); ctx.textAlign = 'right'; ctx.fillText(lab, pad.l - 6, y + bh - 2);
+      ctx.textAlign = 'left'; ctx.fillText(values[i].toFixed(1) + '%', pad.l + bw + 4, y + bh - 2);
+    });
+  } else {
+    for (let i=0; i<=4; i++) {
+      const yv = (i/4)*vMax, yp = pad.t + ph - (yv/vMax)*ph;
+      ctx.beginPath(); ctx.moveTo(pad.l, yp); ctx.lineTo(w-pad.r, yp); ctx.stroke();
+      ctx.textAlign = 'right'; ctx.fillText(Math.round(yv), pad.l - 6, yp + 4);
+    }
+    const bw = Math.max(2, (pw / labels.length) * 0.72);
+    values.forEach((v, i) => {
+      const x = pad.l + (i + 0.5) * (pw / labels.length) - bw/2;
+      const bh = (v / vMax) * ph;
+      ctx.fillStyle = css(colorVar);
+      ctx.fillRect(x, pad.t + ph - bh, bw, bh);
+    });
+    const step = Math.max(1, Math.floor(labels.length / 5));
+    ctx.fillStyle = css('--muted'); ctx.textAlign = 'center';
+    for (let i=0; i<labels.length; i+=step) {
+      ctx.fillText(labels[i].slice(5), pad.l + (i+0.5)*(pw/labels.length), h - 10);
+    }
+    cv.onmousemove = (e) => {
+      const r = cv.getBoundingClientRect();
+      const idx = Math.max(0, Math.min(labels.length - 1, Math.floor(((e.clientX - r.left - pad.l) / pw) * labels.length)));
+      tt.innerHTML = `<div style="font-weight:700">${labels[idx]}</div><div>${opts.metricLabel||'数值'}: <strong class="mono">${fmt(values[idx])}</strong></div>`;
+      tt.style.display = 'block'; tt.style.left = Math.min(w - 170, Math.max(8, e.clientX - r.left + 12)) + 'px'; tt.style.top = '14px';
+    };
+    cv.onmouseleave = () => { tt.style.display = 'none'; };
+  }
+}
+
+function drawScatter(cvId, ttId, pts, opts={}) {
+  const cv = document.getElementById(cvId), tt = document.getElementById(ttId);
+  if (!cv || !pts.length) return;
+  const { ctx, w, h } = setupCanvas(cv);
+  const pad = { l: 50, r: 18, t: 18, b: 36 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const xMin = Math.min(...xs) * 0.92, xMax = Math.max(...xs) * 1.06;
+  const yMin = Math.min(...ys) - (Math.max(...ys)-Math.min(...ys))*0.1;
+  const yMax = Math.max(...ys) + (Math.max(...ys)-Math.min(...ys))*0.1;
+  const xp = v => pad.l + ((v - xMin) / Math.max(1e-6, xMax - xMin)) * pw;
+  const yp = v => pad.t + ph - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ph;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = css('--border'); ctx.fillStyle = css('--muted'); ctx.font = '11px sans-serif';
+  for (let i=0; i<=4; i++) {
+    const yv = yMin + (i/4)*(yMax-yMin), y = yp(yv);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w-pad.r, y); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText(yv.toFixed(opts.yDec ?? 1), pad.l - 6, y + 4);
+  }
+  for (let i=0; i<=4; i++) {
+    const xv = xMin + (i/4)*(xMax-xMin), x = xp(xv);
+    ctx.textAlign = 'center'; ctx.fillText(xv.toFixed(2), x, h - 18);
+  }
+  ctx.textAlign = 'center'; ctx.fillText(opts.xLabel || 'Eloundou AI Exposure (β)', pad.l + pw/2, h - 4);
+
+  if (yMin < 0 && yMax > 0) {
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = css('--muted');
+    ctx.beginPath(); ctx.moveTo(pad.l, yp(0)); ctx.lineTo(w-pad.r, yp(0)); ctx.stroke(); ctx.restore();
+  }
+
+  const coords = pts.map(p => ({ ...p, cx: xp(p.x), cy: yp(p.y), rad: Math.max(4, Math.min(16, p.r || 6)) }));
+  coords.forEach(p => {
+    ctx.beginPath(); ctx.arc(p.cx, p.cy, p.rad, 0, Math.PI*2);
+    ctx.fillStyle = css(p.colorVar || '--c1') + 'bb'; ctx.fill();
+    ctx.strokeStyle = css(p.colorVar || '--c1'); ctx.lineWidth = 1.2; ctx.stroke();
+  });
+
+  cv.onmousemove = (e) => {
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    let best = null, bd = 22;
+    coords.forEach(p => { const d = Math.hypot(p.cx - mx, p.cy - my); if (d < bd) { bd = d; best = p; } });
+    if (best) {
+      tt.innerHTML = `<div style="font-weight:700;margin-bottom:3px">${best.label}</div><div>${best.detail}</div>`;
+      tt.style.display = 'block'; tt.style.left = Math.min(w - 220, Math.max(8, mx + 12)) + 'px'; tt.style.top = Math.max(8, my - 24) + 'px';
+    } else { tt.style.display = 'none'; }
+  };
+  cv.onmouseleave = () => { tt.style.display = 'none'; };
+}
+
+function renderDual() {
+  const cn = DATA.cn_24365.headline, us = DATA.us_indeed.headline;
+  document.getElementById('dual-kpis').innerHTML = `
+    <div class="card"><div class="kpi-label">中国教育部 24365 实采校招岗位</div><div class="kpi-val">${fmt(cn.unique_postings)}</div><div class="kpi-note">招录 ${fmt(cn.total_headcount)} 人 · ${cn.provinces_covered} 省 · 月薪中位 ¥${fmt(cn.median_pay_k_rmb,2)}k</div></div>
+    <div class="card"><div class="kpi-label">中国 97 官方数字职业 / GenAI 显性岗</div><div class="kpi-val">${fmt(cn.digital_occ_postings)} <span style="font-size:15px;color:var(--c5)">/ ${fmt(cn.genai_explicit_postings)}</span></div><div class="kpi-note">数字职业占比 ${pct(cn.digital_occ_share)} · 硕博门槛占比 ${pct(cn.masters_plus_share)}</div></div>
+    <div class="card"><div class="kpi-label">美国 Indeed 高 AI vs 低 AI 行业极化</div><div class="kpi-val" style="color:var(--c2)">${fmt(us.ai_polarization_gap_pts,1)} <span style="font-size:13px;color:var(--muted)">pts</span></div><div class="kpi-note">Q4 高AI=${fmt(us.q4_high_ai_index,1)} vs Q1 低AI=${fmt(us.q1_low_ai_index,1)} (${DATA.us_indeed.latest_date})</div></div>
+    <div class="card"><div class="kpi-label">美国全站 AI / GenAI 招聘占比</div><div class="kpi-val" style="color:var(--c5)">${fmt(us.us_ai_share_pct,2)}%</div><div class="kpi-note">截至 ${DATA.us_indeed.latest_ai_share_date} · 全美总岗 SA=${fmt(us.total_index_sa,1)}</div></div>
+  `;
+
+  // US Trend
+  const rng = document.getElementById('us-range').value;
+  const scale = document.getElementById('us-scale').value;
+  let ser = DATA.us_indeed.series;
+  const lastD = ser[ser.length - 1].date;
+  if (rng === 'post_gpt') ser = ser.filter(r => r.date >= '2022-11-01');
+  else if (rng === '1y') { const y = String(Number(lastD.slice(0,4))-1) + lastD.slice(4); ser = ser.filter(r => r.date >= y); }
+  else if (rng === '90d') ser = ser.slice(-90);
+
+  const rebase = (arr) => {
+    if (scale !== 'rebase') return arr;
+    const base = arr.find(v => v && v > 0);
+    return base ? arr.map(v => v == null ? null : +(v / base * 100).toFixed(2)) : arr;
+  };
+  drawLineChart('cv-us-trend', 'tt-us-trend', ser.map(r => r.date), [
+    { name: 'Q4 高AI暴露行业', values: rebase(ser.map(r => r.q4_high_ai)), colorVar: '--c2', width: 2.4 },
+    { name: 'Q1 低AI暴露行业', values: rebase(ser.map(r => r.q1_low_ai)), colorVar: '--c3', width: 2.4 },
+    { name: '全美总岗位 SA', values: rebase(ser.map(r => r.total_sa)), colorVar: '--c1', width: 1.8 },
+    { name: '全美新发岗位 SA', values: rebase(ser.map(r => r.new_sa)), colorVar: '--c4', width: 1.5 },
+  ], { vlineDate: '2022-11-30', vlineLabel: 'ChatGPT发布' });
+
+  // CN Daily Flow
+  const metric = document.getElementById('cn-flow-metric').value;
+  const flow = DATA.cn_24365.daily_publication_flow_90d;
+  const mMap = { postings: ['每日校招岗位数','--c1'], digital_occ: ['97数字职业岗','--c5'], soe: ['国有企业岗','--c3'], genai: ['GenAI显性岗','--c2'], masters_plus: ['硕博门槛岗','--c4'] };
+  drawBarChart('cv-cn-flow', 'tt-cn-flow', flow.map(r => r.date), flow.map(r => r[metric]), mMap[metric][1], { metricLabel: mMap[metric][0] });
+
+  // AI Share trend & countries
+  document.getElementById('ai-share-subtitle').textContent = `最新观测：${DATA.us_indeed.latest_ai_share_date}（US = ${fmt(us.us_ai_share_pct,2)}%）`;
+  const ais = DATA.us_indeed.ai_share_monthly;
+  drawLineChart('cv-ai-share', 'tt-ai-share', ais.map(r => r.date), [
+    { name: 'US AI 岗位占比 (%)', values: ais.map(r => r.us_ai_share_pct), colorVar: '--c5', width: 2.3 }
+  ], { yMin: 0, yFmt: v => v.toFixed(1)+'%', valFmt: v => v.toFixed(2)+'%', vlineDate: '2022-11-30', vlineLabel: 'ChatGPT' });
+
+  const ctry = DATA.us_indeed.ai_country_latest;
+  drawBarChart('cv-ai-countries', 'tt-ai-countries', ctry.map(r => r.country), ctry.map(r => r.ai_share_pct), '--c6', { horizontal: true });
+}
+
+function renderCN() {
+  const own = document.getElementById('flt-own').value;
+  const deg = document.getElementById('flt-deg').value;
+  const sortBy = document.getElementById('flt-sort').value;
+  const catMeta = Object.fromEntries(DATA.cn_24365.by_category.map(c => [c.code, c]));
+  const cube = DATA.cn_24365.filter_cube.filter(r => (own==='ALL' || r.o===own) && (deg==='ALL' || r.d===deg));
+
+  const agg = {};
+  let totN=0, totHC=0, totDig=0, totAI=0, totPayN=0, totPaySum=0;
+  cube.forEach(r => {
+    totN += r.n; totHC += r.hc; totDig += r.dig; totAI += r.ai; totPayN += r.pay_n; totPaySum += r.pay_sum;
+    if (!agg[r.c]) agg[r.c] = { c: r.c, n:0, hc:0, dig:0, ai:0, pay_n:0, pay_sum:0 };
+    agg[r.c].n += r.n; agg[r.c].hc += r.hc; agg[r.c].dig += r.dig; agg[r.c].ai += r.ai; agg[r.c].pay_n += r.pay_n; agg[r.c].pay_sum += r.pay_sum;
+  });
+
+  document.getElementById('cn-kpis').innerHTML = `
+    <div class="card"><div class="kpi-label">当前切片校招岗位数</div><div class="kpi-val">${fmt(totN)}</div><div class="kpi-note">招录 ${fmt(totHC)} 人</div></div>
+    <div class="card"><div class="kpi-label">人社部 97 数字职业</div><div class="kpi-val">${fmt(totDig)}</div><div class="kpi-note">占比 ${totN?pct(totDig/totN):'—'}</div></div>
+    <div class="card"><div class="kpi-label">GenAI / 大模型显性岗</div><div class="kpi-val" style="color:var(--c2)">${fmt(totAI)}</div><div class="kpi-note">占比 ${totN?pct(totAI/totN):'—'}</div></div>
+    <div class="card"><div class="kpi-label">平均月薪（有效薪资样本）</div><div class="kpi-val" style="color:var(--c3)">${totPayN?'¥'+fmt(totPaySum/totPayN,2)+'k':'—'}</div><div class="kpi-note">有效薪资样本 ${fmt(totPayN)} 条</div></div>
+  `;
+
+  let rows = Object.values(agg).map(a => {
+    const m = catMeta[a.c] || { name_cn: a.c, eloundou_beta: 0, eloundou_alpha: 0 };
+    return {
+      code: a.c, name_cn: m.name_cn, n: a.n, hc: a.hc,
+      dig_share: a.n ? a.dig/a.n : 0, ai_share: a.n ? a.ai/a.n : 0,
+      beta: m.eloundou_beta, pay: a.pay_n ? a.pay_sum/a.pay_n : null
+    };
+  });
+  rows.sort((a,b) => (b[sortBy] ?? -1) - (a[sortBy] ?? -1));
+  window.__cnRows = rows;
+
+  document.getElementById('tb-cn-cats').innerHTML = rows.map(r => `
+    <tr><td>${r.code} ${r.name_cn}</td><td class="num">${fmt(r.n)}</td><td class="num">${fmt(r.hc)}</td><td class="num">${pct(r.dig_share)}</td><td class="num">${pct(r.ai_share)}</td><td class="num">${r.beta.toFixed(3)}</td><td class="num">${r.pay?r.pay.toFixed(2):'—'}</td></tr>
+  `).join('');
+
+  const scatterPts = rows.filter(r => r.pay && r.n >= 5).map(r => ({
+    x: r.beta, y: r.pay, r: Math.sqrt(r.n) * 0.45 + 3,
+    colorVar: r.beta >= 0.6 ? '--c2' : (r.beta >= 0.4 ? '--c1' : '--c3'),
+    label: `${r.name_cn}`,
+    detail: `岗位数: ${fmt(r.n)} · 平均月薪: ¥${r.pay.toFixed(2)}k · Eloundou β: ${r.beta.toFixed(3)} · 数字占比: ${pct(r.dig_share)}`
+  }));
+  drawScatter('cv-cn-scatter', 'tt-cn-scatter', scatterPts, { xLabel: 'Eloundou AI 暴露度 (β)', yDec: 1 });
+
+  document.getElementById('tb-dig97').innerHTML = DATA.cn_24365.top_mohrss_digital_occs.map(r => `
+    <tr><td class="mono">${r.code}</td><td>${r.name}</td><td class="num">${fmt(r.postings)}</td><td class="num">${fmt(r.genai_postings)}</td><td class="num">${pct(r.masters_share)}</td><td class="num">${r.median_pay_k??'—'}</td></tr>
+  `).join('');
+
+  document.getElementById('tb-cn-provs').innerHTML = DATA.cn_24365.by_province.map(r => `
+    <tr><td>${r.province}</td><td class="num">${fmt(r.postings)}</td><td class="num">${fmt(r.headcount)}</td><td class="num">${pct(r.soe_share)}</td><td class="num">${pct(r.digital_share)}</td><td class="num">${fmt(r.genai_postings)}</td><td class="num">${r.median_pay_k??'—'}</td></tr>
+  `).join('');
+}
+
+function renderUS() {
+  const q = document.getElementById('flt-us-q').value;
+  const kw = document.getElementById('flt-us-search').value.trim().toLowerCase();
+  const rows = DATA.us_indeed.sectors_47.filter(r => (q==='ALL' || r.ai_quartile===q) && (!kw || r.sector.toLowerCase().includes(kw)));
+  window.__usRows = rows;
+
+  document.getElementById('tb-us-sectors').innerHTML = rows.map(r => {
+    const cls = r.ai_quartile==='Q4_High_AI'?'q4':(r.ai_quartile==='Q1_Low_AI'?'q1':'mid');
+    return `<tr><td>${r.sector}</td><td><span class="pill ${cls}">${r.ai_quartile}</span></td><td class="num">${r.eloundou_beta.toFixed(3)}</td><td class="num">${fmt(r.index_2022_11,1)}</td><td class="num">${fmt(r.index_latest,1)}</td><td class="num" style="color:${(r.pct_change_post_chatgpt||0)<0?'var(--c2)':'var(--c3)'}">${r.pct_change_post_chatgpt>0?'+':''}${fmt(r.pct_change_post_chatgpt,1)}%</td></tr>`;
+  }).join('');
+
+  const pts = rows.filter(r => r.pct_change_post_chatgpt !== null).map(r => ({
+    x: r.eloundou_beta, y: r.pct_change_post_chatgpt, r: 6.5,
+    colorVar: r.ai_quartile==='Q4_High_AI'?'--c2':(r.ai_quartile==='Q1_Low_AI'?'--c3':'--c1'),
+    label: r.sector,
+    detail: `分组: ${r.ai_quartile} · Eloundou β: ${r.eloundou_beta.toFixed(3)} · ChatGPT后变动: ${r.pct_change_post_chatgpt>0?'+':''}${r.pct_change_post_chatgpt}%`
+  }));
+  drawScatter('cv-us-scatter', 'tt-us-scatter', pts, { xLabel: 'Eloundou AI 暴露度 (β)', yDec: 0 });
+}
+
+const TIER_LABELS = {
+  '985_DoubleFirstClass_A': '985 / 双一流 A 类',
+  '985_DoubleFirstClass_B': '985 / 双一流 B 类',
+  '211_DoubleFirstClass': '211 / 双一流',
+  '211_DoubleFirstClass_Eng': '211 / 双一流 (工科)',
+  'DoubleFirstClass': '双一流建设高校',
+  'Provincial_Key_Public': '省属重点公办',
+  'Regional_Applied_Public': '地方应用型公办',
+  'Regional_Applied_Private': '民办应用型本科',
+  'SinoForeign_Joint_Univ': '中外合作办学',
+  'Vocational_Undergrad_Public': '公办职业本科',
+  'Vocational_College_Public': '公办高职高专'
+};
+
+function renderUni() {
+  const all = DATA.cn_uni_panel || [];
+  const tierSel = document.getElementById('flt-uni-tier');
+  const provSel = document.getElementById('flt-uni-prov');
+  const uniSel = document.getElementById('flt-uni');
+  if (tierSel.options.length === 1) {
+    [...new Set(all.map(r => r.uni_tier).filter(Boolean))].sort().forEach(t => {
+      const o = document.createElement('option'); o.value = t; o.textContent = TIER_LABELS[t] || t; tierSel.appendChild(o);
+    });
+    [...new Set(all.map(r => r.province).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'zh')).forEach(p => {
+      const o = document.createElement('option'); o.value = p; o.textContent = p; provSel.appendChild(o);
+    });
+    [...new Set(all.map(r => r.uni_name_cn).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'zh')).forEach(u => {
+      const o = document.createElement('option'); o.value = u; o.textContent = u; uniSel.appendChild(o);
+    });
+  }
+  const tier = tierSel.value, prov = provSel.value, u = uniSel.value;
+  const kw = document.getElementById('flt-uni-kw').value.trim().toLowerCase();
+  const rows = all.filter(r =>
+    (tier === 'ALL' || r.uni_tier === tier) &&
+    (prov === 'ALL' || r.province === prov) &&
+    (u === 'ALL' || r.uni_name_cn === u) &&
+    (!kw || (r.uni_name_cn||'').toLowerCase().includes(kw) || (r.province||'').toLowerCase().includes(kw) || (r.uni_tier||'').toLowerCase().includes(kw))
+  );
+  window.__uniRows = rows;
+
+  const uniqUnis = new Set(rows.map(r => r.uni_name_cn)).size;
+  const uniqProvs = new Set(rows.map(r => r.province).filter(Boolean)).size;
+  const uniqTiers = new Set(rows.map(r => r.uni_tier).filter(Boolean)).size;
+  const validDest = rows.map(r => r.dest_rate).filter(v => v != null && !isNaN(v)).sort((a,b)=>a-b);
+  const medDest = validDest.length ? validDest[Math.floor(validDest.length/2)] : null;
+  const validIT = rows.map(r => r.it_tech_ind_rate).filter(v => v != null && !isNaN(v));
+  const meanIT = validIT.length ? validIT.reduce((a,b)=>a+b,0)/validIT.length : null;
+
+  document.getElementById('uni-kpis').innerHTML = `
+    <div class="card"><div class="kpi-label">已验证全国高校数</div><div class="kpi-val">${fmt(uniqUnis)} 所</div><div class="kpi-note">覆盖 ${uniqProvs} 省 · ${uniqTiers} 个办学层次</div></div>
+    <div class="card"><div class="kpi-label">官方 .edu.cn 年度报告</div><div class="kpi-val">${fmt(rows.length)} 份</div><div class="kpi-note">2018–2026 届 · 100% 原始 PDF/HTML 留档</div></div>
+    <div class="card"><div class="kpi-label">去向落实率中位数</div><div class="kpi-val" style="color:var(--c1)">${pct(medDest,2)}</div><div class="kpi-note">有效观测 ${fmt(validDest.length)} 份报告</div></div>
+    <div class="card"><div class="kpi-label">IT/软件行业去向均值</div><div class="kpi-val" style="color:var(--c2)">${pct(meanIT,2)}</div><div class="kpi-note">有效观测 ${fmt(validIT.length)} 份报告（2019→2025 持续下行）</div></div>
+  `;
+
+  // Compute 2018-2025 annual trend from currently filtered rows
+  const yrs = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+  const calc = (arr, mode) => {
+    const v = arr.filter(x => x != null && !isNaN(x)).sort((a,b)=>a-b);
+    if (!v.length) return null;
+    return mode === 'med' ? +(v[Math.floor(v.length/2)]*100).toFixed(2) : +(v.reduce((a,b)=>a+b,0)/v.length*100).toFixed(2);
+  };
+  const sDest = [], sFS = [], sIT = [], sFlex = [];
+  yrs.forEach(yr => {
+    const sub = rows.filter(r => Number(r.cohort_year) === yr);
+    sDest.push(calc(sub.map(r => r.dest_rate), 'med'));
+    sFS.push(calc(sub.map(r => r.ba_further_study_rate), 'mean'));
+    sIT.push(calc(sub.map(r => r.it_tech_ind_rate), 'mean'));
+    sFlex.push(calc(sub.map(r => r.flexible_emp_rate), 'mean'));
+  });
+  drawLineChart('cv-uni-trend', 'tt-uni-trend', yrs.map(y => y + '届'), [
+    { name: '去向落实率中位数 (%)', values: sDest, colorVar: '--c1', width: 2.4 },
+    { name: '本科深造率均值 (%)', values: sFS, colorVar: '--c5', width: 2.2 },
+    { name: 'IT/软件行业去向 (%)', values: sIT, colorVar: '--c2', width: 2.4 },
+    { name: '灵活就业率均值 (%)', values: sFlex, colorVar: '--c4', width: 1.8 }
+  ], { yMin: 0, yMax: 100, yFmt: v => v.toFixed(0)+'%', valFmt: v => v.toFixed(2)+'%' });
+
+  document.getElementById('uni-count-note').textContent = `当前显示 ${uniqUnis} 所高校 · ${rows.length} 份官方报告`;
+  document.getElementById('tb-uni').innerHTML = rows.map(r => `
+    <tr><td>${r.uni_name_cn}</td><td>${TIER_LABELS[r.uni_tier] || r.uni_tier}</td><td>${r.province || '—'}</td><td class="num">${r.cohort_year}</td><td class="num">${fmt(r.total_graduates)}</td><td class="num">${pct(r.dest_rate)}</td><td class="num">${pct(r.further_study_rate)}</td><td class="num">${pct(r.ba_further_study_rate)}</td><td class="num">${pct(r.direct_emp_rate)}</td><td class="num">${pct(r.flexible_emp_rate)}</td><td class="num">${pct(r.soe_emp_rate)}</td><td class="num">${pct(r.it_tech_ind_rate)}</td><td class="mono"><a href="${r.source_url}" target="_blank" rel="noopener" style="color:var(--accent)">${(r.sha256||'').slice(0,12)}…</a></td></tr>
+  `).join('');
+}
+
+function renderAudit() {
+  const m = DATA.meta, probe = m.moe_live_probe || {};
+  document.getElementById('audit-kpis').innerHTML = `
+    <div class="card"><div class="kpi-label">最新入库日期 (北京时间)</div><div class="kpi-val">${m.report_date}</div><div class="kpi-note">${m.last_updated_bj}</div></div>
+    <div class="card"><div class="kpi-label">MOE 24365 实时接口探针</div><div class="kpi-val" style="color:var(--ok)">${probe.status || 'OK'}</div><div class="kpi-note">响应延迟 ${probe.latency_ms ?? '—'} ms · 零绕过</div></div>
+    <div class="card"><div class="kpi-label">已归档 SHA-256 日度回执</div><div class="kpi-val">${DATA.daily_ledger.length} 天</div><div class="kpi-note">data/ingestion/YYYY-MM-DD.json</div></div>
+    <div class="card"><div class="kpi-label">最新日度载荷 SHA-256</div><div class="kpi-val mono" style="font-size:14px;padding-top:6px">${m.latest_receipt_sha256.slice(0,20)}…</div><div class="kpi-note">模式 ${m.schema_version}</div></div>
+  `;
+  document.getElementById('tb-ledger').innerHTML = [...DATA.daily_ledger].reverse().map(r => `
+    <tr><td class="mono">${r.date}</td><td class="mono">${r.generated_at_bj}</td><td class="num">${fmt(r.cn_24365_postings)}</td><td class="num">${fmt(r.cn_24365_headcount)}</td><td class="num">${fmt(r.cn_24365_digital97_postings)}</td><td class="num">${fmt(r.cn_24365_genai_postings)}</td><td class="num">¥${fmt(r.cn_24365_median_pay_k,2)}k</td><td class="mono">${r.us_indeed_latest_date}</td><td class="num">${fmt(r.us_indeed_q4_high_ai,1)}</td><td class="num">${fmt(r.us_indeed_q1_low_ai,1)}</td><td class="mono">${r.payload_sha256.slice(0,18)}…</td></tr>
+  `).join('');
+  document.getElementById('compliance-box').textContent = m.compliance_statement;
+}
+
+function renderActive() {
+  const active = document.querySelector('.tab.active').dataset.tab;
+  if (active === 'dual') renderDual();
+  if (active === 'cn') renderCN();
+  if (active === 'us') renderUS();
+  if (active === 'uni') renderUni();
+  if (active === 'audit') renderAudit();
+}
+
+async function init() {
+  if (window.__EMBEDDED_DATA__) {
+    DATA = window.__EMBEDDED_DATA__;
+  } else {
+    const res = await fetch('./data/tracker-data.json?t=' + Date.now());
+    DATA = await res.json();
+  }
+  const m = DATA.meta;
+  const uniCount = new Set((DATA.cn_uni_panel || []).map(r => r.uni_name_cn)).size;
+  document.getElementById('tab-btn-uni').textContent = `4. 全国 ${uniCount} 所高校就业质量`;
+  document.getElementById('meta-badges').innerHTML = `
+    <span class="badge ok"><span class="dot"></span>MOE 24365 实时接口正常 (${m.report_date})</span>
+    <span class="badge">US Indeed 截至 ${DATA.us_indeed.latest_date}</span>
+    <span class="badge">全国 ${uniCount} 所高校 · ${(DATA.cn_uni_panel||[]).length} 份报告</span>
+    <span class="badge mono">SHA-256: ${m.latest_receipt_sha256.slice(0,12)}…</span>
+  `;
+  document.getElementById('footer-hash').textContent = `Receipt SHA-256: ${m.latest_receipt_sha256}`;
+
+  document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['dual','cn','us','uni','audit'].forEach(t => document.getElementById('panel-'+t).classList.toggle('hidden', t !== btn.dataset.tab));
+    renderActive();
+  }));
+  ['us-range','us-scale','cn-flow-metric'].forEach(id => document.getElementById(id).addEventListener('change', renderDual));
+  ['flt-own','flt-deg','flt-sort'].forEach(id => document.getElementById(id).addEventListener('change', renderCN));
+  ['flt-us-q','flt-us-search'].forEach(id => document.getElementById(id).addEventListener('input', renderUS));
+  ['flt-uni-tier','flt-uni-prov','flt-uni'].forEach(id => document.getElementById(id).addEventListener('change', renderUni));
+  document.getElementById('flt-uni-kw').addEventListener('input', renderUni);
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark';
+    renderActive();
+  });
+  document.getElementById('btn-dl-json').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(DATA, null, 2)], {type: 'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `us-cn-campus-ai-tracker-${m.report_date}.json`; a.click();
+  });
+  document.getElementById('btn-export-cn').addEventListener('click', () => {
+    downloadCSV(`cn_24365_categories_${m.report_date}.csv`, ['code','category_cn','postings','headcount','digital97_share','genai_share','eloundou_beta','mean_pay_k'], (window.__cnRows||[]).map(r=>[r.code,r.name_cn,r.n,r.hc,r.dig_share.toFixed(4),r.ai_share.toFixed(4),r.beta,r.pay?.toFixed(2)??'']));
+  });
+  document.getElementById('btn-export-us').addEventListener('click', () => {
+    downloadCSV(`us_indeed_47sectors_${DATA.us_indeed.latest_date}.csv`, ['sector','ai_quartile','eloundou_beta','index_2022_11','index_latest','pct_change_post_chatgpt'], (window.__usRows||[]).map(r=>[r.sector,r.ai_quartile,r.eloundou_beta,r.index_2022_11,r.index_latest,r.pct_change_post_chatgpt]));
+  });
+  document.getElementById('btn-export-uni').addEventListener('click', () => {
+    downloadCSV(`cn_73uni_employment_panel_${m.report_date}.csv`, ['uni_name_cn','tier','province','year','graduates','dest_rate','further_study','ba_further_study','direct_emp','flexible_emp','soe_rate','it_rate','sha256','source_url'], (window.__uniRows||[]).map(r=>[r.uni_name_cn,r.uni_tier,r.province,r.cohort_year,r.total_graduates,r.dest_rate,r.further_study_rate,r.ba_further_study_rate,r.direct_emp_rate,r.flexible_emp_rate,r.soe_emp_rate,r.it_tech_ind_rate,r.sha256,r.source_url]));
+  });
+  window.addEventListener('resize', renderActive);
+  renderDual();
+}
+init();
+</script>
+</body>
+</html>

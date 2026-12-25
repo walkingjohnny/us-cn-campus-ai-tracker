@@ -1,0 +1,11 @@
+# Raw downloaded PDF/HTML archives & local OCR intermediates (hundreds of MB, kept locally with SHA-256 recorded in JSON/CSV)
+data/cn_uni_archive/
+data/cn_uni_scanned/
+data/mineru_out/
+*.pdf
+
+# Python & OS
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

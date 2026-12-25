@@ -1,0 +1,3151 @@
+{
+  "crawl_finished_at": "2026-12-25T14:58:01.988625+00:00",
+  "elapsed_sec": 549.3,
+  "seed_universities_probed": 184,
+  "total_verified_universities": 73,
+  "total_verified_school_years": 219,
+  "new_school_years_added": 178,
+  "provinces_covered": 19,
+  "tier_breakdown": {
+    "211_DoubleFirstClass": 16,
+    "211_DoubleFirstClass_Eng": 2,
+    "985_DoubleFirstClass_A": 13,
+    "985_DoubleFirstClass_B": 2,
+    "DoubleFirstClass": 4,
+    "Provincial_Key_Public": 12,
+    "Regional_Applied_Private": 7,
+    "Regional_Applied_Public": 9,
+    "SinoForeign_Joint_Univ": 2,
+    "Vocational_College_Public": 5,
+    "Vocational_Undergrad_Public": 1
+  },
+  "year_breakdown": {
+    "2018": 22,
+    "2019": 29,
+    "2020": 29,
+    "2021": 32,
+    "2022": 30,
+    "2023": 29,
+    "2024": 29,
+    "2025": 18,
+    "2026": 1
+  },
+  "per_university_audit": [
+    {
+      "uni_name_cn": "北京航空航天大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "中央民族大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.muc.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "天津大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "天津市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.tju.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "中国农业大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "西安交通大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "陕西省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "大连理工大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "辽宁省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.dlut.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "哈尔滨工业大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "黑龙江省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "吉林大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "吉林省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.jlu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "华东师范大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.ecnu.edu.cn/11889/list.htm -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "北京大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "北京市",
+      "seeds_tried": 2,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.pku.edu.cn/ -> ERR:URLError",
+        "PDF unparseable/non-emp https://scc.pku.edu.cn/userfiles/ff80808158467de901584bc7b814030d/files/cms/article/attachment/2024/10/%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%AD%A62023%E5%B9%B4%E6%AF%95%E4%B8%9A%E7%94%9F%E5%B0%B1%E4%B8%9A%E8%B4%A8%E9%87%8F%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "中国海洋大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "山东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.ouc.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "清华大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "武汉大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "湖北省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.whu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "上海交通大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "上海市",
+      "seeds_tried": 2,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "东南大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "江苏省",
+      "seeds_tried": 2,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "中南大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "湖南省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "浙江大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "浙江省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://www.zju.edu.cn/xxgk/17975/list.htm -> ERR:TimeoutError"
+      ]
+    },
+    {
+      "uni_name_cn": "中国人民大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "重庆大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "重庆市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://gongkai.cqu.edu.cn/xxgkqd/jxzlxx/gxbysjyzlndbg.htm -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "四川大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "四川省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "电子科技大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "四川省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgkw.uestc.edu.cn/xxgkml/jxzlxx/gxbysjyzlndbg.htm -> WAF_OR_AUTH_SKIPPED"
+      ]
+    },
+    {
+      "uni_name_cn": "北京师范大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_2",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "西北农林科技大学",
+      "uni_tier": "985_DoubleFirstClass_B",
+      "province": "陕西省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "兰州大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "甘肃省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "西北工业大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "陕西省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_2",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "北京邮电大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 2,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.bupt.edu.cn/xxgksxqd1/jxzlxx/gxbysjyzlndbg.htm -> ERR:HTTPError",
+        "https://xxgk.bupt.edu.cn/xxgksxqd1/jxzlxx/bysdgm_jg_jyl_jylx.htm -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "湖南大学",
+      "uni_tier": "985_DoubleFirstClass_B",
+      "province": "湖南省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "华中科技大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "湖北省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF skip https://xxgk.hust.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1723432282&wbfileid=15637726 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.hust.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1723432282&wbfileid=15602735 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.hust.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1723432282&wbfileid=13269412 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.hust.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1723432282&wbfileid=15604879 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.hust.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1723432282&wbfileid=4894495 -> WAF_OR_AUTH_SKIPPED"
+      ]
+    },
+    {
+      "uni_name_cn": "北京化工大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "北京林业大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "中国传媒大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "北京工业大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "山东大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "山东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF skip http://www.job.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1663302451&wbfileid=7661722 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip http://www.job.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1663302451&wbfileid=6496537 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip http://www.job.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1663302451&wbfileid=4631746 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip http://www.job.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1663302451&wbfileid=4630718 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip http://www.job.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1663302451&wbfileid=4630038 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip http://www.job.sdu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1663302451&wbfileid=4629192 -> WAF_OR_AUTH_SKIPPED"
+      ]
+    },
+    {
+      "uni_name_cn": "中央财经大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.cufe.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "对外经济贸易大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "中国政法大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "厦门大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "福建省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_5",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "北京交通大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_2",
+      "notes": [
+        "PDF skip http://xxgk.bjtu.edu.cn/docs/2021-03/20210329100158002092.pdf -> ERR:HTTPError",
+        "PDF unparseable/non-emp https://xxgk.bjtu.edu.cn/publish/xxgk/docs/2019-12/20191231085940361167.pdf",
+        "PDF unparseable/non-emp https://xxgk.bjtu.edu.cn/publish/xxgk/docs/2017-12/20171228144515574482.pdf",
+        "PDF unparseable/non-emp https://xxgk.bjtu.edu.cn/publish/xxgk/docs/2017-12/20171228144543328561.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "首都师范大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "北京中医药大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "中国石油大学（北京）",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 3,
+      "status": "EXTRACTED_2",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "河北工业大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "天津市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "中山大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "广东省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_2",
+      "notes": [
+        "PDF skip https://xxgk.sysu.edu.cn/libraries/pdf.js/web/viewer.html?file=https%3A%2F%2Fxxgk.sysu.edu.cn%2Fsites%2Fdefault%2Ffiles%2F2022-06%2F%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25A62021%25E5%25B1%258A%25E6%25AF%2595%25E4%25B8%259A%25E7%2594%259F%25E5%25B0%25B1%25E4%25B8%259A%25E8%25B4%25A8%25E9%2587%258F%25E5%25B9%25B4%25E5%25BA%25A6%25E6%258A%25A5%25E5%2591%258A.pdf -> OK",
+        "PDF skip https://xxgk.sysu.edu.cn/libraries/pdf.js/web/viewer.html?file=https%3A%2F%2Fxxgk.sysu.edu.cn%2Fsites%2Fdefault%2Ffiles%2F2022-06%2F%25E4%25B8%25AD%25E5%25B1%25B1%25E5%25A4%25A7%25E5%25AD%25A62020%25E5%25B1%258A%25E6%25AF%2595%25E4%25B8%259A%25E7%2594%259F%25E5%25B0%25B1%25E4%25B8%259A%25E8%25B4%25A8%25E9%2587%258F%25E5%25B9%25B4%25E5%25BA%25A6%25E6%258A%25A5%25E5%2591%258A.pdf -> OK"
+      ]
+    },
+    {
+      "uni_name_cn": "华南理工大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "广东省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_4",
+      "notes": [
+        "PDF skip https://xxgk.scut.edu.cn/_upload/article/files/93/65/a4e9a0c84e909ad364a2e7573a11/605b473e-0742-49f0-b41f-c6b8100e7d61.pdf -> ERR:HTTPError",
+        "PDF unparseable/non-emp https://xxgk.scut.edu.cn/_upload/article/files/77/43/f756023d49a1a89ac399ac87330a/bf803ec1-051d-4fdd-be0e-4a311b012f9f.pdf",
+        "PDF unparseable/non-emp https://xxgk.scut.edu.cn/_upload/article/files/d1/0d/e18d316b472493e7808059e4b385/14132fa9-178b-43ff-bcd9-29757f90af23.pdf",
+        "PDF unparseable/non-emp https://xxgk.scut.edu.cn/_upload/article/files/83/88/ad9da3464e6d91af8d256ad9c6c9/569c83b1-df37-4841-8e34-044ee1dfb6da.pdf",
+        "PDF unparseable/non-emp https://xxgk.scut.edu.cn/_upload/article/files/08/fa/43d499004709a00815c0d05e6474/2feed03b-7b9e-4e6f-a9a9-be6b105b264c.pdf",
+        "PDF unparseable/non-emp https://xxgk.scut.edu.cn/_upload/article/files/1f/0b/ba4b3a7a464d8809dbea8576cb86/03d7a6dc-ed1b-4c5a-933c-fa8483381633.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "中国科学技术大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "安徽省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_5",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "天津医科大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "天津市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.tmu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "上海大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "东华大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "上海音乐学院",
+      "uni_tier": "DoubleFirstClass",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.shcmusic.edu.cn/734/list.htm -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "东北大学",
+      "uni_tier": "985_DoubleFirstClass_B",
+      "province": "辽宁省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_5",
+      "notes": [
+        "PDF unparseable/non-emp http://info.neu.edu.cn/_upload/article/files/6c/74/00c4a10d429d8b45ce51a6583263/aa1d7b48-948f-4b0b-8e4a-667df42bb434.pdf",
+        "PDF unparseable/non-emp http://info.neu.edu.cn/_upload/article/files/e3/15/2a62b950454ea0b1c1b24a017b4c/48b06bde-ef2c-45f0-ba79-594b1b3e9c52.pdf",
+        "PDF unparseable/non-emp http://info.neu.edu.cn/_upload/article/files/60/77/ff7f39184ba182739a19a92dcc3b/95cdb85c-a73c-4d77-83d1-4ca98407149e.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "天津工业大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "天津市",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "上海中医药大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "上海海洋大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "上海市",
+      "seeds_tried": 2,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.shou.edu.cn/ -> ERR:URLError",
+        "PDF skip https://xxgk.shou.edu.cn/_upload/article/files/ab/a8/af0adcb94608aef53efdb8ea2b6f/38864921-b25a-4037-b1da-c7c5e5c8dd91.pdf -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "苏州大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.suda.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "南京理工大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "南京航空航天大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 2,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.nuaa.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "华东理工大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "南京师范大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.njnu.edu.cn/ -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "河海大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "江南大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "南京农业大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "北京外国语大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF skip https://xxgk.bfsu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1818482854&wbfileid=34420510A3DE8C8BE20B775B0C30F194 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.bfsu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1818482854&wbfileid=0A4A5763B199FEB03362CFDACCA5339E -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.bfsu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1818482854&wbfileid=851A6E178B48C24E2FDFE0B8822E05A7 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.bfsu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1818482854&wbfileid=5A82CCFEC3B8708EFE86048BF1272F1A -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.bfsu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1818482854&wbfileid=F9CA0D2F42CAABD1EEC14A0C145D14FD -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.bfsu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1818482854&wbfileid=96B5E5F30E64C97FAC3DD8D92B2F80A6 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.bfsu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1818482854&wbfileid=6FBC8CF08CCE82B1CCB597E65DF84252 -> WAF_OR_AUTH_SKIPPED",
+        "PDF unparseable/non-emp https://xxgk.bfsu.edu.cn/__local/0/71/ED/7CA1A996CF28ECDD66C20C51A40_49E469EB_A5C910.pdf?e=.pdf",
+        "PDF unparseable/non-emp https://xxgk.bfsu.edu.cn/__local/B/91/6C/3900A0EFB3BC60039D51A19F7A2_1C137A16_76FC27.pdf?e=.pdf",
+        "PDF unparseable/non-emp https://xxgk.bfsu.edu.cn/__local/9/81/D6/CFFE29444FF25F0B8E4B7DD0571_F6D6F50C_BAC0D6.pdf?e=.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "宁波大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "浙江省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "安徽大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "安徽省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.ahu.edu.cn/ -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "福州大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "福建省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.fzu.edu.cn/ -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "中国美术学院",
+      "uni_tier": "DoubleFirstClass",
+      "province": "浙江省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_1",
+      "notes": [
+        "https://xxgk.caa.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "南昌大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "江西省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.ncu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "郑州大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "河南省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.zzu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "河南大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "河南省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "中国矿业大学（北京）",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF skip https://xxgk.cumtb.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1391899126&wbfileid=787DB865038E67F345CEB308510C7A65 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.cumtb.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1391899126&wbfileid=F427ED6A2409C3D2DD3221656B5E37AC -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.cumtb.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1391899126&wbfileid=F76CB9379D48CD5E173CCEE0FBC07D7E -> WAF_OR_AUTH_SKIPPED",
+        "PDF unparseable/non-emp https://xxgk.cumtb.edu.cn/virtual_attach_file.vsb?afc=PolQYfLRT7UlLYU4lUinm98nRTkMlC8ZL77iUmLioRVfMRL0gihFp2hmCIa0LSybM1yZnkyaM77ZMzl8MmAVMz94MRf2M4-bLmv4U4C4LzMFU8laLRG8LNVFMR94LRGsgjfNQmOeLmGPM4GPLRCPMzLYMz9Jv2nto4xZ_26KgDTJQty0Lz-YokyPLmGagtA8pUicc&oid=1391899126&tid=1228&nid=1200&e=.pdf",
+        "PDF unparseable/non-emp https://xxgk.cumtb.edu.cn/virtual_attach_file.vsb?afc=PU8CY8M4UDnmUaL47lbLzV7MmGPnRr87L8VfnzlaozA7oRl0gihFp2hmCIa0nkyYMkhkn1h7nN-PUm9bo7Q2L4AVMRUZUlU8L4AkUzLbU8rFnmV2UmCPMz6FLzn7Lz-igjfNQmOeLmGPM_Ibxoq0T_SZtJ_lj3IaO_SZtJ18/otdm3IbxoIEXJqHX_In1J_e1o_w04-aLzlPLm-DgjfNQmOe_dAjqYhXptQ0g47YLm90Lz7bMYbw62i8c&oid=1391899126&tid=1228&nid=1197&e=.pdf",
+        "PDF skip https://xxgk.cumtb.edu.cn/uploads/file/2015年毕业生就业质量年度报告终稿20151226.pdf -> ERR:UnicodeEncodeError",
+        "PDF unparseable/non-emp https://xxgk.cumtb.edu.cn/virtual_attach_file.vsb?afc=PL8nY2LmT2L4QRU4mNYUz74n7V2Lz-84M4GZn7CiL4MRnml0gihFp2hmCIa0n1h2USyPn1yiU47aL4CsL4GDMlUiL4NiUNnfLRfknlCaMzAFozTkLl7iL46FLz-PMznkgjfNQmOeLmGPMR7YL47PMzLDLmCJv2nto4xZ_26KgDTJQty0Lz-YokyPLmGYgtA8pUicc&oid=1391899126&tid=1228&nid=1202&e=.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "华北电力大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_4",
+      "notes": [
+        "PDF unparseable/non-emp http://xxgk.ncepu.edu.cn//docs/2016-01/20160105145925028881.pdf",
+        "PDF unparseable/non-emp https://xxgk.ncepu.edu.cn/docs/2015-01/20150105161637481684.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "华中农业大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "湖北省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.hzau.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "中南财经政法大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "湖北省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "湖南师范大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "湖南省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "南京信息工程大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_2",
+      "notes": [
+        "PDF unparseable/non-emp https://xxgk.nuist.edu.cn/_upload/article/files/39/0f/57e82dc54a17b5ec19ad41325d72/39c322ef-cd08-42db-ade8-38137e1433ae.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "湘潭大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "湖南省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "中国药科大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_3",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "华南农业大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "广东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "北京科技大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_5",
+      "notes": [
+        "PDF skip https://job.ustb.edu.cn/uploadfile/ustb/front/default/upload_file_97641.pdf -> ERR:HTTPError",
+        "PDF unparseable/non-emp https://xxgk.ustb.edu.cn/attach/file/xinxigongkaimulu/jiaoxuezhiliang/gaoxiaobiyesheng/2016-11-03/31e5862c5abe35feff6fbabd79befdee.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "南方科技大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "广东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.sustech.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "华中师范大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "湖北省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.ccnu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "西南大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "重庆市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "海南大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "海南省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "西南财经大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "四川省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "四川农业大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "四川省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "中国地质大学（武汉）",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "湖北省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF skip https://xxgk.cug.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1441993893&wbfileid=D7E16FE57601A8E04C49FEE1BAB081B0 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.cug.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1441993893&wbfileid=C09F5AE7A592EE6C9548A1035E441430 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.cug.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1441993893&wbfileid=A39D852E78124041CFE185E944F45C52 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.cug.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1441993893&wbfileid=54554AF5836DFB20F6EBA7B329D1070D -> WAF_OR_AUTH_SKIPPED",
+        "PDF unparseable/non-emp https://xxgk.cug.edu.cn/__local/8/61/D7/FA9F5F6A672A95B6E4FFB810363_02EA7B19_22AE5B.pdf?e=.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "合肥工业大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "安徽省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_4",
+      "notes": [
+        "PDF skip http://wzqpt.hfut.edu.cn/_upload/article/files/7f/38/92b037ef49b68b75f13c0a6f13c7/1bd1e258-57e3-4c27-bbaa-81269e299124.pdf -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "西南石油大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "四川省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.swpu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "云南大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "云南省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.ynu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "成都理工大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "四川省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.cdut.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "长安大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "陕西省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "西安电子科技大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "陕西省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "南京邮电大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_2",
+      "notes": [
+        "PDF unparseable/non-emp https://www.njupt.edu.cn/_upload/article/files/70/6f/9d15e4474236aa9ca927d8b41e10/8b467907-4f7f-4de3-910a-9a0767f4335b.pdf",
+        "PDF unparseable/non-emp https://www.njupt.edu.cn/_upload/article/files/70/6f/9d15e4474236aa9ca927d8b41e10/0ff1d15d-1559-4dff-9c8d-815e18ceb494.pdf",
+        "PDF unparseable/non-emp https://www.njupt.edu.cn/_upload/article/files/70/6f/9d15e4474236aa9ca927d8b41e10/5bbfa85d-5f04-4198-9cc0-920629ebb8b6.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "西北大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "陕西省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.nwu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "太原理工大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "山西省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "广西大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "广西壮族自治区",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_2",
+      "notes": [
+        "PDF skip https://dwxwgk.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=991568042&wbfileid=11422007 -> ERR:HTTPError",
+        "PDF skip https://dwxwgk.gxu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=991568042&wbfileid=11422006 -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "内蒙古大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "内蒙古自治区",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "辽宁大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "辽宁省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "大连海事大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "辽宁省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "西南交通大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "四川省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": [
+        "PDF skip https://infpub.swjtu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1741973329&wbfileid=C580A54D1C42D9D3ADCB4E41F55B51A7 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://infpub.swjtu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1741973329&wbfileid=28D37388EB36532AE73A5C7D370CF2BC -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://infpub.swjtu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1741973329&wbfileid=FBF0FEF56AA246E40C6EAD5271171FBF -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://infpub.swjtu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1741973329&wbfileid=E00D2DB2D0014853011D05901BCF5679 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://infpub.swjtu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1741973329&wbfileid=BACE42D8C956408612C59E0286C73030 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://infpub.swjtu.edu.cn/__local/9/E0/83/6B4CFC5E45453ED056FA2228397_46501875_2C7551.pdf?e=.pdf -> ERR:HTTPError",
+        "PDF skip https://infpub.swjtu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1741973329&wbfileid=7D6872F483BDE0A0ECD63FC759738B5B -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://infpub.swjtu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1741973329&wbfileid=8045AC4BD46DAB9D594E097BF2BC3204 -> WAF_OR_AUTH_SKIPPED"
+      ]
+    },
+    {
+      "uni_name_cn": "贵州大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "贵州省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_1",
+      "notes": [
+        "https://www.gzu.edu.cn/18097/list.htm -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "东北师范大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "吉林省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "东北农业大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "黑龙江省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "山西大学",
+      "uni_tier": "DoubleFirstClass",
+      "province": "山西省",
+      "seeds_tried": 2,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "青海大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "青海省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "新疆大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "新疆维吾尔自治区",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "石河子大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "新疆维吾尔自治区",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.shzu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "武汉理工大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "湖北省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_4",
+      "notes": [
+        "https://xxgk.whut.edu.cn/xsgl/xsjy/zlnb/ -> ERR:URLError",
+        "PDF unparseable/non-emp http://xxgk.whut.edu.cn/xsgl/xsjy/zlnb/201402/P020160101759537644652.pdf",
+        "PDF unparseable/non-emp http://xxgk.whut.edu.cn/xsgl/xsjy/zlnb/201501/P020150109616364318217.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "北京建筑大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "北京市",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_1",
+      "notes": [
+        "https://xxgk.bucea.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "延边大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "吉林省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.ybu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "天津财经大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "天津市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.tjufe.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "首都经济贸易大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "北京石油化工学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "北京市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "陕西师范大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "陕西省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": [
+        "PDF unparseable/non-emp https://xxgk.snnu.edu.cn/__local/5/87/E5/2EF5423753F8265681041AED37D_5DE5FDC8_590865.pdf",
+        "PDF skip https://xxgk.snnu.edu.cn/2019jyzl.pdf -> ERR:HTTPError",
+        "PDF unparseable/non-emp https://xxgk.snnu.edu.cn/__local/4/1C/E4/43331ADFFD620757FA24F885FFB_FC5678BC_BBBB15.pdf",
+        "PDF unparseable/non-emp https://xxgk.snnu.edu.cn/__local/1/8C/F6/6D853B29C17D97CE4BAB927FA90_6D26AF6B_783C31.pdf",
+        "PDF unparseable/non-emp https://xxgk.snnu.edu.cn/__local/1/DE/88/F647E0DB7AFDC9011944FC835E6_0B31743D_4D3D9C.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "上海商学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.sbs.edu.cn/xxgklm/xsswgl/bysjyzlndbg/index.htm -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "华东政法大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.ecupl.edu.cn/ -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "上海海事大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.shmtu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "上海工程技术大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.sues.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "上海对外经贸大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.suibe.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "天津商业大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "天津市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "宁夏大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "宁夏回族自治区",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "扬州大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.yzu.edu.cn/ -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "南京工业大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "华南师范大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "广东省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_5",
+      "notes": [
+        "https://xxgk.scnu.edu.cn/category/quality/q7/ -> ERR:RemoteDisconnected"
+      ]
+    },
+    {
+      "uni_name_cn": "温州大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "浙江省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://job.wzu.edu.cn/news/index/tag/jyzlbg -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "南京大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_8",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "浙江万里学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "浙江省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://career.zwu.edu.cn/jyzlbg/list.htm -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "上海外国语大学贤达经济人文学院",
+      "uni_tier": "Regional_Applied_Private",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_3",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "浙江工业大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "浙江省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.zjut.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "杭州电子科技大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "浙江省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "浙江财经大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "浙江省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.zufe.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "浙江农林大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "浙江省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "浙江科技大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "浙江省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "黄山学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "安徽省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "东北林业大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "黑龙江省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_3",
+      "notes": [
+        "PDF skip https://xxgk.nefu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1680665402&wbfileid=86A0BD179E4F4D11B925C8537C842237 -> WAF_OR_AUTH_SKIPPED",
+        "PDF unparseable/non-emp https://xxgk.nefu.edu.cn/virtual_attach_file.vsb?afc=pMz-v4LNLZL7lPU68QkMzT2LNCioz9_8nlUbL4rfLR9ao7-0gihFp2hmCIa0nkysUShfn1yinRCsoR-iUmnRMR7iM4UDMRN4LRWfLRCYnlrFU4l4MRlbMRrFLzfkU8LaUYbaQ2Ceo4-aLm7PLm-853SZjoILT3q_T3SZtJINX3IxXm-aLmdTOCKtKb5NJWKjTWBTOgdNJWKwxHmXAZBt1/5TNCwJv2nto4xZ_26Kp1hXptQ0g47PL490MR-YM1bw62F8c&oid=1680665402&tid=1138&nid=4226&e=.pdf",
+        "PDF unparseable/non-emp https://xxgk.nefu.edu.cn/virtual_attach_file.vsb?afc=pLmTvfMzGPo7rfM67Q2Uz7PM77ZUm-_8Mm6RL8CbU8UbozN0gihFp2hmCIa0nkysUShfn1yinRCsoR-iUmnRMR7iM4UDMRN4LRWfLRCYnlrFU4l4MRlbMRrFLzfkU8LaUYbaQ2Ceo4Oe_dAjqDZ0qIbtpYyPLzLZg4UYLmCJqdFnx&oid=1680665402&tid=1138&nid=4226&e=.pdf",
+        "PDF skip https://xxgk.nefu.edu.cn/virtual_attach_file.vsb?afc=2U4Ld4MzliUm7PM-lQVnm9Yo77DLlQWfMzNZnRUYLmWVo7-0gihFp2hmCIa0Lkh7M1yPM1yDnRGZMzWVLz7iLmvDMmTkLR6kn7LaoRv8L4AFM49Dn7lbn7QFL8lanR-sgjfNQmOeo4xZ_26Kp1hXptQ0g47PL490L4N8LSbw62H8c&oid=1680665402&tid=1138&nid=3941&e=.pdf -> ERR:URLError",
+        "PDF unparseable/non-emp https://xxgk.nefu.edu.cn/virtual_attach_file.vsb?afc=hMRC3PnNr2L874MB46fLR-DUzLDMRQGVU8MVnNQ2nm-YM870gihFp2hmCIa0MYhkUYy4LShVUzM7n7lPL4fRMmNiUNr2M47ZLR6kMlLaMNrFoR6kn7-iLlMFLzl4nlQRgjfNQmOeMz9DMm74oRl8MDrmL1baQ2CeosAZQDxJgDTJQty0Lz74okyPL49ZgtA8pUfcc&oid=1680665402&tid=1138&nid=1388&e=.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "安徽艺术学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "安徽省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://www.ahua.edu.cn/xxgk/jyzlbg/list.htm -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "芜湖学院",
+      "uni_tier": "Regional_Applied_Private",
+      "province": "安徽省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "安徽新华学院",
+      "uni_tier": "Regional_Applied_Private",
+      "province": "安徽省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "福建农林大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "福建省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.fafu.edu.cn/5376/list.htm -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "福建师范大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "福建省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "上海电力大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_7",
+      "notes": [
+        "PDF unparseable/non-emp https://xxgk.shiep.edu.cn/_upload/article/files/87/a3/216c466f43b49a77f8952331db7e/6db229bc-7d96-416d-b034-e612487bc68b.pdf",
+        "PDF unparseable/non-emp https://xxgk.shiep.edu.cn/_upload/article/files/fb/61/f160fd1f4828b61c852e928dab83/4a479687-19ae-414f-9dc4-2e4154332ae1.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "合肥大学",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "安徽省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_7",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "暨南大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "广东省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_3",
+      "notes": [
+        "PDF unparseable/non-emp https://xxgk.jnu.edu.cn/_upload/article/files/5c/4d/e69060a54c64b596bb4a47627f8a/cec3f5eb-e8ec-4c42-89b2-dfd64be902ba.pdf",
+        "PDF unparseable/non-emp https://xxgk.jnu.edu.cn/_upload/article/files/d0/2e/b349fab04d8aac80f3c86eaa6ba6/ca0b7e6a-1ad4-4fa8-b5c6-82a06c3e3c84.pdf",
+        "PDF unparseable/non-emp https://xxgk.jnu.edu.cn/_upload/article/files/c5/a4/01a62b924485979ba9a3ca4e7146/303bd7fb-bc78-4ee7-9d16-07333408d449.pdf",
+        "PDF unparseable/non-emp https://xxgk.jnu.edu.cn/_upload/article/files/39/96/e19c57274852a1552138a563f47f/80cb28f7-69a6-4311-96ee-cafe1d4aa7a4.pdf",
+        "PDF unparseable/non-emp https://xxgk.jnu.edu.cn/_upload/article/files/cf/89/d427ecb440449ef9c42fea4463ae/5248cdfd-3174-4b22-ab15-44a6dee41e54.pdf",
+        "PDF unparseable/non-emp https://xxgk.jnu.edu.cn/_upload/article/files/56/c5/eee927524e9292a12d497fd43b42/71750017-114e-47a6-aa1f-8a75e8880ca7.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "上海政法学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_8",
+      "notes": [
+        "PDF unparseable/non-emp https://xxgk.shupl.edu.cn/_upload/article/files/8d/ab/d7b243cf47d3ac6f1afc1d72f5a8/ff68666e-350c-42bf-90bf-eb6d5e559d21.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "河南师范大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "河南省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_2",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "深圳大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "广东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "广东工业大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "广东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "武汉科技大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "湖北省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "广州大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "广东省",
+      "seeds_tried": 2,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://jy.gzhu.edu.cn/index.php/web/index/special-detail?id=539 -> WAF_OR_AUTH_SKIPPED"
+      ]
+    },
+    {
+      "uni_name_cn": "广东外语外贸大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "广东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF skip https://gwcareer.gdufs.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1536175472&wbfileid=8587E5CAFDC3C0CD99373CCD38922998 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://gwcareer.gdufs.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1536175472&wbfileid=45EADDB223C743C68860E8FD1D1BCCDC -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://gwcareer.gdufs.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1536175472&wbfileid=0E6FA71F3A3C2959B968A9F606A1CBE5 -> WAF_OR_AUTH_SKIPPED"
+      ]
+    },
+    {
+      "uni_name_cn": "江苏大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_5",
+      "notes": [
+        "PDF skip https://xxgk.ujs.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1347512608&wbfileid=A82CC065D9A8FAA8BB421C01002FA9E1 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.ujs.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1347512608&wbfileid=C9537A75B92430B89F0DD568EDF278E3 -> WAF_OR_AUTH_SKIPPED"
+      ]
+    },
+    {
+      "uni_name_cn": "中北大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "山西省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://zbxxgk.nuc.edu.cn/xxgk/jxzlxx/gxbysjyzlndbg.htm -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "广东石油化工学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "广东省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "内蒙古工业大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "内蒙古自治区",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.imut.edu.cn/ -> WAF_OR_AUTH_SKIPPED"
+      ]
+    },
+    {
+      "uni_name_cn": "上海理工大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_7",
+      "notes": [
+        "PDF unparseable/non-emp https://xxgk.usst.edu.cn/_upload/article/files/4e/84/17509300483d92d11fd590fc8775/bb7f5e50-1335-40f0-b4e4-23829233b280.pdf",
+        "PDF unparseable/non-emp https://xxgk.usst.edu.cn/_upload/article/files/5e/6f/5a961750484391ef2428bf008f7f/bc689c31-e4f3-488f-b327-8b8441f2762c.pdf",
+        "PDF unparseable/non-emp https://xxgk.usst.edu.cn/_upload/article/files/6a/9a/f2eafd0d48609fd8fa42efe2d18a/9e4d1ea7-e731-4177-9e8d-7e0c0bddcfd9.pdf",
+        "PDF unparseable/non-emp https://xxgk.usst.edu.cn/_upload/article/files/6e/67/9613158f413a99067269e73daf1a/5f9390de-a40c-49ee-999f-c9d327a0cd1a.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "甘肃医学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "甘肃省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "沈阳医学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "辽宁省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "山东师范大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "山东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.sdnu.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "青岛大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "山东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "燕山大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "河北省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "东北财经大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "辽宁省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.dufe.edu.cn/ -> TOO_SMALL"
+      ]
+    },
+    {
+      "uni_name_cn": "湖南农业大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "湖南省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "西南政法大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "重庆市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.swupl.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "重庆邮电大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "重庆市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://xxgk.cqupt.edu.cn/ -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "华东交通大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "江西省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "阜阳理工学院",
+      "uni_tier": "Regional_Applied_Private",
+      "province": "安徽省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "武汉交通职业学院",
+      "uni_tier": "Vocational_College_Public",
+      "province": "湖北省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF skip https://xxgk.whtcc.edu.cn/__local/2/F1/C0/A082768B6C9CA9FC4420773547D_F5905836_194245D.pdf -> ERR:HTTPError"
+      ]
+    },
+    {
+      "uni_name_cn": "苏州工业职业技术学院",
+      "uni_tier": "Vocational_College_Public",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "黄冈职业技术学院",
+      "uni_tier": "Vocational_College_Public",
+      "province": "湖北省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF skip https://www.hgpu.edu.cn/upload/history/main/article/2018/12/2018122617280101.pdf -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "深圳职业技术大学",
+      "uni_tier": "Vocational_Undergrad_Public",
+      "province": "广东省",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "https://www.szpu.edu.cn/xxgk1/jxzl/zlnb.htm -> ERR:URLError"
+      ]
+    },
+    {
+      "uni_name_cn": "上海财经大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF unparseable/non-emp https://gongkai.sufe.edu.cn/_upload/article/files/9f/53/ca8ba98648e6b7613c50aa5eee66/861ceda8-84e1-4ae5-9527-80781f87c401.pdf",
+        "PDF skip https://gongkai.sufe.edu.cn/_upload/article/files/ad/75/b419cf74465abbc1ee3d9147e448/96cce0c5-f57b-4bd5-9dbe-4d9afefb6624.pdf -> ERR:HTTPError",
+        "PDF unparseable/non-emp https://gongkai.sufe.edu.cn/_upload/article/files/a9/79/80bb48334a4497b74e307764a691/29191a4e-09e3-439c-a197-437b17f98f09.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "泰州职业技术学院",
+      "uni_tier": "Vocational_College_Public",
+      "province": "江苏省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": [
+        "PDF skip https://xxgk.tzpc.edu.cn/_upload/article/files/a9/32/79e0caa845b6b701c194c2bf2061/59bf9c89-4b1a-4619-a35f-dfc254fb921b.pdf -> ERR:HTTPError",
+        "PDF unparseable/non-emp https://xxgk.tzpc.edu.cn/_upload/article/files/56/49/c56bdbdf431c85af88dd068391e3/5a914a4c-aa70-4036-a85a-5f791b3d3744.pdf",
+        "PDF unparseable/non-emp https://xxgk.tzpc.edu.cn/_upload/article/files/2e/2a/c1159ad04e50b1e8f71e88db567e/9192d93a-8073-49ed-a471-8b5b79841370.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "云南国土资源职业学院",
+      "uni_tier": "Vocational_College_Public",
+      "province": "云南省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "黄冈师范学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "湖北省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_6",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "马鞍山职业技术学院",
+      "uni_tier": "Vocational_College_Public",
+      "province": "安徽省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_1",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "武汉华夏理工学院",
+      "uni_tier": "Regional_Applied_Private",
+      "province": "湖北省",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_7",
+      "notes": [
+        "PDF skip https://xxgk.whhxit.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1923992983&wbfileid=79765D1AA935AF94F0768910FF857853 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.whhxit.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1923992983&wbfileid=879F2E015FFE93F44943DBE815088820 -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.whhxit.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1923992983&wbfileid=969C08791869ECA7FB2E654B128C41BE -> WAF_OR_AUTH_SKIPPED",
+        "PDF skip https://xxgk.whhxit.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1923992983&wbfileid=27FA09BCC6C15E62651389F0AD18515F -> WAF_OR_AUTH_SKIPPED"
+      ]
+    },
+    {
+      "uni_name_cn": "陕西科技大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "陕西省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_6",
+      "notes": [
+        "PDF unparseable/non-emp https://xxgk.sust.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1678026834&wbfileid=09B6DEEE2CE76708FD1109CB7BCE7378"
+      ]
+    },
+    {
+      "uni_name_cn": "上海科学技术职业学院",
+      "uni_tier": "Vocational_College_Public",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_5",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "承德医学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "河北省",
+      "seeds_tried": 2,
+      "status": "EXTRACTED_2",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "浙江工商大学",
+      "uni_tier": "Provincial_Key_Public",
+      "province": "浙江省",
+      "seeds_tried": 3,
+      "status": "EXTRACTED_5",
+      "notes": []
+    },
+    {
+      "uni_name_cn": "北京理工大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "北京市",
+      "seeds_tried": 3,
+      "status": "NO_PARSEABLE_PUBLIC_PDF",
+      "notes": [
+        "PDF unparseable/non-emp https://xxgk.bit.edu.cn/docs/20201010093651386839.pdf",
+        "PDF unparseable/non-emp https://xxgk.bit.edu.cn/docs/2021-09/19c6a580920742a7aff092316431c5b1.pdf",
+        "PDF unparseable/non-emp https://xxgk.bit.edu.cn/docs/2020-11/35694142bc1540ddaecbbdb01fca9658.pdf",
+        "PDF unparseable/non-emp https://xxgk.bit.edu.cn/docs//2021-09/19c6a580920742a7aff092316431c5b1.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "上海外国语大学",
+      "uni_tier": "211_DoubleFirstClass",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_5",
+      "notes": [
+        "PDF unparseable/non-emp https://info.shisu.edu.cn/_upload/article/files/47/09/8c2aa0754dd9bdaef77fec6cb0ef/5cd436ed-fb08-45aa-896f-5100f3b02ee9.pdf",
+        "PDF unparseable/non-emp https://info.shisu.edu.cn/_upload/article/files/ee/7c/6743cd454457985d59d3a6f1f919/1d6a13c0-fb81-471c-afb5-4425e2467079.pdf",
+        "PDF unparseable/non-emp https://info.shisu.edu.cn/_upload/article/files/1b/fd/982b353349f799e910844ebaad6c/83790eb4-5d74-49cf-ab87-19607e7b2b3e.pdf",
+        "PDF unparseable/non-emp https://info.shisu.edu.cn/_upload/article/e4/0f/99b9092b4f269926cd78c1bfec57/5516916b-07b9-48fe-9ee0-afd314e52d7c.pdf",
+        "PDF unparseable/non-emp https://info.shisu.edu.cn/_upload/article/d6/8c/58468b684ac5a271a47c813813e3/3c614cba-27a3-4527-bc2b-17b023825774.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "复旦大学",
+      "uni_tier": "985_DoubleFirstClass_A",
+      "province": "上海市",
+      "seeds_tried": 1,
+      "status": "EXTRACTED_3",
+      "notes": [
+        "PDF unparseable/non-emp https://xxgk.fudan.edu.cn/_upload/article/files/b5/d4/baec292f421f9f8b589ef7d4d8ec/54e86ed1-03c7-46df-8741-402abc126dbd.pdf",
+        "PDF unparseable/non-emp https://xxgk.fudan.edu.cn/_upload/article/files/a5/6e/8138a563483ea6d78b7e3efa8d0b/276a9ced-5fd6-4edf-9da9-9de953a6ec93.pdf",
+        "PDF unparseable/non-emp https://xxgk.fudan.edu.cn/_upload/article/files/51/d2/533c40184e97903403ddd23d7aed/f2d22aee-e0f6-4c5c-9386-958717806dc2.pdf",
+        "PDF unparseable/non-emp https://xxgk.fudan.edu.cn/_upload/article/files/e3/14/e51e620645bfb194882c555b1bc7/c81946e2-8933-4590-88b9-d8769d081977.pdf",
+        "PDF unparseable/non-emp https://xxgk.fudan.edu.cn/_upload/article/files/c6/53/0a342a17412db5a2d26d2fb01aea/2855649f-e95d-4395-b23d-47640d502dda.pdf",
+        "PDF unparseable/non-emp https://xxgk.fudan.edu.cn/_upload/article/e2/37/b87341a64bcc81f9eed1b753777d/7610ccfc-cd94-46a7-930b-a80238a670e4.pdf",
+        "PDF unparseable/non-emp https://xxgk.fudan.edu.cn/_upload/article/5b/52/5c8282e14fa585d3eb12cfbc26f2/5192eee0-9cd5-40e6-8805-aba0bbbf0cac.pdf"
+      ]
+    },
+    {
+      "uni_name_cn": "蚌埠学院",
+      "uni_tier": "Regional_Applied_Public",
+      "province": "安徽省",
+      "seeds_tried": 3,
+      "status": "EXTRACTED_3",
+      "notes": []
+    }
+  ],
+  "verbatim_evidence_by_record": {
+    "上海外国语大学_2018": {
+      "total_graduates": "规模与结构2018届本科毕业生共计1475人。其中，男生356人，占毕业生总数的",
+      "ba_graduates": "业生规模与结构2018届本科毕业生共计1475人。其中，男生356人，占毕业生总数的",
+      "dest_rate": "，共有1439人确定了毕业去向，整体就业率为97.56%。其中，继续读研160人（含研究",
+      "it_tech_ind_rate": "% 10.23% 11.31% 信息传输、软件和信息技术服务业12.48% 12.50% 12.52% 制"
+    },
+    "上海外国语大学_2019": {
+      "total_graduates": "规模与结构2019届本科毕业生共计1448人。其中，男生285人，占毕业生总数的",
+      "ba_graduates": "业生规模与结构2019届本科毕业生共计1448人。其中，男生285人，占毕业生总数的",
+      "ma_graduates": "业生规模与结构2019届硕士毕业生共计952人。其中，男生197人，占毕业生总数的",
+      "phd_graduates": "业生规模与结构2019届博士毕业生共计101人。其中，男生36人，占毕业生总数的3",
+      "dest_rate": "10人确定了毕业去向，本科毕业生就业率为97.38%。其中，继续读研172人（含研究",
+      "it_tech_ind_rate": "% 23.83% 22.72% 信息传输、软件和信息技术服务业12.50% 12.52% 18.43% 制"
+    },
+    "上海外国语大学_2020": {
+      "total_graduates": "规模与结构2020届本科毕业生共计1446人。其中，男生339人，占毕业生总数的",
+      "ba_graduates": "业生规模与结构2020届本科毕业生共计1446人。其中，男生339人，占毕业生总数的",
+      "ma_graduates": "业生规模与结构2020届硕士毕业生共计1022人。其中，男生215人，占毕业生总数的",
+      "phd_graduates": "业生规模与结构2020届博士毕业生共计101人。其中，男生37人，占毕业生总数的3",
+      "dest_rate": "截至2020年8月28日，毕业生总体毕业去向落实率为95.52%，位于上海市同类高校毕业去向落实",
+      "it_tech_ind_rate": "% 13.95% 15.40% 信息传输、软件和信息技术服务业12.52% 18.43% 15.40% 制"
+    },
+    "上海外国语大学_2021": {
+      "total_graduates": "家和人民多做贡献。 上外2021届毕业生共2748人，截至2021年8月27日，确定毕业",
+      "ba_graduates": "去向的为2650人，其中本科毕业生1508人，确定毕业去向的为1444人；研究生",
+      "ma_graduates": "业生规模与结构2021届硕士毕业生共计1130人。其中，男生223人，占毕业生总数的",
+      "phd_graduates": "业生规模与结构2021届博士毕业生共计110人。其中，男生40人，占毕业生总数的3",
+      "dest_rate": "定毕业去向的为1206人，毕业生总体毕业去向落实率为96.43%，位居上海市同类高校前列。本科生",
+      "ba_further_study_rate": "175人，参加国家地方项目2人。本科生深造率为41.98%。 国家地方项目2人，0.13%",
+      "it_tech_ind_rate": "% 15.40% 24.96% 信息传输、软件和信息技术服务业18.43% 15.40% 13.73% 制"
+    },
+    "上海外国语大学_2022": {
+      "total_graduates": "生就业创业工作任务。上外2022届毕业生共2845人，截至2022年8月31日，确定毕业",
+      "ba_graduates": "去向的为2722人，其中本科毕业生1447人， 确定毕业去向的为1368人；研究",
+      "ma_graduates": "业生规模与结构2022届硕士毕业生共计1325人。其中，男生275人，占毕业生总数的",
+      "phd_graduates": "业生规模与结构2022届博士毕业生共计73人。其中，男生25人，占毕业生总数的3",
+      "dest_rate": "定毕业去向的为1354人，毕业生总体毕业去向落实率为95.68%，位居上海市同类高校前列。其中，",
+      "ba_further_study_rate": "54人，参加国家地方项目22人。本科生深造率为45.75%。 国家地方项目22人，1.52",
+      "it_tech_ind_rate": "% 16.85% 15.09% 信息传输、软件和信息技术服务业15.40% 13.73% 12.64% 金"
+    },
+    "上海外国语大学贤达经济人文学院_2022": {
+      "dest_rate": "工作面临诸多挑战。数据显示，我校2022届毕业生毕业去向落实率为93.49%。在目前严峻复杂就业形势下，学校"
+    },
+    "上海外国语大学贤达经济人文学院_2023": {
+      "total_graduates": "构1. 毕业生总人数我校2023届毕业生总人数为2438人。 2. 毕业生的性别结构我校女生规",
+      "dest_rate": "月28日，我校2023届毕业生的毕业去向落实率为93.93%，绝大多数毕业生顺利落实具体去向"
+    },
+    "上海外国语大学贤达经济人文学院_2024": {
+      "total_graduates": "况 （一）毕业生情况学校2024届毕业生总人数为2621人，以上海（1199人， 45.75%"
+    },
+    "上海师范大学_2018": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "上海师范大学_2019": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "上海师范大学_2020": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "上海师范大学_2021": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "上海师范大学_2022": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "上海师范大学_2023": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "上海师范大学_2024": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "上海政法学院_2018": {
+      "ba_graduates": "9人。 从学历层次来看，本科毕业生2223人，占毕业生总数的97.37%；高职毕",
+      "dest_rate": "的就业统计数据，2018届毕业生总体就业率为97.55%，其中本科毕业生就业率为97.5",
+      "flexible_emp_rate": ".64%，政府机构占3.37%，灵活就业占3.29%,国家地方项目占0.79%，部队"
+    },
+    "上海政法学院_2019": {
+      "ba_graduates": "业生总人数的9.49%，本科毕业生2229人，占毕业生总数的88.88%；高职毕",
+      "ma_graduates": "5人。 从学历层次来看，硕士研究生238人，占毕业生总人数的9.49%，本科毕",
+      "dest_rate": "毕业生就业工作。2019届毕业生总体就业率为93.74%， 其中研究生就业率92.86%",
+      "flexible_emp_rate": ".21%，政府机构占5.49%，灵活就业占5.49%，事业单位占2.72%，国家地方"
+    },
+    "上海政法学院_2020": {
+      "ba_graduates": "总人数的12.89% ，本科毕业生2182人，占毕业生总数的87.11% 。 从",
+      "ma_graduates": "3人。 从学历层次来看，硕士研究生323人，占毕业生总人数的12.89% ，本",
+      "dest_rate": "业2223人，暂缓就业282人，总体就业率为88.74% ，其中研究生落实就业298人，",
+      "flexible_emp_rate": "8% ，党政机关占2.92% ，灵活就业占26.72% ，事业单位占4.81% ，国家"
+    },
+    "上海政法学院_2021": {
+      "total_graduates": "模及性别结构上海政法学院2021届毕业生共2712人，较去年增加207人。其中硕士研究生",
+      "ba_graduates": "生总人数的12.76%，本科毕业生2366人，占毕业生总人数的87.24%。 从",
+      "ma_graduates": "较去年增加207人。其中硕士研究生346人，占毕业生总人数的12.76%，本科",
+      "dest_rate": "月20日，学校2021届毕业生的毕业去向落实率为90.63%。 其中协议和合同就业率为61.",
+      "direct_emp_rate": "去向落实率为90.63%。 其中协议和合同就业率为61.39%，升学率为23.34%，灵活就业",
+      "flexible_emp_rate": ".39%，升学率为23.34%，灵活就业率为5.90%。 2数据来源：上海政法学院就业",
+      "it_tech_ind_rate": "业6.10% 建筑业3.86% 信息传输、软件和信息技术服务业6.04% 批发和零售业3.86% 金融业"
+    },
+    "上海政法学院_2022": {
+      "total_graduates": "模及性别结构上海政法学院2022届毕业生共2752人。其中硕士研究生346人，占毕业生总",
+      "ba_graduates": "生总人数的12.57%，本科毕业生2406人，占毕业生总人数的87.43%。从性",
+      "ma_graduates": "毕业生共2752人。其中硕士研究生346人，占毕业生总人数的12.57%，本科",
+      "dest_rate": "近五届超九成毕业生均实现了就业（总体去向落实率达92.02%）；其中本科毕业生去向落实率在经",
+      "direct_emp_rate": "业去向落实率为89.83%。其中协议和合同就业率为61.45%，升学率为27.00%，灵活就业",
+      "flexible_emp_rate": ".45%，升学率为27.00%，灵活就业率为1.38%。 2数据来源：上海政法学院就业",
+      "it_tech_ind_rate": "科学研究和技术服务业7.19% 信息传输、软件和信息技术服务业5.29% 教育5.14% 金融业5.22"
+    },
+    "上海政法学院_2023": {
+      "total_graduates": "模与性别结构上海政法学院2023届毕业生共2690人。其中本科毕业生2384人，占毕业生",
+      "ba_graduates": "毕业生共2690人。其中本科毕业生2384人，占毕业生总人数的88.62%；硕士",
+      "ma_graduates": "生总人数的88.62%；硕士研究生306人，占毕业生总人数的11.38%。从性",
+      "dest_rate": "截至2023年10月20日，学校2023届毕业生毕业去向落实率为90.71%。其中， 协议和合同就业率为65",
+      "direct_emp_rate": "向落实率为90.71%。其中， 协议和合同就业率为65.46%，升学率为23.98%，灵活就业",
+      "flexible_emp_rate": ".46%，升学率为23.98%，灵活就业率为1.26%。 毕业去向65.46% 23.",
+      "it_tech_ind_rate": "、社会保障和社会组织5.59% 信息传输、软件和信息技术服务业5.45% 信息传输、软件和信息技术服务业"
+    },
+    "上海政法学院_2024": {
+      "total_graduates": "模与性别结构上海政法学院2024届毕业生共2810人，其中本科毕业生2471人，占毕业生",
+      "ba_graduates": "毕业生共2810人，其中本科毕业生2471人，占毕业生总人数的87.94%；硕士",
+      "ma_graduates": "生总人数的87.94%；硕士研究生339人，占毕业生总人数的12.06%。从性",
+      "dest_rate": "月31日，学校2024届毕业生的毕业去向落实率为88.54%。其中， 本科毕业生的毕业去向落",
+      "direct_emp_rate": "职业三类。 从毕业去向构成来看，单位就业率为60.14%，升学率为27.19%，自由职业"
+    },
+    "上海政法学院_2025": {
+      "total_graduates": "模与性别结构上海政法学院2025届毕业生共计2759人，其中本科毕业生2437人，占毕业生",
+      "ba_graduates": "业生共计2759人，其中本科毕业生2437人，占毕业生总人数的88.33%；硕士",
+      "ma_graduates": "生总人数的88.33%；硕士研究生322人，占毕业生总人数的11.67%。 从",
+      "dest_rate": "截至2025年10月31日，学校2025届毕业生毕业去向落实率为93.62%。其中，本科毕业生落实率为95.",
+      "it_tech_ind_rate": "5.60% 10 4.05% 信息传输、软件和信息技术服务业96 5.38% 86 5.60% 10 4.0"
+    },
+    "上海理工大学_2019": {
+      "total_graduates": "稳居市属高校前列。 我校2019届毕业生总人数为6358人。截止到2019年8月31日，全校毕",
+      "ba_graduates": "，其中研究生2233人，本科生4125人。 1.1毕业生学历分布我校2019",
+      "ma_graduates": "业生总人数的0.69%；硕士生2189人，占毕业生总人数的34.43%；本科",
+      "phd_graduates": "我校2019届毕业生中，博士生44人，占毕业生总人数的0.69%；硕士生",
+      "dest_rate": "截止到2019年8月31日，全校毕业生就业率为96.48%。其中，国内外升学率为20.82",
+      "it_tech_ind_rate": "约人数的32.13%，到建筑业、信息传输、软件和信息技术服务业、金融业等就业1180人，占签约人数的31.62%，到基层就业的学生人数是2413"
+    },
+    "上海理工大学_2020": {
+      "total_graduates": "业率均保持较高水平。我校2020届毕业生总人数为6756人。截止到2020年12月28日， 全",
+      "ba_graduates": "，其中研究生2647人，本科生4109人。 1.1毕业生学历分布我校2020",
+      "ma_graduates": "，占总人数的0.93%；硕士研究生2584人，占总人数的38.25%；本科生41",
+      "phd_graduates": "我校2020届毕业生中，博士研究生63人，占总人数的0.93%；硕士研究生2",
+      "dest_rate": "到2020年12月28日， 全校毕业生就业率为97.13%。其中，国内外升学率为19.74",
+      "it_tech_ind_rate": "前三的单位行业类型分别是制造业、信息传输、软件和信息技术服务业、科学研究和技术服务业，分别占总签约人数的31.22%、14.81%、8.77%。不同"
+    },
+    "上海理工大学_2021": {
+      "total_graduates": "更高质量就业创业。 学校2021届毕业生总人数为6721人。截止到2021年12月31日，全校",
+      "ba_graduates": "生）共计6721人，其中本科生4025人，研究生2696人。 1.1毕业生学",
+      "ma_graduates": "占总人数的59.89%；硕士研究生2590人，占总人数的38.53%；博士研究生",
+      "phd_graduates": "占总人数的38.53%；博士研究生206人，占总人数的1.58%。 博士, 1",
+      "dest_rate": "止到2021年12月31日，全校毕业生毕业去向落实率为97.40%，其中本科生为97.22%、研究",
+      "it_tech_ind_rate": "% 13.08% 13.05% 信息传输、软件和信息技术服务业7.05% 4.62% 10.55% 建筑"
+    },
+    "上海理工大学_2022": {
+      "ba_graduates": "我校2022届毕业生中，本科生4036人，占总人数的59.44%；研究生27",
+      "dest_rate": "止到2022年12月31日，全校毕业生毕业去向落实率为97.05%，其中本科生为97.13%、 研",
+      "it_tech_ind_rate": "的用人单位行业类型分别是制造业，信息传输、软件和信息技术服务业，金融业，分别占总签就业协议形式就业人数的46.12%、13.01%、6.36%。不同"
+    },
+    "上海理工大学_2023": {
+      "ba_graduates": "我校2023届毕业生中，本科生3971人，占总人数的55.84%；研究生31",
+      "dest_rate": "截止2023年12月31日，我校2023届毕业生毕业去向落实率为96.84%， 其中：签就业协议就业3583"
+    },
+    "上海理工大学_2024": {
+      "ba_graduates": "总人数为7343人，其中本科生3972人，研究生3371人。截止到2024年",
+      "dest_rate": "1截止2024年8月31日，我校2024届毕业生毕业去向落实率为96.47%。其中，本科生96.73%、研究",
+      "it_tech_ind_rate": "用人单位行业类型分别是制造业， 信息传输、软件和信息技术服务业，科学研究和技术服务业，比例分别为36.79%、 10.47%、7.80%。"
+    },
+    "上海理工大学_2025": {
+      "total_graduates": "质量充分就业创业。 学校2025届毕业生总人数为7810人，其中本科生3996人，研究生381",
+      "ba_graduates": "总人数为7810人，其中本科生3996人，研究生3814人。截止到2025年",
+      "dest_rate": "人。截止到2025年8月31日，全校毕业去向落实率为95.44%。 1上海理工大学毕业生就业质量",
+      "it_tech_ind_rate": "分别是制造业 （40.59%），信息传输、软件和信息技术服务业（9.97%），科学研究和技术服务业（7.2"
+    },
+    "上海电力大学_2018": {
+      "total_graduates": "海电力大学2018届本科毕业生共2345人。其中，男生1557人，占毕业生总人",
+      "ba_graduates": "模上海电力大学2018届本科毕业生共2345人。其中，男生1557人，占毕业生总人",
+      "ma_graduates": "、生源情况介绍2018届硕士毕业生共405人，其中能源与机械工程学院72人，环境",
+      "dest_rate": "9月01日，2018届本科毕业生就业率为98.00%，基本实现充分就业。从具体毕业去",
+      "soe_emp_rate": "的首要选择。2018届毕业生中，国有企业占比为69.14%。国有企业、其他企业、中小企业、",
+      "it_tech_ind_rate": "和供应业” （34.30%）和“信息传输、软件和信息技术服务业”（16.70%）；这一行业流向与学校专业设置及"
+    },
+    "上海电力大学_2019": {
+      "total_graduates": "海电力大学2019届本科毕业生共2390人。其中，男生1628人，占毕业生总人",
+      "ba_graduates": "项目，调查面向2019届本科毕业生2390人，共回收问卷2172份，有效问卷回收",
+      "ma_graduates": "一生源情况介绍2019届硕士毕业生共504人，其中能源与机械工程学院77人，环境",
+      "dest_rate": "，学校2019届全校总体毕业生的就业率达到97.66%，毕业生整体就业落实情况好。从具",
+      "soe_emp_rate": "要选择。2019届硕士毕业生中，国有企业占比为75.79%；国有企业、三资企业、中小企业、",
+      "it_tech_ind_rate": "、“制造业”（14.63%）、“信息传输、软件和信息技术服务业”（11.74%）和“教育”（7.09%），这一"
+    },
+    "上海电力大学_2020": {
+      "total_graduates": "海电力大学2020届本科毕业生共2601人。其中，男生1775人，占本科毕业生",
+      "ba_graduates": "模上海电力大学2020届本科毕业生共2601人。其中，男生1775人，占本科毕业生",
+      "ma_graduates": "、生源情况介绍2020届硕士毕业生共621人（不含留学生），其中能源与机械工程学",
+      "dest_rate": "621名毕业生中，616人就业，整体就业率99.19%。 就业去向为：602人签约，1",
+      "soe_emp_rate": "毕业生首选。2020届毕业生中，国有企业占比为73.54%。 国有企业、三资企业、中小企业",
+      "it_tech_ind_rate": "气及水生产和供应业35.61% 信息传输、软件和信息技术服务业15.73% 制造业10.23% 科学研究和"
+    },
+    "上海电力大学_2021": {
+      "total_graduates": "海电力大学2021届本科毕业生共2358人。其中，男生1478人，占本科毕业生",
+      "ba_graduates": "模上海电力大学2021届本科毕业生共2358人。其中，男生1478人，占本科毕业生",
+      "ma_graduates": "要的主要指标。2021届硕士毕业生共770人（不含留学生），整体毕业去向落实率为",
+      "dest_rate": "毕业生共770人（不含留学生），整体毕业去向落实率为99.48%。其中签约721人，38人合同就",
+      "soe_emp_rate": "生首选。2021届硕士毕业生中，国有企业占比为72.72%。 国有企业、三资企业、中小企业",
+      "it_tech_ind_rate": "6.14% 制造业17.14% 信息传输、软件和信息技术服务业12.15% 科学研究和技术服务业6.07%"
+    },
+    "上海电力大学_2022": {
+      "total_graduates": "体规模学校2022届本科毕业生共2622人。从性别结构分析，男生1689人，占",
+      "ba_graduates": "）总体规模学校2022届本科毕业生共2622人。从性别结构分析，男生1689人，占",
+      "dest_rate": "及落实率学校2022届本科毕业生毕业去向落实率为93.63%。毕业去向分布详见下图。 协议和",
+      "it_tech_ind_rate": "3.57% 制造业15.18% 信息传输、软件和信息技术服务业7.37% 科学研究和技术服务业6.92%"
+    },
+    "上海电力大学_2023": {
+      "total_graduates": "体规模学校2023届本科毕业生共2532人。 从性别结构来看，男生1738人，",
+      "ba_graduates": "）总体规模学校2023届本科毕业生共2532人。 从性别结构来看，男生1738人，",
+      "ma_graduates": "）总体规模学校2023届硕士研究生共1154人。其中，男生828人，占硕士研究生总",
+      "dest_rate": "月1日，学校2023届本科毕业生毕业去向落实率为97.04%， 基本实现充分就业。 图1-"
+    },
+    "上海电力大学_2024": {
+      "total_graduates": "体规模学校2024届本科毕业生共2487人。从性别结构来看，男生1785人，占",
+      "ba_graduates": "）总体规模学校2024届本科毕业生共2487人。从性别结构来看，男生1785人，占",
+      "dest_rate": "8月31日，2024届本科毕业生毕业去向落实率为95.58%。 图1-2 2024届本科毕业"
+    },
+    "上海科学技术职业学院_2021": {
+      "total_graduates": "业生生源以上海生源为主，毕业生总人数达到564人，所占比例是38.03%。 非上海生",
+      "dest_rate": "情的影响，学校2021届毕业生的毕业去向落实率为98.18%，毕业生签约率为96.63%。（"
+    },
+    "上海科学技术职业学院_2022": {
+      "total_graduates": "业生生源以上海生源为主，毕业生总人数达到465人，所占比例是28.16%。 非上海生",
+      "dest_rate": "疫情影响，学校2022届毕业生的毕业去向落实率为98.18%，毕业生签约率为89.11%。（"
+    },
+    "上海科学技术职业学院_2023": {
+      "total_graduates": "业生生源以上海生源为主，毕业生总人数达到601人，所占比例是35.17%。 非上海生",
+      "dest_rate": "疫情影响，学校2023届毕业生的毕业去向落实率为99.65%，毕业生签约率为87.89%。（"
+    },
+    "上海科学技术职业学院_2024": {
+      "total_graduates": "业生生源以上海生源为主，毕业生总人数达到484人，所占比例是27.11%。 非上海生",
+      "dest_rate": "月29日，学校2024届毕业生的毕业去向落实率为98.21%。（图1-4所示） 图1-4毕业"
+    },
+    "上海科学技术职业学院_2025": {
+      "dest_rate": "月31日，学校2025届毕业生的毕业去向落实率为97.91%。（图1-5所示） 图1-5毕业"
+    },
+    "上海纽约大学_2023": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "上海纽约大学_2024": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "东北大学_2018": {
+      "total_graduates": "1毕业生规模情况东北大学2018届毕业生共8723人，其中本科毕业生4871人，研究生毕",
+      "ba_graduates": "毕业生共8723人，其中本科毕业生4871人，研究生毕业生3852人（硕士毕业生",
+      "ma_graduates": "其中本科生29931人，硕士研究生12166人，博士研究生3986人。学校围绕立德",
+      "phd_graduates": "硕士研究生12166人，博士研究生3986人。学校围绕立德树人的根本任务，在拔尖",
+      "dest_rate": "毕业生就业率为95.8%，研究生毕业生就业率为95.9%， 尚未落实就业单位的毕业生主要",
+      "it_tech_ind_rate": "就业行业流向情况毕业生年度制造业信息传输、软件和信息技术服务业教育科学研究、技术服务业金融业其他2016届38.6% 24.6% 2.7% 3.4%"
+    },
+    "东北大学_2019": {
+      "total_graduates": "1毕业生规模情况东北大学2019届毕业生共8520人，其中本科毕业生4783人，研究生毕",
+      "ba_graduates": "毕业生共8520人，其中本科毕业生4783人，研究生毕业生3737人（硕士毕业生",
+      "ma_graduates": "其中本科生30059人，硕士研究生13212人，博士研究生4176人。学校围绕立德",
+      "phd_graduates": "硕士研究生13212人，博士研究生4176人。学校围绕立德树人的根本任务，在拔尖",
+      "dest_rate": "毕业生就业率为95.5%，研究生毕业生就业率为95.3%，尚未落实就业单位的毕业生主要为",
+      "it_tech_ind_rate": "用人单位所在行业 TOP5制造业信息传输、软件和信息技术服务业科学研究、技术服务业教育建筑业34.8% 19.6% 10.7% 8%"
+    },
+    "东北大学_2020": {
+      "total_graduates": "1毕业生规模情况东北大学2020届毕业生共9294人，其中本科毕业生4823人，研究生毕",
+      "ba_graduates": "毕业生共9294人，其中本科毕业生4823人，研究生毕业生4471人（硕士毕业生",
+      "ma_graduates": "其中本科生30059人，硕士研究生13212人，博士研究生4176人。学校围绕立德",
+      "phd_graduates": "硕士研究生13212人，博士研究生4176人。学校围绕立德树人的根本任务，在拔尖",
+      "dest_rate": "年12月底，我校2020届本科生毕业去向落实率为87.4%（其中有就业意愿学生毕业去向落实",
+      "direct_emp_rate": "。2020届毕业生中到高层次用人单位就业比例为50.1%。众多国内重点行业和领域内领军单",
+      "it_tech_ind_rate": "用人单位所属行业 TOP5制造业信息传输、软件和信息技术服务业科学研究、技术服务业教育建筑业30.9% 16.7% 11.6% 8.9"
+    },
+    "东北大学_2021": {
+      "total_graduates": "截至8月31日，东北大学2021届毕业生共计9387人，其中本科毕业生4785人，研究生毕",
+      "ba_graduates": "业生共计9387人，其中本科毕业生4785人，研究生毕业生4602人（硕士毕业生",
+      "ma_graduates": "研究生毕业生4602人（硕士毕业生4202人，博士毕业生400人1）。 二、毕业",
+      "phd_graduates": "（硕士毕业生4202人，博士毕业生400人1）。 二、毕业生性别结构2021届",
+      "dest_rate": "总体为92.0%。 其中，本科生毕业去向落实率为89.2%，研究生为95.0%。暂不就业的"
+    },
+    "东北大学_2022": {
+      "total_graduates": "分一、毕业生规模东北大学2022届毕业生共计9934人，其中本科毕业生4947人，研究生毕",
+      "ba_graduates": "业生共计9934人，其中本科毕业生4947人，研究生毕业生4987人（硕士毕业生",
+      "ma_graduates": "研究生毕业生4987人（硕士毕业生4441人，博士毕业生546人）。 二、毕业生",
+      "phd_graduates": "（硕士毕业生4441人，博士毕业生546人）。 二、毕业生性别结构2022届毕",
+      "dest_rate": "率总体为91.5%。其中，本科生毕业去向落实率为88.0%，研究生为94.9%。暂不就业的"
+    },
+    "东北林业大学_2019": {
+      "total_graduates": "生规模学校2019届本科毕业生共计4656人，其中男生2376人，占51.03%",
+      "ba_graduates": "毕业生规模学校2019届本科毕业生共计4656人，其中男生2376人，占51.03%",
+      "ma_graduates": "毕业生总数的9.07%。硕士生1273人，占毕业生总数的90.93%。具体结",
+      "phd_graduates": "究生共有1400人，其中博士生127人，占毕业生总数的9.07%。硕士生1",
+      "dest_rate": "自主创业、灵活就业等形式就业，就业率为94.76%3。 图1.2 2019届本科毕",
+      "it_tech_ind_rate": "11% 2建筑业20.44% 3信息传输、软件和信息技术服务业13.82% 4教育8.11% 5金融业3."
+    },
+    "东北林业大学_2022": {
+      "ba_graduates": "科生2.9万余人， 其中本科生19428人、研究生9779人。现有教职员工24",
+      "ma_graduates": "本科生4756人、 毕业硕士生1763人、毕业博士生125人。研究生总量逐年",
+      "phd_graduates": "业硕士生1763人、毕业博士生125人。研究生总量逐年递增，比2021届增"
+    },
+    "东北林业大学_2023": {
+      "total_graduates": "（一）毕业生总人数我校2023届毕业生总人数为6906人。性别结构方面，男女性别比为1.04",
+      "ba_graduates": "日制本科生3万余人，其中本科生19761人、研究生10737人。现有教职员工2",
+      "dest_rate": "月31日，我校2023届毕业生的总体毕业去向落实率为80.80% ， 其中本科 、 硕士 、 博",
+      "it_tech_ind_rate": "、建筑业（24.57%），其次是信息传输、软件和信息技术服务业（9.00%）；硕士毕业生主要就业于制造业（"
+    },
+    "中国石油大学（北京）_2019": {
+      "total_graduates": "（网页版和手机版），我校2019届毕业生共计3994人，全员参与了毕业生调查，在对重复数据",
+      "ba_graduates": "春季毕业生21名），其中本科毕业生1921名，硕士研究生毕业生1826名，博士研",
+      "ma_graduates": "究生毕业生2073名中，硕士研究生1826人，其中男生1082人，女生744人；",
+      "phd_graduates": "082人，女生744人；博士研究生247人，其中男生192人，女生55人。按性",
+      "dest_rate": "2.1总体就业状况2019届全校总体就业率为96.97%，其中本科就业率为96.10%，",
+      "it_tech_ind_rate": "道更加多元、就业机会更加丰富。 信息传输、软件和信息技术服务业22.13% 电力、热力、燃气及水生产和供应"
+    },
+    "中国石油大学（北京）_2021": {
+      "total_graduates": "（网页版和手机版），我校2021届毕业生共计3935人，回收有效问卷为3291份，占毕业生",
+      "ba_graduates": "有毕业生3935名，其中本科毕业生1937名，硕士研究生毕业生1813名，博士研",
+      "ma_graduates": "生149人，女生36人；硕士研究生1813人，其中男生1076人，女生737人。",
+      "phd_graduates": "业单位性质分析2021届博士研究生185人，就业172人中，赴教育、科研单位就",
+      "dest_rate": "体毕业去向落实情况2021届全校总体毕业去向落实率为96.87%，其中本科毕业去向落实率为95."
+    },
+    "中国矿业大学_2025": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "中国科学技术大学_2019": {
+      "total_graduates": "19年10月底统计，学校2019届毕业生共5955人。其中本科1722人， 占毕业生总数",
+      "dest_rate": "9年10月底统计，学校2019届毕业生就业率为95.0%。其中，本科、 硕士和博士的就业",
+      "it_tech_ind_rate": "行业来看，毕业生去向最多的行业是信息传输、软件和信息技术服务业， 比例达40%以上，其次是科学研究和技术服务业"
+    },
+    "中国科学技术大学_2020": {
+      "total_graduates": "20年10月底统计，学校2020届毕业生共6213人。其中本科1780人， 占毕业生总数",
+      "dest_rate": "0年10月底统计，学校2020届毕业生就业率为94.9%。其中，本科、 硕士和博士的就业",
+      "it_tech_ind_rate": "行业来看，毕业生去向最多的行业是信息传输、软件和信息技术服务业， 比例达30%以上，其次是科学研究和技术服务业"
+    },
+    "中国科学技术大学_2021": {
+      "total_graduates": "21年11月底统计，学校2021届毕业生共7138人。其中本科1725人，占毕业生总数的",
+      "dest_rate": "1月底统计，学校2021届毕业生总毕业去向落实率为94.1%。其中，本科、硕士和博士的毕业去",
+      "it_tech_ind_rate": "服务业，比例达29.7%，其次是信息传输、软件和信息技术服务业、教育，比例分别达23.4%和16.1%。各学历层次毕业生就"
+    },
+    "中国科学技术大学_2022": {
+      "total_graduates": "2022年11月底，我校2022届毕业生共5965人，其中，本科毕业生共1850人（含第",
+      "ba_graduates": "业生共5965人，其中，本科毕业生共1850人（含第二学士学位8人），硕士研究生共",
+      "ma_graduates": "（含第二学士学位8人），硕士研究生共2938人，博士研究生共1177人。学历结构如",
+      "phd_graduates": "硕士研究生共2938人，博士研究生共1177人。学历结构如图1所示。 图1 202",
+      "dest_rate": "年11月底，我校2022届毕业生总体毕业去向落实率为94.1%。 各学历层次毕业生毕业去向落实"
+    },
+    "中国科学技术大学_2023": {
+      "total_graduates": "2023年11月底，我校2023届毕业生共7083人，其中，本科毕业生共1792人，硕士",
+      "ba_graduates": "业生共7083人，其中，本科毕业生共1792人，硕士研究生共3933人，博士研究生",
+      "ma_graduates": "本科毕业生共1792人，硕士研究生共3933人，博士研究生共1358人。学历结构如",
+      "phd_graduates": "硕士研究生共3933人，博士研究生共1358人。学历结构如图1所示。 图1 202",
+      "dest_rate": "年11月底，我校2023届毕业生总体毕业去向落实率为91.9%。把毕业去向按升学、就业和待定三",
+      "it_tech_ind_rate": "元化。就业行业排名前五的分别是：信息传输、软件和信息技术服务业（24.1%）、制造业（21.9%）、科学研"
+    },
+    "中国美术学院_2024": {
+      "total_graduates": "总体规模与学历结构学校2024届毕业生总人数为2662人。其中，本科毕业生1780人，硕士毕",
+      "ba_graduates": "人数为2662人。其中，本科毕业生1780人，硕士毕业生782人， 博士毕业生1",
+      "ma_graduates": "，本科毕业生1780人，硕士毕业生782人， 博士毕业生100人，分别占毕业生",
+      "phd_graduates": "，硕士毕业生782人， 博士毕业生100人，分别占毕业生总人数的66.86%、",
+      "dest_rate": "月30日，学校2024届毕业生的毕业去向落实率为90.08%，其中本科、 硕士、博士毕业生的"
+    },
+    "中国药科大学_2021": {
+      "total_graduates": "结构 （一）学历结构我校2021届毕业生总数为4358人，其中博士生227人（占比5.21%",
+      "ba_graduates": "人（占比26.78%），本科生2770人（占比63.56%），专科生194人",
+      "ma_graduates": "7人（占比5.21%），硕士生1167人（占比26.78%），本科生2770",
+      "phd_graduates": "生总数为4358人，其中博士生227人（占比5.21%），硕士生1167人",
+      "dest_rate": "2021年12月31日，就业困难毕业生毕业去向落实率达到94%，高于学校平均。 五、实施“精准"
+    },
+    "中国药科大学_2022": {
+      "total_graduates": "结构 （一）学历结构我校2022届毕业生总数为4383人，其中博士生219人（占比5.0%）",
+      "ba_graduates": "人（占比30.55%），本科生2679人（占比61.12%），专科生146人",
+      "ma_graduates": "19人（占比5.0%），硕士生1339人（占比30.55%），本科生2679",
+      "phd_graduates": "生总数为4383人，其中博士生219人（占比5.0%），硕士生1339人（"
+    },
+    "中国药科大学_2023": {
+      "total_graduates": "结构 （一）学历结构我校2023届毕业生总数为4983人，其中博士生82人（占比1.65%）",
+      "ba_graduates": "人（占比41.88%），本科生2677人（占比53.72%），专科生137人",
+      "ma_graduates": "2人（占比1.65%），硕士生2087人（占比41.88%），本科生2677",
+      "phd_graduates": "生总数为4983人，其中博士生82人（占比1.65%），硕士生2087人",
+      "dest_rate": "2月22日，我校2023届毕业生总体毕业去向落实率为95.46%。 毕业生主要去向为就业（占比6"
+    },
+    "中山大学_2020": {
+      "total_graduates": "况 （一）毕业生人数我校2020届毕业生总数为13371人（不含港澳台及国际学生）。其中本科生",
+      "ba_graduates": "港澳台及国际学生）。其中本科生7122人，占毕业生总数的53.26%；硕士研",
+      "ma_graduates": "业生总数的53.26%；硕士研究生5176人，占毕业生总数的38.71%；博士研",
+      "phd_graduates": "业生总数的38.71%；博士研究生1073人，占毕业生总数的8.03%。 图1-",
+      "dest_rate": "2月31日，我校2020届毕业生总体就业率90.68%。 其中本科生就业率84.98%",
+      "it_tech_ind_rate": "主要行业如下表所示，本科毕业生在信息传输、软件和信息技术服务业就业人数最多，占比为23.43%。 表1-4 2020届本科生就"
+    },
+    "中山大学_2021": {
+      "total_graduates": "况 （一）毕业生人数我校2021届毕业生总数为13779人（不含港澳台及国际学生） 。其中本科",
+      "ba_graduates": "澳台及国际学生） 。其中本科生6785人，占比49.24%；硕士研究生584",
+      "ma_graduates": "5人，占比49.24%；硕士研究生5846人，占比42.43%； 博士研究生11",
+      "phd_graduates": "人，占比42.43%； 博士研究生1148人，占比8.33%。 图1-1 202",
+      "dest_rate": "2月31日，我校2021届毕业生总体毕业去向落实率91.55%。其中本科生毕业去向落实率86.",
+      "it_tech_ind_rate": "位行业名称占比教育23.09% 信息传输、软件和信息技术服务业22.41% 公共管理、社会保障和社会组织1"
+    },
+    "云南国土资源职业学院_2018": {
+      "total_graduates": "规模云南国土资源职业学院2018届毕业生共2998人。其中，男生1832人，占毕业生总人",
+      "ba_graduates": "13人，招收首批联合培养本科生183人、老挝留学生82人， 成人教育学生规",
+      "dest_rate": "8年12月31日，学校2018届毕业生就业率为98.63%，基本实现充分就业。从具体毕业去",
+      "it_tech_ind_rate": "位相符合。 建筑业23.72% 信息传输、软件和信息技术服务业21.87% 批发和零售业13.52% 科学"
+    },
+    "北京交通大学_2018": {
+      "total_graduates": "析1.1毕业生规模与结构2018届毕业生共有6347名，其中毕业博士研究生254名，硕士研",
+      "ba_graduates": "，硕士研究生2774名，本科毕业生3319名。 博士毕业生2018届52.29%",
+      "ma_graduates": "毕业博士研究生254名，硕士研究生2774名，本科毕业生3319名。 博士毕业生",
+      "phd_graduates": "共有6347名，其中毕业博士研究生254名，硕士研究生2774名，本科毕业生3",
+      "dest_rate": "1.2毕业生就业率统计本科毕业生就业率为98.13%，硕士毕业生就业率为99.64%"
+    },
+    "北京交通大学_2019": {
+      "dest_rate": "业生就业率统计清河学院2019届毕业生就业率为91.54%。 表1.1 2019届毕业生就"
+    },
+    "北京师范大学_2024": {
+      "total_graduates": "规模2024届四年制本科毕业生共1045人， 分布在17个专业。 （二）生源地",
+      "ba_graduates": "总体规模2024届四年制本科毕业生共1045人， 分布在17个专业。 （二）生源地",
+      "dest_rate": "海校区2024届四年制本科毕业生毕业去向落实率为96.75%。 2024届四年制毕业生主要流"
+    },
+    "北京师范大学_2025": {
+      "total_graduates": "模及结构 （一）总体规模2025届毕业生共8551人。其中本科毕业生分布在81个专业，"
+    },
+    "北京建筑大学_2019": {
+      "total_graduates": "本 （一）毕业生样本我校2019届毕业生共2494人，其中有2184名毕业生参与了就业创",
+      "ba_graduates": "率为95.07%。其中，本科毕业生1995人，占毕业生总数的79.99%，研究生",
+      "dest_rate": "019年10月31日，我校毕业生总体就业率为95.07%。其中，本科毕业生1995人，占",
+      "it_tech_ind_rate": "8.28% 房地产业7.58% 信息传输、软件和信息技术服务业6.30% 文化、体育和娱乐业3.85%"
+    },
+    "北京理工大学_2018": {
+      "ba_graduates": "类毕业生7167人，其中本科生3553人，研究生3614人。 本科生中，男生",
+      "ba_further_study_rate": "完成了学校党委确定的工作目标。 本科毕业生整体深造率65.21%，毕业生到国家重点单位和世界50",
+      "further_study_rate": "党委确定的工作目标。 本科毕业生整体深造率65.21%，毕业生到国家重点单位和世界50",
+      "it_tech_ind_rate": ".本科生就业单位行业分布本科生到信息传输、软件和信息技术服务业就业人数比较多，占19.32%； 其次是制造业，占17.83%"
+    },
+    "北京科技大学_2018": {
+      "total_graduates": "月31日 ，北京科技大学共有毕业生5985人， 其中毕业博士生383人，毕业硕士",
+      "ba_graduates": "业硕士生2360人，毕业本科生3242人。 1本报告所有针对2018届毕业生",
+      "ma_graduates": "毕业博士生383人，毕业硕士生2360人，毕业本科生3242人。 1本报告所",
+      "phd_graduates": "生5985人， 其中毕业博士生383人，毕业硕士生2360人，毕业本科生3",
+      "dest_rate": "截至2018年10月31日，学校整体就业率96.83%，就业质量保持较高水平，毕业生满",
+      "soe_emp_rate": "中，民营企业比例为38.34%，国有企业比例为38.10%，机关事业单位比例为11.71%"
+    },
+    "北京科技大学_2019": {
+      "total_graduates": "月31日 ，北京科技大学共有毕业生6117人， 本科生共有3293人，其中男生2",
+      "ba_graduates": "共有毕业生6117人， 本科生共有3293人，其中男生2034人，占61.77%",
+      "dest_rate": "截至2019年10月31日，学校整体就业率96.88%，就业质量保持较高水平，毕业生满"
+    },
+    "北京科技大学_2020": {
+      "total_graduates": "生规模与结构北京科技大学2020届毕业生共计6430人，本科生3255人，占毕业生总数的5",
+      "ba_graduates": "届毕业生共计6430人，本科生3255人，占毕业生总数的50.62%，研究生",
+      "dest_rate": "截至2020年12月31日，学校整体就业率94.01%，就业质量保持较高水平，毕业生满"
+    },
+    "北京科技大学_2022": {
+      "total_graduates": "71% 。 20 22届毕业生共计7157人本科生3493 48.81% 硕士生",
+      "dest_rate": "8 . 2 7%，博士毕业生的毕业去向落实率为96.72% 。 毕业去向落实率82.05%"
+    },
+    "北京科技大学_2023": {
+      "dest_rate": "7 . 7 1%，博士毕业生的毕业去向落实率为97.41% 。 * 注 ： 1本报告2 0"
+    },
+    "华东师范大学_2023": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "华东理工大学_2025": {
+      "total_graduates": "学2025届各学历层次的毕业生共计8831人，其中本科毕业生3995人，毕业硕士",
+      "ba_graduates": "业生共计8831人，其中本科毕业生3995人，毕业硕士研究生4239人，毕业博士",
+      "ma_graduates": "科毕业生3995人，毕业硕士研究生4239人，毕业博士研究生597人 ， 毕业研",
+      "phd_graduates": "士研究生4239人，毕业博士研究生597人 ， 毕业研究生总计4836人。不同",
+      "dest_rate": "底，华东理工大学2025届毕业生总体毕业去向落实率为95.13%，实现了毕业生就业总体稳定。本科"
+    },
+    "华北电力大学_2018": {
+      "total_graduates": "总体规模2018年，我校毕业生共计7811名，其中，本科毕业生5440名，硕士毕",
+      "ba_graduates": "工2918人，全日制在校本科生22716人， 研究生准化。在学校领导的高度重视",
+      "ma_graduates": "，本科毕业生5440名，硕士毕业生2195名，博士毕业生176名，所占比例如下：",
+      "phd_graduates": "，硕士毕业生2195名，博士毕业生176名，所占比例如下： 1.1.2毕业生学"
+    },
+    "华北电力大学_2019": {
+      "total_graduates": "我校毕业生规模基本稳定，2019届毕业生共计7760人，其中本科毕业生5327名，硕士毕业",
+      "ba_graduates": "业生共计7760人，其中本科毕业生5327名，硕士毕业生2264名，博士毕业生1",
+      "ma_graduates": "中本科毕业生5327名，硕士毕业生2264名，博士毕业生169名。 表1-1 2",
+      "phd_graduates": "，硕士毕业生2264名，博士毕业生169名。 表1-1 2019届毕业生规模学",
+      "it_tech_ind_rate": "和供应业4082 45.16% 信息传输、软件和信息技术服务业1273 14.08% 制造业761 8.42% 教育"
+    },
+    "华北电力大学_2020": {
+      "total_graduates": "总体规模2020年，我校毕业生共计8560人，其中，本科毕业生5414人， 硕士",
+      "ba_graduates": "生共计8560人，其中，本科毕业生5414人， 硕士毕业生2994人，博士毕业生",
+      "ma_graduates": "本科毕业生5414人， 硕士毕业生2994人，博士毕业生152人。 2020届毕",
+      "phd_graduates": "硕士毕业生2994人，博士毕业生152人。 2020届毕业生总体规模类别本科",
+      "it_tech_ind_rate": "97% 1236 44.72% 信息传输、软件和信息技术服务业243 10.67% 279 10.09% 制造业2"
+    },
+    "华北电力大学_2021": {
+      "total_graduates": "一）学历分布华北电力大学2021届毕业生共计8889人，其中本科毕业生5855人，硕士毕业",
+      "ba_graduates": "业生共计8889人，其中本科毕业生5855人，硕士毕业生2874人，博士毕业生1",
+      "ma_graduates": "中本科毕业生5855人，硕士毕业生2874人，博士毕业生160人（图1-1）。",
+      "phd_graduates": "，硕士毕业生2874人，博士毕业生160人（图1-1）。 图1-1毕业生学历构",
+      "it_tech_ind_rate": "生产和供应业制造业12.19% 信息传输、软件和信息技术服务业7.61% 建筑业7.61% 科学研究和技"
+    },
+    "华南师范大学_2018": {
+      "total_graduates": "南师范大学2018届本科毕业生共6519人，实际参与就业人数6309人。其中，",
+      "ba_graduates": "政区。学校现有在校全日制本科生24674人，硕士研究生9324人， 博士研究生",
+      "ma_graduates": "日制本科生24674人，硕士研究生9324人， 博士研究生1068人，博士后在站",
+      "phd_graduates": "硕士研究生9324人， 博士研究生1068人，博士后在站131人，留学生1181",
+      "dest_rate": "月1日，学校2018届本科毕业生就业率为99.37%，基本实现充分就业。从具体毕业去",
+      "it_tech_ind_rate": "业质量年度报告教育57.06% 信息传输、软件和信息技术服务业8.24% 批发和零售业7.06% 制造业"
+    },
+    "华南师范大学_2019": {
+      "total_graduates": "南师范大学2019届本科毕业生共6150人，实际参与就业人数5827人。其中，",
+      "ba_graduates": "构华南师范大学2019届本科毕业生共6150人，实际参与就业人数5827人。其中，",
+      "ma_graduates": "日制本科生25643人，硕士研究生10349人， 博士研究生1211人，博士后在站",
+      "phd_graduates": "士研究生10349人， 博士研究生1211人，博士后在站232人，留学生1039",
+      "dest_rate": "月1日，学校2019届本科毕业生就业率为98.73%，基本实现充分就业。从具体毕业去",
+      "it_tech_ind_rate": "；其次是制造业（14.98%）和信息传输、软件和信息技术服务业（6.84%） 等领域。 37教育制造业信息"
+    },
+    "华南师范大学_2020": {
+      "total_graduates": "体规模学校2020届本科毕业生共5829人。其中，男生2079人，占毕业生总人",
+      "ba_graduates": "）总体规模学校2020届本科毕业生共5829人。其中，男生2079人，占毕业生总人",
+      "ma_graduates": "本科生在校27018人，硕士研究生11592人， 博士研究生1323人，博士后在站",
+      "phd_graduates": "士研究生11592人， 博士研究生1323人，博士后在站232人，留学生1119",
+      "dest_rate": "南师范大学2020届本科毕业生的就业率为90.74%。毕业去向分布详见下图。 协议和",
+      "it_tech_ind_rate": "相符合。 18教育51.17% 信息传输、软件和信息技术服务业12.17% 金融业5.28% 文化、体育和"
+    },
+    "华南师范大学_2021": {
+      "total_graduates": "南师范大学2021届本科毕业生共5952人。其中，男生2172人，占本科毕业生",
+      "ba_graduates": "构华南师范大学2021届本科毕业生共5952人。其中，男生2172人，占本科毕业生",
+      "ma_graduates": "本科生在校28292人，硕士研究生13012人，博士研究生1437人，博士后在站2",
+      "phd_graduates": "硕士研究生13012人，博士研究生1437人，博士后在站275人，留学生507人",
+      "dest_rate": "01日，学校2021届本科毕业生毕业去向落实率为92.78%， 其中协议和合同就业率为47.",
+      "direct_emp_rate": "去向落实率为92.78%， 其中协议和合同就业率为47.72%，升学率为25.44%，灵活就业",
+      "flexible_emp_rate": ".72%，升学率为25.44%，灵活就业率为19.30%，创业率为0.32%。 50.0",
+      "it_tech_ind_rate": "管理业。 13教育56.06% 信息传输、软件和信息技术服务业11.55% 文化、体育和娱乐业4.92%"
+    },
+    "华南师范大学_2022": {
+      "total_graduates": "南师范大学2022届本科毕业生共6405人。其中，男生2382人，占本科毕业生",
+      "ba_graduates": "构华南师范大学2022届本科毕业生共6405人。其中，男生2382人，占本科毕业生",
+      "dest_rate": "01日，学校2022届本科毕业生毕业去向落实率为90.66%， 其中协议和合同就业率为47.",
+      "direct_emp_rate": "去向落实率为90.66%， 其中协议和合同就业率为47.32%，升学率为26.79%，灵活就业",
+      "flexible_emp_rate": ".32%，升学率为26.79%，灵活就业率为16.27%，创业率为0.28%。 9.34",
+      "it_tech_ind_rate": "1-5。 13教育50.53% 信息传输、软件和信息技术服务业12.17% 制造业6.43% 文化、体育和"
+    },
+    "华南理工大学_2018": {
+      "total_graduates": "．毕业生人数华南理工大学2018届毕业生共计9416人，其中本科毕业生5680人，占比60",
+      "ba_graduates": "率为99.63%。其中，本科毕业生5680人，落实就业去向人数为5656人，就业",
+      "dest_rate": "018届毕业生人数为9416人，总体就业率为99.63%。其中，本科毕业生5680人，落"
+    },
+    "华南理工大学_2019": {
+      "total_graduates": "地区参加工作的各学历层次毕业生共有377人，录用为选调生的各学历层次毕业生达到",
+      "ba_graduates": "结束。调查面向2019届本科毕业生5654人，共回收问卷2642份； 硕士毕业生",
+      "ma_graduates": "共回收问卷2642份； 硕士毕业生3424人，共回收问卷1486份；2019届博",
+      "phd_graduates": "卷1486份；2019届博士毕业生348人，共回收问卷157份；2019年用人",
+      "dest_rate": "019届毕业生人数为9553人，总体就业率为98.23%。其中，本科毕业生5654人，"
+    },
+    "华南理工大学_2021": {
+      "total_graduates": "模及学历结构华南理工大学2021届毕业生共11108人，其中本科毕业生5814人，占毕业生",
+      "ba_graduates": "业生共11108人，其中本科毕业生5814人，占毕业生总人数的52.34%；硕士",
+      "ma_graduates": "生总人数的52.34%；硕士研究生4788人，占毕业生总人数的43.10%；博士",
+      "phd_graduates": "生总人数的43.10%；博士研究生506人，占毕业生总人数的4.56%。 图1",
+      "dest_rate": "2月10日，学校2021届毕业生总体毕业去向落实率为98.25%，实现充分就业。其中本科毕业生毕",
+      "it_tech_ind_rate": "、社会保障和社会组织5.49% 信息传输、软件和信息技术服务业15.51% 建筑业5.29% 科学研究和技"
+    },
+    "华南理工大学_2022": {
+      "total_graduates": "模及学历结构华南理工大学2022届毕业生共11394人，其中本科毕业生5946人，占毕业生",
+      "ba_graduates": "业生共11394人，其中本科毕业生5946人，占毕业生总人数的52.19%；硕士",
+      "ma_graduates": "生总人数的52.19%；硕士研究生4959人，占毕业生总人数的43.52%；博士",
+      "phd_graduates": "生总人数的43.52%；博士研究生489人，占毕业生总人数的4.29%。 图1",
+      "dest_rate": "2月10日，学校2022届毕业生总体毕业去向落实率为98.31%，基本实现充分就业。其中本科毕业",
+      "it_tech_ind_rate": "行业留穗就业教育租赁和商务服务业信息传输、软件和信息技术服务业17.24% 14.12% 公共管理、社会保"
+    },
+    "南京信息工程大学_2019": {
+      "total_graduates": "一）毕业生的总体规模学校2019届毕业生共5015人，其中研究生949人，占毕业生总人数",
+      "ba_graduates": "显著。2019年共有普通本科毕业生4066人，截止12月20日，有明确就业需求的",
+      "dest_rate": "业需求的2019届普通本科毕业生总就业率达到98.26%，其中高质量就业率达97.97%",
+      "it_tech_ind_rate": "要行业流向，占比37.66%，“信息传输、软件和信息技术服务业”为本科毕业生主要行业流向，占比30.13%。 16南京信息工程大学毕业生就"
+    },
+    "南京信息工程大学_2020": {
+      "total_graduates": "一）毕业生的总体规模学校2020届毕业生共5996人，其中研究生1052人，占毕业生总人",
+      "ba_graduates": "显著。2020年共有普通本科毕业生4944人，截止12月29日，有明确就业需求的",
+      "dest_rate": "业需求的2020届普通本科毕业生总就业率达到97.95%，其中高质量就业率达96.5%（",
+      "it_tech_ind_rate": "行业流向， 占比23.65%，“信息传输、软件和信息技术服务业”为本科毕业生主要行业流向， 占比29.27%。 图1-4 2020届不同学历"
+    },
+    "南京大学_2018": {
+      "ba_graduates": "大学2018届毕业生中，本科毕业生3047人（占38.23%），硕士研究生389",
+      "ma_graduates": "7人（占38.23%），硕士研究生3892人（占48.83%），博士研究生103",
+      "phd_graduates": "2人（占48.83%），博士研究生1031人（占12.94%）。 表1-2南京大",
+      "dest_rate": "总体情况南京大学2018届毕业生总体就业率为98.33%，暂不就业率（拟国内升学、 拟出",
+      "it_tech_ind_rate": "科毕业生就业分布前三的行业分别为信息传输、软件和信息技术服务业（27.98%），科学研究和技术服务业（13."
+    },
+    "南京大学_2019": {
+      "ba_graduates": "大学2019届毕业生中，本科毕业生3065人（占38.41%），硕士研究生403",
+      "ma_graduates": "5人（占38.41%），硕士研究生4038人 （占50.60%），博士研究生87",
+      "phd_graduates": "人 （占50.60%），博士研究生877人（占10.99%）。 表1-2学历南",
+      "dest_rate": "总体情况南京大学2019届毕业生总体就业率为98.72%，暂不就业率（拟国内升学、拟出国",
+      "it_tech_ind_rate": "科毕业生就业分布前三的行业分别为信息传输、软件和信息技术服务业（23.34%），科学研究和技术服务业（14."
+    },
+    "南京大学_2020": {
+      "ba_graduates": "大学2020届毕业生中，本科毕业生3171人（占38.86%），硕士研究生416",
+      "ma_graduates": "1人（占38.86%），硕士研究生4160人（占50.97%），博士研究生830",
+      "phd_graduates": "0人（占50.97%），博士研究生830人（占10.17%）。 表1-2南京大",
+      "dest_rate": "一）总览南京大学2020届毕业生总体就业率为98.85%，暂不就业率（拟国内升学、拟出国",
+      "it_tech_ind_rate": "科毕业生就业分布前三的行业分别为信息传输、软件和信息技术服务业（25.57%），科学研究和技术服务业（18."
+    },
+    "南京大学_2021": {
+      "total_graduates": "体规模及性别结构南京大学2021届毕业生共8861人。其中本科毕业生3110人，占毕业生",
+      "ba_graduates": "毕业生共8861人。其中本科毕业生3110人，占毕业生总人数的35.10%；硕士",
+      "ma_graduates": "生总人数的35.10%；硕士毕业生4765人，占毕业生总人数的53.77%；博士",
+      "phd_graduates": "生总人数的53.77%；博士毕业生986人，占毕业生总人数的11.13%。 从",
+      "dest_rate": "月20日，学校2021届毕业生的毕业去向落实率为98.60%。 其中本科毕业生的毕业去向落实",
+      "it_tech_ind_rate": "57% 0.00% 0.00% 信息传输、软件和信息技术服务业65.08% 30.16% 1.59% 3."
+    },
+    "南京大学_2022": {
+      "total_graduates": "生的规模和结构1南京大学2022届毕业生共9563人。其中本科毕业生3157人，占毕业生",
+      "ba_graduates": "毕业生共9563人。其中本科毕业生3157人，占毕业生总人数的33.01%；硕士",
+      "ma_graduates": "生总人数的33.01%；硕士毕业生5296人，占毕业生总人数的55.38%；博士",
+      "phd_graduates": "生总人数的55.38%；博士毕业生1110人， 占毕业生总人数的11.61%。",
+      "dest_rate": "月31日，学校2022届毕业生的毕业去向落实率为97.84%。其中本科毕业生的毕业去向落实率",
+      "it_tech_ind_rate": "布，其中行业流向前五位分别为 “信息传输、软件和信息技术服务业”（28.31%）、“教育”（13.93%）、“"
+    },
+    "南京大学_2023": {
+      "ba_further_study_rate": "生畅通专业化培养路径。2023届本科毕业生深造率达67.78%，其中境内升学率达55.42%，",
+      "it_tech_ind_rate": "行业分布：受访用人单位主要分布在信息传输、软件和信息技术服务业（18.25%），其次为科学研究和技术服务业（"
+    },
+    "南京大学_2024": {
+      "total_graduates": "%；选择出国（境）留学的毕业生为496人，其中 QS50强高校深造占比66.",
+      "ba_further_study_rate": "生畅通专业化培养路径。2024届本科毕业生深造率达72.12%，本科境内升学毕业生中“双一流”"
+    },
+    "南京大学_2025": {
+      "ba_further_study_rate": "生畅通专业化培养路径。2025届本科毕业生深造率为70.88%（截至2025年12月31日），"
+    },
+    "南京邮电大学_2018": {
+      "total_graduates": "生的总体规模南京邮电大学2018届毕业生共6372人，其中研究生1280人，占毕业生总人",
+      "ba_graduates": "生总人数的20.09%；本科生5092人，占毕业生总人数的79.91%。 6",
+      "dest_rate": "31日，学校2018届研究生初次就业率为94.77%，本科生初次就业率为93.93%"
+    },
+    "南京邮电大学_2019": {
+      "total_graduates": "模及学历结构南京邮电大学2019届毕业生共6560人，其中毕业研究生1350人，占毕业生",
+      "ba_graduates": "生总人数的20.58%；本科毕业生5210人，占毕业生总人数的79.42%。 6",
+      "dest_rate": "19年8月31日，学校2019届毕业生初次就业率为91.49%；其中毕业研究生初次就业率为94",
+      "it_tech_ind_rate": "本科毕业生行业布局较为多元，以“信息传输、软件和信息技术服务业”为主（51.99%）， 其次流向“教育”、“批发和"
+    },
+    "南开大学_2019": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "南开大学_2020": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "南开大学_2021": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "南开大学_2022": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "南开大学_2023": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "南开大学_2024": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "厦门大学_2018": {
+      "total_graduates": "业生规模和结构基本稳定，2018届毕业生共计7473人。 其中本科毕业生4370人，硕士毕",
+      "ba_graduates": "生共计7473人。 其中本科毕业生4370人，硕士毕业生2709人，博士毕业生3",
+      "ma_graduates": "中本科毕业生4370人，硕士毕业生2709人，博士毕业生394人。所有毕业生中，",
+      "phd_graduates": "，硕士毕业生2709人，博士毕业生394人。所有毕业生中， 男生3512人，女",
+      "dest_rate": "，我校2018届7473名毕业生总体就业率为96.1%。 升学学历毕业生层次总数境内升",
+      "it_tech_ind_rate": "018届本科毕业生签约主要集中在信息传输、软件和信息技术服务业（20.3%）、 金融业（11.4%）、房地"
+    },
+    "厦门大学_2019": {
+      "ba_graduates": "生）共计7554人。其中本科毕业生4312人，占毕业生总数57.1%；硕士毕业生",
+      "ma_graduates": "占毕业生总数57.1%；硕士毕业生2838人，占比37.6%，博士毕业生404人",
+      "phd_graduates": "38人，占比37.6%，博士毕业生404人，占比5.3%。所有毕业生中，男生3",
+      "dest_rate": "率我校2019届7554名毕业生总体就业率为95.6%。其中本科毕业生就业率为94.3",
+      "it_tech_ind_rate": "单位行业分布行业本科硕士博士合计信息传输、软件和信息技术服务业22.7% 21.3% 1.7% 20.3"
+    },
+    "厦门大学_2020": {
+      "total_graduates": "情况2020届已签约就业毕业生总数为4492人。 已签约就业人数=协议和合同就业人",
+      "ba_graduates": "）共计8095人。 其中本科毕业生4434人，占毕业生总数54.8%；硕士毕业生",
+      "ma_graduates": "占毕业生总数54.8%；硕士毕业生3276人，占比40.5%， 博士毕业生385",
+      "phd_graduates": "6人，占比40.5%， 博士毕业生385人，占比4.8%。所有毕业生中，男生3",
+      "dest_rate": "率我校2020届8095名毕业生总体毕业去向落实率为91.2%。其中本科毕业生毕业去向落实率为",
+      "soe_emp_rate": "，其中其他企业占比为64.6%，国有企业占比为21.5%，三资企业占比为8.3%。 图3",
+      "it_tech_ind_rate": "020届本科毕业生签约主要集中在信息传输、软件和信息技术服务业（21.0%）、 公共管理、社会保障和社会组"
+    },
+    "厦门大学_2023": {
+      "ba_graduates": "共计10066人。其中，本科毕业生4480人，占毕业生总数的44.5%；硕士毕业",
+      "ma_graduates": "毕业生总数的44.5%；硕士毕业生4898人，占毕业生总数的48.7%；博士毕业",
+      "phd_graduates": "毕业生总数的48.7%；博士毕业生688人，占毕业生总数的6.8%。所有毕业生",
+      "it_tech_ind_rate": "023届本科毕业生签约主要集中在信息传输、软件和信息技术服务业（17.5%）、制造业（13.1%）以及教育"
+    },
+    "厦门大学_2024": {
+      "total_graduates": "情况一、总体规模厦门大学2024届毕业生共计11662人。开展应届毕业生就业质量分析时不含港",
+      "it_tech_ind_rate": "要集中在教育行业（27.5%）、信息传输、软件和信息技术服务业（16.4%）以及制造业（11.8%）。 9"
+    },
+    "合肥大学_2018": {
+      "total_graduates": "06人。分学历统计，本科毕业生共4337人，分布于14个系，2个教学点1（四年",
+      "ba_graduates": "生206人。分学历统计，本科毕业生共4337人，分布于14个系，2个教学点1（四年",
+      "dest_rate": "（一）总体就业率2018届毕业生总体就业率为96.77%，其中，本科生就业率为96.77",
+      "direct_emp_rate": "84人，专科生57人，毕业生总体签约就业率为85.02%，其中本科生为84.84%，专科",
+      "it_tech_ind_rate": "最多，占比17.56%，其次是“信息传输、软件和信息技术服务业”（14.50%）、“建筑业” （13.79%）"
+    },
+    "合肥大学_2019": {
+      "total_graduates": "63人。分学历统计，本科毕业生共4406人，分布二14个系，2个教学点①（四年",
+      "ba_graduates": "生163人。分学历统计，本科毕业生共4406人，分布二14个系，2个教学点①（四年",
+      "dest_rate": "（一）总体就业率2019届毕业生总体就业率为96.07%，其中，本科生就业率为96.07",
+      "direct_emp_rate": "07人，与科生67人，毕业生总体签约就业率为84.13%，其中本科生为84.13%，与科"
+    },
+    "合肥大学_2020": {
+      "total_graduates": "31人。分学历统计，本科毕业生共4533人，分布于11个学院，2个教学点①（四",
+      "ba_graduates": "生131人。分学历统计，本科毕业生共4533人，分布于11个学院，2个教学点①（四",
+      "dest_rate": "（一）总体就业率2020届毕业生总体就业率为87.67%，其中，本科生就业率为87.60",
+      "direct_emp_rate": "67人，专科生51人，毕业生总体签约就业率为74.06%，其中本科生为74.28%，专科",
+      "it_tech_ind_rate": "是“建筑业”（15.83%）、“信息传输、软件和信息技术服务业” （14.11%）和“教育”（12.59%），所"
+    },
+    "合肥大学_2021": {
+      "total_graduates": "，专业均为环境工程，本科毕业生共3747人，分布于11个学院，2个教学点①（四",
+      "ba_graduates": "4人，专业均为环境工程，本科毕业生共3747人，分布于11个学院，2个教学点①（四",
+      "dest_rate": "体毕业去向落实率2021届毕业生总体毕业去向落实率为91.66%，其中本科生毕业去向落实率91.",
+      "it_tech_ind_rate": "是“建筑业”（15.60%）、“信息传输、软件和信息技术服务业” （13.50%）和“教育”（12.14%），所"
+    },
+    "合肥大学_2022": {
+      "total_graduates": "学与工程和环境工程，本科毕业生共3602人，分布于11个学院，2个教学点①（四",
+      "ba_graduates": "料科学与工程和环境工程，本科毕业生共3602人，分布于11个学院，2个教学点①（四",
+      "dest_rate": "体毕业去向落实率2022届毕业生总体毕业去向落实率为90.96%，其中本科生毕业去向落实率90.",
+      "direct_emp_rate": "生4人，研究生87人，毕业生总体签约就业率为73.93%，其中本科生为73.51%，专科",
+      "it_tech_ind_rate": "最多，占比21.00%，其次是“信息传输、软件和信息技术服务业”（17.15%）和“建筑业” （13.94%）"
+    },
+    "合肥大学_2023": {
+      "total_graduates": "生规模合肥大学2023届共有毕业生3627人，其中结业生125人。分学历统计，研",
+      "ba_graduates": "历统计，研究生285人，本科生3337人，专科生5人。本科毕业生分布于11个",
+      "dest_rate": "体毕业去向落实率2023届毕业生总体毕业去向落实率为91.87%（截至2023年8月31日），其",
+      "it_tech_ind_rate": "最多，占比19.88%，其次是“信息传输、软件和信息技术服务业”（13.97%）与“建筑业” （11.94%）"
+    },
+    "合肥大学_2025": {
+      "total_graduates": "一、毕业生规模与结构学校2025届毕业生共4022人，其中本科毕业生3558人，占毕业生",
+      "ba_graduates": "毕业生共4022人，其中本科毕业生3558人，占毕业生总人数的88.46%；硕士",
+      "ma_graduates": "生总人数的88.46%；硕士毕业生464人，占毕业生总人数的11.54%。学校",
+      "dest_rate": "实率截至2025年08月31日，2025届毕业生毕业去向落实率为90.90%，本科毕业生毕业去向落实率为91",
+      "it_tech_ind_rate": "要流向了制造业（29.08%）、信息传输、软件和信息技术服务业（14.04%）及批发和零售业（10.25%）"
+    },
+    "合肥工业大学_2018": {
+      "total_graduates": "模2018年合肥工业大学共有毕业生9829人，其中本科毕业生7571人，硕士毕业",
+      "ba_graduates": "有毕业生9829人，其中本科毕业生7571人，硕士毕业生2168人，博士毕业生9",
+      "ma_graduates": "中本科毕业生7571人，硕士毕业生2168人，博士毕业生90人。毕业生规模及结构",
+      "phd_graduates": "，硕士毕业生2168人，博士毕业生90人。毕业生规模及结构见表1。 表1合肥",
+      "dest_rate": "业率一、总体就业率2018年学校毕业生就业率为96.71%。其中本科毕业生就业率为96.2",
+      "it_tech_ind_rate": "餐饮业16 2 - 0.27% 信息传输、软件和信息技术服务业827 415 2 18.56% 金融业117 92 1 3.1"
+    },
+    "合肥工业大学_2019": {
+      "total_graduates": "模2019年合肥工业大学共有毕业生10217人，其中本科毕业生7887人，硕士毕业",
+      "ba_graduates": "毕业生10217人，其中本科毕业生7887人，硕士毕业生2217人，博士毕业生1",
+      "ma_graduates": "中本科毕业生7887人，硕士毕业生2217人，博士毕业生113人。毕业生规模及结",
+      "phd_graduates": "，硕士毕业生2217人，博士毕业生113人。毕业生规模及结构见表1。 表1合肥",
+      "dest_rate": "业率一、总体就业率2019年学校毕业生就业率为96.54%。其中本科毕业生就业率为96.0",
+      "it_tech_ind_rate": "餐饮业10 - - 0.15% 信息传输、软件和信息技术服务业721 471 5 17.60% 金融业143 115 - 3."
+    },
+    "合肥工业大学_2021": {
+      "total_graduates": "模2021年合肥工业大学共有毕业生10810人，其中本科毕业生7891人，硕士毕业",
+      "ba_graduates": "毕业生10810人，其中本科毕业生7891人，硕士毕业生2803人，博士毕业生1",
+      "ma_graduates": "中本科毕业生7891人，硕士毕业生2803人，博士毕业生116人。 （二）毕业生",
+      "phd_graduates": "，硕士毕业生2803人，博士毕业生116人。 （二）毕业生结构毕业生规模及结构",
+      "dest_rate": "业生毕业去向落实率2021年学校毕业生毕业去向落实率为96.35%。其中本科毕业生毕业去向落实率为",
+      "it_tech_ind_rate": "数最多，占比34.87%；其次是信息传输、软件和信息技术服务业，占比17.97%；第三是建筑业，占比13.66%"
+    },
+    "合肥工业大学_2022": {
+      "total_graduates": "毕业生规模2022年学校共有毕业生11181人1，其中本科毕业生7907人，硕士毕",
+      "ba_graduates": "业生11181人1，其中本科毕业生7907人，硕士毕业生3108人，博士毕业生1",
+      "ma_graduates": "中本科毕业生7907人，硕士毕业生3108人，博士毕业生166人。 （二）毕业生",
+      "phd_graduates": "，硕士毕业生3108人，博士毕业生166人。 （二）毕业生性别结构2022年学",
+      "dest_rate": "业生毕业去向落实率2022年学校毕业生毕业去向落实率为96.90%。其中本科毕业生毕业去向落实率为",
+      "it_tech_ind_rate": "数最多，占比30.96%；其次是信息传输、软件和信息技术服务业，占比18.04%；第三是科学研究和技术服务业，占"
+    },
+    "同济大学_2019": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "同济大学_2020": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "同济大学_2021": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "同济大学_2022": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "同济大学_2023": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "哈尔滨工程大学_2019": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "哈尔滨工程大学_2022": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "复旦大学_2020": {
+      "total_graduates": "层次统计，2020届本科毕业生共计2999人，毕业去向以升学深造为主，其中国内升",
+      "ba_graduates": "25人。按学历层次统计，本科毕业生2999人，硕士毕业生5050人，博士毕业生1",
+      "ma_graduates": "，本科毕业生2999人，硕士毕业生5050人，博士毕业生1476人（图1）。 图",
+      "phd_graduates": "，硕士毕业生5050人，博士毕业生1476人（图1）。 图1 2020届毕业生学",
+      "dest_rate": "54%。按学历层次统计， 本科生就业率为96.13％，硕士生就业率为98.18％，博",
+      "direct_emp_rate": "，就业比例为52.33%，其中，协议和合同就业比例为51.84%， 其他就业3比例为0.48%。"
+    },
+    "复旦大学_2021": {
+      "ba_graduates": "54人。按学历层次统计，本科毕业生3225人，硕士毕业生5297人，博士毕业生1",
+      "ma_graduates": "，本科毕业生3225人，硕士毕业生5297人，博士毕业生1532人（图1）。 二",
+      "phd_graduates": "，硕士毕业生5297人，博士毕业生1532人（图1）。 二、2021届毕业生就业",
+      "dest_rate": ".08%。按学历层次统计，本科生毕业去向落实率为96.25％，硕士生毕业去向落实率为98.9"
+    },
+    "复旦大学_2022": {
+      "further_study_rate": "学院。 2022届毕业生出国出境深造占毕业生总数的5.73%。本科出国出境深造占本科毕业生人"
+    },
+    "天津工业大学_2021": {
+      "total_graduates": "生规模和结构天津工业大学2021年毕业生共7409人，其中本科毕业生6104人，硕士毕业",
+      "ba_graduates": "毕业生共7409人，其中本科毕业生6104人，硕士毕业生1279人，博士毕业生2",
+      "ma_graduates": "中本科毕业生6104人，硕士毕业生1279人，博士毕业生26人。其中男生3937",
+      "phd_graduates": "，硕士毕业生1279人，博士毕业生26人。其中男生3937人，占毕业生总数的",
+      "dest_rate": "毕业生中落实就业去向6400人，总体毕业去向落实率为86.38%。 本科生落实就业去向5306人",
+      "it_tech_ind_rate": "、体育和娱乐业（17.65%），信息传输、软件和信息技术服务业（14.71%），公共管理、社会保障和社会组织"
+    },
+    "安徽信息工程学院_2025": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "安徽信息工程学院_2026": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "安徽文达信息工程学院_2024": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "安徽新华学院_2020": {
+      "total_graduates": "徽新华学院2020届本科毕业生共4848人，分布于10个学院，50个专业，其中",
+      "ba_graduates": "布安徽新华学院2020届本科毕业生共4848人，分布于10个学院，50个专业，其中",
+      "dest_rate": "（一）总体就业率2020届毕业生总体就业率为92.85%，其中本科已就业毕业生共计421",
+      "direct_emp_rate": "式就业”的共4049人， 毕业生签约就业率为83.52%。 1. 地区分布本省安徽是20",
+      "it_tech_ind_rate": "占比为15.33%， 其次是在“信息传输、软件和信息技术服务业”与“文化、体育和娱乐业”，占比分别为11.33%和10.00%，如图1-16。"
+    },
+    "广东石油化工学院_2025": {
+      "total_graduates": "油化工学院2025届本科毕业生共6649人。其中，男生4303人，占毕业生总人",
+      "ba_graduates": "东石油化工学院2025届本科毕业生共6649人。其中，男生4303人，占毕业生总人",
+      "soe_emp_rate": "62%，中石化、中石油、中海油等国有企业就业占比8.80%，党政机关和事业单位就业占比3.",
+      "it_tech_ind_rate": "通运输、仓储和邮政业1.46% 信息传输、软件和信息技术服务业6.23% 农、林、牧、渔业1.46% 建"
+    },
+    "广西大学_2023": {
+      "total_graduates": "情况一、毕业生规模与结构毕业生总人数为10732人。其中，本科毕业生6697人，占毕业",
+      "ba_graduates": "数为10732人。其中，本科毕业生6697人，占毕业生总人数的62.40%， 毕",
+      "dest_rate": "生毕业去向落实人数为5592人，毕业去向落实率为83.50%、毕业研究生毕业去向落实人数为3",
+      "it_tech_ind_rate": "4.05% 236 6.85% 信息传输、软件和信息技术服务业114 5.53% 52 3.76% 166 4."
+    },
+    "广西大学_2024": {
+      "total_graduates": "情况一、毕业生规模与结构毕业生总人数为10285人。其中，本科毕业生5911人，占毕业",
+      "ba_graduates": "数为10285人。其中，本科毕业生5911人，占毕业生总人数的57.47%； 硕",
+      "ma_graduates": "总人数的57.47%； 硕士毕业生4249人，占毕业生总人数的41.31%；博士",
+      "phd_graduates": "生总人数的41.31%；博士毕业生125人，占毕业生总人数的1.22%。 分性",
+      "dest_rate": "生毕业去向落实人数为4894人，毕业去向落实率为82.79%；硕士毕业生毕业去向落实人数为3"
+    },
+    "承德医学院_2023": {
+      "total_graduates": "构1. 毕业生总人数我校2023届毕业生总人数为2334人。性别结构方面，男女性别比为1:2.",
+      "ba_graduates": "日制在校生11325人，本科生9758人，研究生1418人，留学生194人。",
+      "dest_rate": "月13日，我校2023届毕业生的毕业去向落实率为86.55%，绝大多数毕业生顺利落实具体就业"
+    },
+    "承德医学院_2024": {
+      "total_graduates": "基本情况一规模与结构我校2024届毕业生总人数为2102人。性别结构方面，男女性别比为1：1.",
+      "dest_rate": "月31日，我校2024届毕业生的毕业去向落实率为85.73%，大多数毕业生顺利落实具体去向。"
+    },
+    "暨南大学_2018": {
+      "ba_graduates": "国留学生4548人，其中本科生1922人，研究生285人。 学校学风浓郁，人",
+      "ma_graduates": "005份；面向2018届硕士毕业生2422人，共回收问卷751份；面向2018届",
+      "phd_graduates": "751份；面向2018届博士毕业生134人， 共回收问卷73份。主要涵盖就业特",
+      "dest_rate": "2月，本校2018届本科毕业生的就业率为97.13%，硕士毕业生的就业率为97.40"
+    },
+    "暨南大学_2019": {
+      "ba_graduates": "国留学生3013人，其中本科生1936人，研究生278人。 2暨南大学201",
+      "ma_graduates": "毕业生人数为4096人，硕士毕业生人数为2481人，博士毕业生人数为162人。 图2-",
+      "phd_graduates": "毕业生人数为2481人，博士毕业生人数为162人。 图2-1毕业生人数及结构数据来源",
+      "dest_rate": "2月，本校2019届本科毕业生的就业率为96.92%，硕士毕业生的就业率为97.38"
+    },
+    "暨南大学_2021": {
+      "ba_graduates": "国留学生3741人，其中本科生2066人，研究生293人。 学校学风浓郁，人",
+      "ma_graduates": "毕业生人数为4448人，硕士毕业生人数为3059人，博士毕业生人数为215人。 图2-",
+      "phd_graduates": "毕业生人数为3059人，博士毕业生人数为215人。 图2-1数据来源：暨南大学数据。",
+      "dest_rate": "月15日，本校2021届毕业生的整体毕业去向落实率为90.04%，其中本科毕业生为85.09%，",
+      "it_tech_ind_rate": "本科毕业生就业比例较高的行业类为信息传输、软件和信息技术服务业（18.9%）、政府及公共管理（11.9%）"
+    },
+    "武汉华夏理工学院_2018": {
+      "total_graduates": "夏理工学院2018届本科毕业生共有2488人。 1.毕业生人数统计毕业生人数统计",
+      "ba_graduates": "汉华夏理工学院2018届本科毕业生共有2488人。 1.毕业生人数统计毕业生人数统计",
+      "dest_rate": "有2488人，就业2364人， 就业率为95.02% ，和2017届毕业生同期就业率"
+    },
+    "武汉华夏理工学院_2019": {
+      "total_graduates": "夏理工学院2019届本科毕业生共有2606人。 1.毕业生人数统计毕业生人数统计",
+      "ba_graduates": "汉华夏理工学院2019届本科毕业生共有2606人。 1.毕业生人数统计毕业生人数统计",
+      "dest_rate": "有2606人，就业2483人， 就业率为95.28% ，和2018届毕业生同期就业率",
+      "it_tech_ind_rate": "% 制造业244 28.60% 信息传输、软件和信息技术服务业123 14.42% 建筑业125 14.65% 批"
+    },
+    "武汉华夏理工学院_2020": {
+      "total_graduates": "夏理工学院2020届本科毕业生共有2847人。 1.毕业生人数统计毕业生人数统计",
+      "ba_graduates": "汉华夏理工学院2020届本科毕业生共有2847人。 1.毕业生人数统计毕业生人数统计",
+      "dest_rate": "847人，就业2125人， 初次就业率为74.64% ，受新冠肺炎疫情影响，2020",
+      "it_tech_ind_rate": "% 制造业290 17.33% 信息传输、软件和信息技术服务业241 14.85% 建筑业165 7.52% 批发"
+    },
+    "武汉华夏理工学院_2021": {
+      "total_graduates": "夏理工学院2021届本科毕业生共有3007人。 1.毕业生人数统计毕业生人数统计",
+      "ba_graduates": "汉华夏理工学院2021届本科毕业生共有3007人。 1.毕业生人数统计毕业生人数统计",
+      "dest_rate": "共有3007人，就业2763人，毕业去向落实率为91.89% ，因区域经济复苏较为明显，毕业"
+    },
+    "武汉华夏理工学院_2022": {
+      "total_graduates": "夏理工学院2022届本科毕业生共有3725人。 1.毕业生人数统计毕业生人数统计",
+      "ba_graduates": "汉华夏理工学院2022届本科毕业生共有3725人。 1.毕业生人数统计毕业生人数统计",
+      "dest_rate": "共有3725人，就业3110人，毕业去向落实率为83.49% 。 近三年毕业生总体落实率届数"
+    },
+    "武汉华夏理工学院_2023": {
+      "total_graduates": "构1. 毕业生总人数我校2023届毕业生总人数为3838人。性别结构方面，男生2110人，占比",
+      "dest_rate": "9月1日，我校2023届毕业生的毕业去向落实率为91.43%，绝大多数毕业生顺利落实具体去向"
+    },
+    "武汉华夏理工学院_2024": {
+      "total_graduates": "构 （一） 总体规模学校2024届毕业生总人数为3951人。男生2218人，占比为56.14%",
+      "dest_rate": "9月1日，学校2024届毕业生的毕业去向落实率为88.13%。 3武汉华夏理工学院 （二）"
+    },
+    "武汉理工大学_2018": {
+      "total_graduates": "本情况一、毕业生规模学校2018届毕业生共12206人（以列入就业派遣的数据为统计基础），",
+      "ba_graduates": "的数据为统计基础），其中本科毕业生8804人，硕士毕业生3299人，博士毕业生1",
+      "ma_graduates": "中本科毕业生8804人，硕士毕业生3299人，博士毕业生103人（统计截至201",
+      "phd_graduates": "，硕士毕业生3299人，博士毕业生103人（统计截至2018年8月31日）。",
+      "dest_rate": "8月31日，学校2018届毕业生整体就业率为96.57%。其中， 本科毕业生协议就业率为"
+    },
+    "武汉理工大学_2019": {
+      "total_graduates": "019年8月31日，学校2019届毕业生共12559人列入派遣，其中本科毕业生8534人，",
+      "ba_graduates": "2559人列入派遣，其中本科毕业生8534人，硕士毕业生3854人，博士毕业生1",
+      "ma_graduates": "中本科毕业生8534人，硕士毕业生3854人，博士毕业生171人(截至2019年",
+      "phd_graduates": "，硕士毕业生3854人，博士毕业生171人(截至2019年11月30日，学校2",
+      "dest_rate": "19年8月31日，学校2019届毕业生初次就业率为96.03%。其中， 本科毕业生以“协议就业"
+    },
+    "武汉理工大学_2020": {
+      "total_graduates": "020年8月31日，学校2020届毕业生共12844人列入派遣，其中本科毕业生8868人，",
+      "ba_graduates": "2844人列入派遣，其中本科毕业生8868人，硕士毕业生3872人，博士毕业生1",
+      "ma_graduates": "中本科毕业生8868人，硕士毕业生3872人，博士毕业生104人(截至2020年",
+      "phd_graduates": "，硕士毕业生3872人，博士毕业生104人(截至2020年12月31日，学校2",
+      "dest_rate": "质量稳步提升。截至12月31日，毕业生年终就业率为95.02%；本科毕业生和毕业研究生对就业单",
+      "soe_emp_rate": "位中，民营企业占比64.50%，国有企业占比25.14%。 图2-3招聘单位性质分布16"
+    },
+    "武汉理工大学_2021": {
+      "total_graduates": "021年8月31日，学校2021届毕业生共11248人列入派遣，其中本科毕业生8806人，",
+      "ba_graduates": "1248人列入派遣，其中本科毕业生8806人，硕士毕业生2307人，博士毕业生1",
+      "ma_graduates": "中本科毕业生8806人，硕士毕业生2307人，博士毕业生135人(截至2021年",
+      "phd_graduates": "，硕士毕业生2307人，博士毕业生135人(截至2021年12月31日，学校2",
+      "dest_rate": "截至2021年12月31日，学校2021届毕业生毕业去向落实率为95.02%，其中本科毕业生毕业去向落实率为",
+      "soe_emp_rate": "聘单位性质来看，来校用人单位中，国有企业占比40.14%，民营企业占比48.93%。 图"
+    },
+    "武汉科技大学_2020": {
+      "total_graduates": "业分布学校2020届本科毕业生共计5858人，分布在理学、工学、管理学、医学、经",
+      "ba_graduates": "、专业分布学校2020届本科毕业生共计5858人，分布在理学、工学、管理学、医学、经",
+      "dest_rate": "留学、签约和自主创业等形式就业，就业率为90.92%。根据进一步的跟踪调查， 有33",
+      "it_tech_ind_rate": "化、体育和娱乐业8 0.46% 信息传输、软件和信息技术服务业289 16.62% 制造业580 33.35% 住"
+    },
+    "武汉职业技术大学_2020": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "武汉职业技术大学_2021": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "武汉职业技术大学_2022": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "武汉职业技术大学_2023": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "武汉职业技术大学_2024": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "武汉职业技术大学_2025": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "江苏大学_2021": {
+      "total_graduates": "日，学校2021届未就业毕业生共452人。进一步调查其未就业原因，主要为“求",
+      "ba_graduates": "生总人数的33.12%；本科生5789人，占总毕业生总人数的66.88%。",
+      "dest_rate": "15截止至2021年8月31日，2021届毕业生初次毕业去向落实率为87.37%， 其中研究生初次毕业去向落实率",
+      "it_tech_ind_rate": "前五的行业教育（66.67%），信息传输、软件和信息技术服务业（11.11%），科学研究和技术服务业（11."
+    },
+    "江苏大学_2022": {
+      "total_graduates": "况一、毕业生规模江苏大学2022届毕业生总人数为9976人，其中，研究生3523人，占毕业生总",
+      "ba_graduates": "生总人数的35.31%；本科生6453人，占毕业生总人数的64.69%。从性",
+      "dest_rate": "落实率截至2022年8月31日，2022届毕业生初次毕业去向落实率为83.75%，其中研究生初次毕业去向落实率为",
+      "ba_further_study_rate": "终毕业去向落实率为93.51%，本科生升学出国率为33.51%，毕业生总体就业状况稳中向好。"
+    },
+    "江苏大学_2023": {
+      "ba_graduates": "生总人数的37.01%；本科生6422人，占毕业生总人数的62.99%。 二",
+      "dest_rate": "3年8月31日，2023届毕业生初次总毕业去向落实率为80.96% ， 其中研究生初次毕业去向落实",
+      "ba_further_study_rate": "，毕业去向落实率总体平稳。其中，本科生升学出国率为36.67%，规模不断扩大，质量持续向好。"
+    },
+    "江苏大学_2024": {
+      "ba_graduates": "生总人数的38.11%；本科生6925人，占毕业生总人数的61.89%。 从",
+      "dest_rate": "4年8月31日，2024届毕业生初次总毕业去向落实率为78.96%，其中研究生为83.50%，本科",
+      "ba_further_study_rate": "实率总体平稳。 其中，2024届本科生升学出国率为38.74%，升学规模不断扩大，质量持续向好"
+    },
+    "江苏大学_2025": {
+      "ba_graduates": "生总人数的37.95%；本科生6967人，占毕业生总人数的62.05%。 从",
+      "dest_rate": "5年8月31日，2025届毕业生初次总毕业去向落实率为85.20%，其中研究生为88.10%，本科",
+      "ba_further_study_rate": "实率总体平稳。 其中，2025届本科生升学出国率为40.04%，升学规模不断扩大，质量持续向好"
+    },
+    "沈阳医学院_2024": {
+      "total_graduates": "总体概述一、总体规模学校2024届毕业生共2436人，其中硕士研究生205人，本科毕业生",
+      "ba_graduates": "制学生15346人，其中本科生12436人、专科生1712人、研究生745人、",
+      "ma_graduates": "毕业生共2436人，其中硕士研究生205人，本科毕业生1807人， 专科毕业生",
+      "dest_rate": "截至2024年08月31日，学校2024届毕业生毕业去向落实率为87.07%；从其去向构成来看，毕业生以单位",
+      "it_tech_ind_rate": "和技术服务业教育军队建筑业制造业信息传输、软件和信息技术服务业占比61.27% 12.25% 6.86% 3."
+    },
+    "河南师范大学_2024": {
+      "total_graduates": "）毕业生规模河南师范大学2024届毕业生共有10782人，分属于24个学院和1个重点实验室，",
+      "dest_rate": "、毕业生初次毕业去向落实率 ① 2024届毕业生初次毕业去向落实率为80.40%。其中单位就业率为54.40%、",
+      "direct_emp_rate": "业去向落实率为80.40%。其中单位就业率为54.40%、升学率为23.54%、自由职业",
+      "it_tech_ind_rate": "2 4届毕业生就业质量年度报告信息传输、软件和信息技术服务业7.69% 文化、体育和娱乐业15.38%"
+    },
+    "河南师范大学_2025": {
+      "total_graduates": "构 （一） 总体规模学校2025届毕业生总人数为12444人。 （二） 结构分布1. 学历结构学",
+      "ba_graduates": "数为12444人。其中，本科毕业生9811人，占毕业生总人数的78.84%；硕士",
+      "ma_graduates": "生总人数的78.84%；硕士毕业生2546人，占毕业生总人数的20.46%；博士",
+      "phd_graduates": "生总人数的20.46%；博士毕业生87人，占毕业生总人数的0.70%。 0.",
+      "dest_rate": "月31日，学校2025届毕业生的毕业去向落实率为85.17%，其中本科、硕士、博士毕业生的毕",
+      "it_tech_ind_rate": "% 15.38% 23.53% 信息传输、软件和信息技术服务业住宿和餐饮业11.54% 11.76% 11.11% 科"
+    },
+    "泰州职业技术学院_2024": {
+      "dest_rate": "中有进，就业工作取得新进展。学校2024届毕业生初次毕业去向落实率达87.91%，截至2024年12月底，毕业去",
+      "it_tech_ind_rate": "接下来是制造业（15.33%）、信息传输、软件和信息技术服务业（10.78%） 图3-1 2024届毕业生就"
+    },
+    "浙江农林大学_2020": {
+      "total_graduates": "#$%&'()*+ 学校2020届毕业生共4191人，其中本科毕业生3503人，占毕业生",
+      "ba_graduates": "毕业生共4191人，其中本科毕业生3503人，占毕业生总人数的83.58%；研究",
+      "dest_rate": "7%89$%:; 学校2020届毕业生就业率为93.72%，本科毕业生就业率为94.12%",
+      "it_tech_ind_rate": "业本科毕业生制造业13.21% 信息传输、软件和信息技术服务业11.76% 农、林、牧、渔业11.20%"
+    },
+    "浙江工商大学_2020": {
+      "total_graduates": "及结构 （一）毕业生规模2020届毕业生总人数为4700人，其中本科毕业生3592人，占毕业生",
+      "ba_graduates": "总人数为4700人，其中本科毕业生3592人，占毕业生总人数的76.43%；毕业",
+      "dest_rate": "业率1．分学历毕业生就业率毕业生总体就业率为91.74%。其中，本科毕业生就业率为90.",
+      "ba_further_study_rate": "群体深造意愿持续增强。2020届本科毕业生深造率29.15%，高于2019届5.41个百分点",
+      "it_tech_ind_rate": "0届毕业生就业行业位列前三的是“信息传输、软件和信息技术服务业”（占比18.12%）、 “金融业”（占比15.99"
+    },
+    "浙江工商大学_2021": {
+      "total_graduates": "毕业生规模及性别分布学校2021届毕业生总人数为5230人。其中，本科毕业生3758人，占毕业",
+      "ba_graduates": "人数为5230人。其中，本科毕业生3758人，占毕业生总人数的71.85%；毕业",
+      "dest_rate": "业去向落实人数为4958人，初次毕业去向落实率为94.80%。其中，本科毕业生毕业去向落实3",
+      "it_tech_ind_rate": "业行业分布毕业生就业行业主要为“信息传输、软件和信息技术服务业”（占比15.72%）、“金融业”（占比12.03%"
+    },
+    "浙江工商大学_2022": {
+      "total_graduates": "结构 （一）总体规模学校2022届毕业生共有5373人，其中，本科毕业生3855人，占毕业",
+      "ba_graduates": "生共有5373人，其中，本科毕业生3855人，占毕业生总人数的71.75%；毕业",
+      "dest_rate": "率 （一）总体毕业去向落实率学校2022届毕业生毕业去向落实率为94.44%，本科毕业生毕业去向落实率为94",
+      "it_tech_ind_rate": "比排名前十的行业分布就业行业占比信息传输、软件和信息技术服务业16.94% 文化、体育和娱乐业11.35%"
+    },
+    "浙江工商大学_2023": {
+      "total_graduates": "结构 （一）总体规模学校2023届毕业生共6092人，其中本科毕业生4037人，占毕业生",
+      "ba_graduates": "毕业生共6092人，其中本科毕业生4037人，占毕业生总人数的66.27%；毕业",
+      "dest_rate": "（一）总体毕业去向及落实率学校2023届毕业生毕业去向落实率为95.63%，本科毕业生毕业去向落实率为95",
+      "it_tech_ind_rate": "比排名前十的行业分布就业行业占比信息传输、软件和信息技术服务业14.93% 文化、体育和娱乐业14.13%"
+    },
+    "浙江工商大学_2024": {
+      "total_graduates": "结构 （一）总体规模学校2024届毕业生共6438人。具体分布详见下图。 本科毕业生毕业"
+    },
+    "浙江科技大学_2021": {
+      "ba_graduates": "本情况我校2021届共有本科毕业生4076人，硕士研究生毕业生292人。4076",
+      "dest_rate": "2月31日，我校本科毕业生的年底就业率为95.36%，其中国内升学读研472人、出国",
+      "it_tech_ind_rate": "比31.64%；56名研究生进入信息传输、软件和信息技术服务业，占比21.88%；38名研究生进入制造业， 占比"
+    },
+    "清华大学_2022": {
+      "total_graduates": "一、毕业生总规模清华大学2022届毕业生共8003人①，与往年相比有所增加。其中，本科生",
+      "ba_graduates": "往年相比有所增加。其中，本科生3197人（39.9%）、硕士生2657人（3",
+      "ma_graduates": "197人（39.9%）、硕士生2657人（33.2%）、博士生2149人（2",
+      "phd_graduates": "657人（33.2%）、博士生2149人（26.9%）；男生5135人（64",
+      "dest_rate": "2022年10月31日，清华大学2022届毕业生毕业去向落实率为98.0%。其中，国内深造比例为28.3%",
+      "flexible_emp_rate": "%，签三方就业比例为52.5%，灵活就业比例为10.1%（见表1）。 表1毕业生去向分布",
+      "it_tech_ind_rate": "8.4教育 % 0.3 7.7信息传输、软件和信息技术服务业 % 10.0 4.9% 1.0% % 1.6% 2.8"
+    },
+    "湖北工程学院_2020": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "湖北工程学院_2021": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "湖北工程学院_2022": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "湖北工程学院_2023": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "湖北工程学院_2024": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "湖北工程学院_2025": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "湖南农业大学_2023": {
+      "total_graduates": "，数据显示，湖南农业大学2023届毕业生共7736人，毕业去向落实率为87.07%。本报",
+      "ba_graduates": "业生总数的13.78%；本科毕业生6549人， 占毕业生总数的84.66%；专科",
+      "ma_graduates": "毕业生总数的1.50%；硕士毕业生1066人，占毕业生总数的13.78%；本科毕",
+      "phd_graduates": "生规模达7736人，其中博士毕业生116人，占毕业生总数的1.50%；硕士毕业",
+      "dest_rate": "业去向落实率学校2023届毕业生总体毕业去向落实率为87.07%，其中毕业人数7736人， 落实",
+      "direct_emp_rate": "2023届毕业生毕业去向类别中，协议和合同就业率为39.44%，升学率为25.92%，灵活就业",
+      "flexible_emp_rate": ".44%，升学率为25.92%，灵活就业率为21.42%，自主创业率为0.30%，待就业",
+      "it_tech_ind_rate": "业农、林、牧、渔业13.04% 信息传输、软件和信息技术服务业13.04% 文化、体育和娱乐业13.04%"
+    },
+    "湖南大学_2021": {
+      "total_graduates": "和结构1.毕业生规模我校2021届毕业生共计9122人。其中，男生4360人，占毕业生总数",
+      "ba_graduates": "业生总数的52.20%。本科毕业生4736人，占毕业生总数的51.92%；硕士毕",
+      "ma_graduates": "业生总数的51.92%；硕士毕业生4115人，占毕业生总数的45.11%；博士毕",
+      "phd_graduates": "业生总数的45.11%；博士毕业生271人，占毕业生总数的2.97%。本科生男",
+      "dest_rate": "021年8月31日，我校总体初次毕业去向落实率为92.29%，其中本科生87.88%，硕士生"
+    },
+    "芜湖学院_2024": {
+      "dest_rate": "毕业生落实毕业去向1879人， 总体毕业去向落实率为94.61%。 图2-1： 2024届毕业生",
+      "it_tech_ind_rate": "、批发零售业（12.91%）、“信息传输、软件和信息技术服务业（12.91%）”、制造业（10.69%）等行"
+    },
+    "苏州工业职业技术学院_2024": {
+      "total_graduates": "结构苏州工业职业技术学院2024届毕业生共2719人。其中，男生1918人，占毕业生总人",
+      "dest_rate": "率截止2024年8月31日，学校2024届毕业生初次毕业去向落实率为86.43%，毕业生初次就业率保持较高水平；",
+      "it_tech_ind_rate": "发和零售业”（13.06%）、“信息传输、软件和信息技术服务业” （10.05%）、“科学研究和技术服务业”（9"
+    },
+    "蚌埠学院_2020": {
+      "ba_graduates": "届毕业生3978人。其中本科毕业生3753人，占毕业生总数的94.34%；专科生",
+      "dest_rate": "87.41%，其中本科毕业生初次就业率为87.00%；专科生初次就业率94.22%，",
+      "it_tech_ind_rate": "三的是：制造业（20.98%）、信息传输、软件和信息技术服务业（16.29%） 和教育（12.79%）。 4"
+    },
+    "蚌埠学院_2021": {
+      "total_graduates": "月10日，2021届本科毕业生总数为3697人，就业人数4是3258人，总体就业落",
+      "ba_graduates": "日1统计，我校2021届本科毕业生3697人。其中男生2159人，占毕业生总数的",
+      "dest_rate": "毕业生299人，已就业284人，就业率为94.98%，除15人因继续考研考公等因素暂",
+      "soe_emp_rate": "，其中其他企业占比81.58%，国有企业占比12.28%，其他事业单位3.07%。毕业生",
+      "it_tech_ind_rate": "24.16% 其他45.72% 信息传输、软件和信息技术服务业15.10% 其他行业合计22.03% 建筑"
+    },
+    "蚌埠学院_2023": {
+      "total_graduates": "年8月31日1统计，学校2023届毕业生共有4803人，其中男生2646人，占毕业生总数的",
+      "ba_graduates": "业生总数的44.91%；本科生4504人，占毕业生总数的93.77%；专科生",
+      "dest_rate": "人，毕业去向落实人数4152人，总体毕业去向落实率92.18%， 9实际就业人数3674人。学",
+      "it_tech_ind_rate": "511人占比14.11%，然后是信息传输、软件和信息技术服务业488人占比13.47% 。分析可见，毕业生就业单位行业"
+    },
+    "西交利物浦大学_2025": {
+      "origin": "V5_VERIFIED_ARCHIVE"
+    },
+    "西北工业大学_2024": {
+      "total_graduates": "情况一、毕业生规模和结构2024届毕业生共计8673人，其中本科生人数占比45.59%；硕",
+      "it_tech_ind_rate": "“制造业” （41.67%） “信息传输、软件和信息技术服务业” （16.86%） 是本科毕业生主要签约行业；“"
+    },
+    "西北工业大学_2025": {
+      "total_graduates": "（一）毕业生总人数1 2025届毕业生共计8920人，其中本科生人数为4031人，占比4",
+      "ba_graduates": "业生共计8920人，其中本科生人数为4031人，占比45.19%；硕士生人数为41",
+      "ma_graduates": "1人，占比45.19%；硕士生人数为4120人，占比46.19%；博士生人数为76",
+      "phd_graduates": "0人，占比46.19%；博士生人数为769人， 占比8.62%。 表1-1毕业生",
+      "dest_rate": "制毕业生。 1 2025届毕业生总体去向落实率为97.40%。其中，本科毕业去向落实率为96",
+      "it_tech_ind_rate": "布 “制造业”（43.42%）“信息传输、软件和信息技术服务业” （21.40%）是本科毕业生主要签约行业；“制"
+    },
+    "西南交通大学_2018": {
+      "total_graduates": "年8月31日，我校派遣的2018届毕业生共计9214人，其中本科毕业生6486人，硕士研究",
+      "ba_graduates": "业生共计9214人，其中本科毕业生6486人，硕士研究生2577人，博士研究生1",
+      "ma_graduates": "中本科毕业生6486人，硕士研究生2577人，博士研究生151人。截止到2018",
+      "phd_graduates": "，硕士研究生2577人，博士研究生151人。截止到2018年12月25日，派遣",
+      "dest_rate": "18年8月31日，我校毕业研究生整体就业率为96.77%，其中签约率87.65%，境内升",
+      "it_tech_ind_rate": "6.50% 制造业10.01% 信息传输、软件和信息技术服务业7.39% 科学研究和技术服务业4.68%"
+    },
+    "贵州大学_2023": {
+      "total_graduates": "准施策。 （一）总体规模2023届毕业生共12371人，其中本科毕业生8222人（含人武学",
+      "ba_graduates": "业生共12371人，其中本科毕业生8222人（含人武学院273人，其他学院794",
+      "dest_rate": "实率截止2023年11月30日，2023届毕业生毕业去向落实率为93.09%，本科毕业生毕业去向落实率为93"
+    },
+    "阜阳理工学院_2024": {
+      "total_graduates": "阜阳师范大学信息工程学院2024届毕业生总数为2441人，其中，男生975人，占毕业生总数的",
+      "dest_rate": "业去向已落实的人数为1721人，总体毕业去向落实率为70.50%。直接就业人数6达到1618人，",
+      "it_tech_ind_rate": "09% 住宿和餐饮业9.09% 信息传输、软件和信息技术服务业9.09% 金融业9.09% 教育9.09"
+    },
+    "陕西师范大学_2020": {
+      "ba_graduates": "学位授权点。校现有全日制本科生17662人，研究生18429人（其中全日制研究",
+      "ma_graduates": "生 ◼毕业生学科分布法学硕士生3430人工学管理学教育学经济学理学历史学农学",
+      "phd_graduates": "◼毕业生规模与结构本科生博士生4380人170人女生男生 ◼毕业生学科分布法",
+      "dest_rate": "业率达到100%， 其他困难群体毕业生就业率达到94%，高于全校平均就业率； 关注少数",
+      "it_tech_ind_rate": "81.77% 金融业2.83% 信息传输、软件和信息技术服务业2.81% 文化、体育和娱乐业1.64%"
+    },
+    "陕西科技大学_2018": {
+      "ba_graduates": "生人数为5534人。其中本科毕业生4802人，占毕业生总数的87%；毕业研究生7",
+      "ma_graduates": "毕业研究生732人（包含硕士毕业生706人、博士毕业生26人），占毕业生总数的",
+      "phd_graduates": "包含硕士毕业生706人、博士毕业生26人），占毕业生总数的13%。 图2-1",
+      "dest_rate": "6日，本校2018届本科毕业生的就业率为93.7%。 图2-2本科毕业生的就业率数"
+    },
+    "陕西科技大学_2019": {
+      "ba_graduates": "生人数为5400人。其中本科毕业生4687人，占毕业生总数的86.8%；毕业研究",
+      "ma_graduates": "毕业研究生713人（包含硕士毕业生685人、博士毕业生28人），占毕业生总数的",
+      "phd_graduates": "包含硕士毕业生685人、博士毕业生28人），占毕业生总数的13.2%。 图1",
+      "dest_rate": "1日，本校2019届本科毕业生的就业率为94.4%，硕士毕业生的就业率为92.1%"
+    },
+    "陕西科技大学_2022": {
+      "total_graduates": "向我校2022届毕业生，毕业生总人数为5527人。其中博士、硕士、本科毕业生人数分别",
+      "ba_graduates": "人数为5527人。其中，本科毕业生4439人，占毕业生总人数的80.3%；研究生",
+      "ma_graduates": "生毕业生1088人（包含硕士研究生1041人，博士研究生47人），占毕业生总人数",
+      "phd_graduates": "含硕士研究生1041人，博士研究生47人），占毕业生总人数的19.7%。 图",
+      "dest_rate": "去向落实率本校2022届毕业生的总体毕业去向落实率为89.1%，其中本科、硕士、博士的毕业去向"
+    },
+    "陕西科技大学_2023": {
+      "total_graduates": "向我校2023届毕业生，毕业生总人数为5852人。其中博士、硕士、本科毕业生人数分别",
+      "ba_graduates": "毕业生共5852人，其中本科毕业生4498人，硕士1296人，博士58人。 图2",
+      "dest_rate": "月30日，学校2023届毕业生的总体毕业去向落实率为87.7%，其中本科、硕士、博士的毕业去向"
+    },
+    "陕西科技大学_2024": {
+      "ba_graduates": "与性别结构学校2024届本科毕业生4569人，占毕业生总人数的76%；硕士毕业生",
+      "ma_graduates": "占毕业生总人数的76%；硕士毕业生1369人，占毕业生总人数的23%；博士毕业生",
+      "phd_graduates": "占毕业生总人数的23%；博士毕业生55人，占毕业生总人数的1%，整体男女比例",
+      "dest_rate": "月30日，学校2024届毕业生的总体毕业去向落实率为89.3%。 图1-4毕业生的毕业去向落实"
+    },
+    "陕西科技大学_2025": {
+      "total_graduates": "（一）学历与性别结构学校2025届毕业生总人数为6215人。其中，本科毕业生4555人，占毕业",
+      "ba_graduates": "人数为6215人。其中，本科毕业生4555人，占毕业生总人数的73.3%，硕士毕",
+      "ma_graduates": "业生总人数的73.3%，硕士毕业生1593人，占毕业生总人数的25.6%，博士毕",
+      "phd_graduates": "业生总人数的25.6%，博士毕业生67人，占毕业生总人数的1.1%，整体男女",
+      "dest_rate": "月24日，学校2025届毕业生的毕业去向落实率为88.7%， 其中本科、硕士、博士毕业生的"
+    },
+    "马鞍山职业技术学院_2022": {
+      "dest_rate": "月15日，我校2022届毕业生的毕业去向落实率为98.3%。 图1-2数据来源：马鞍山职业"
+    },
+    "黄冈师范学院_2019": {
+      "total_graduates": "模及就业率总体来看，学校2019届毕业生共有5347人，其中，本科毕业生共有4263人，专",
+      "ba_graduates": "生共有5347人，其中，本科毕业生共有4263人，专科毕业生共有1084人，截止20",
+      "dest_rate": "女比例为0.5:1，其中本科男性毕业生就业率为95.56%，本科女性毕业生就业率为93.8",
+      "it_tech_ind_rate": "届文化、体育和娱乐业8.59% 信息传输、软件和信息技术服务业11.10% 2018届教育37.97% 文"
+    },
+    "黄冈师范学院_2020": {
+      "total_graduates": "及就业率 （一）总体规模2020届毕业生共5610人。其中专科毕业生1236人，占比22",
+      "ba_graduates": "6人，占比22.03%；本科毕业生4374人，占比77.97%。如图所示。 图1",
+      "dest_rate": "10人，已就业5275人，毕业生总体就业率为94.03%。其中专科毕业生就业率97.09",
+      "it_tech_ind_rate": "报告2018届教育31.35% 信息传输、软件和信息技术服务业10.85% 文化、体育和娱乐业10.09%"
+    },
+    "黄冈师范学院_2021": {
+      "total_graduates": "。 |B}=>EF 学校2021届毕业生共5635人，其中本科毕业生4437人，占毕业生",
+      "ba_graduates": "毕业生共5635人，其中本科毕业生4437人，占毕业生总人数的78.74%；专科",
+      "ma_graduates": "国招收教育硕士，现已培养硕士研究生405人；有教育硕士导师212人，其中，全国",
+      "dest_rate": "?@ Bh+,ijklmn 学校2021届毕业生毕业去向落实率为94.18%。毕业去向分布详见下图。 协议和",
+      "it_tech_ind_rate": "就业行业占比教育36.73% 信息传输、软件和信息技术服务业12.17% 文化、体育和娱乐业7.81%"
+    },
+    "黄冈师范学院_2022": {
+      "total_graduates": "模与结构 （一）性别结构2022届毕业生共有5263人。分性别来看，男性毕业生人数为166",
+      "ma_graduates": "国招收教育硕士，现已培养硕士研究生411人；有教育硕士导师235人，其中，全国",
+      "dest_rate": "1月30日，学校2022届毕业生总体毕业去向落实率为94.09%。从毕业去向来看，毕业生协议和合",
+      "direct_emp_rate": ".09%。从毕业去向来看，毕业生协议和合同就业比例为43.34%，待就业毕业生比例为5.34%，",
+      "flexible_emp_rate": "34%；灵活就业的有2108人，灵活就业率为40.05%；升学的有532人，升学率为10",
+      "it_tech_ind_rate": "租赁和商务服务业16.13% 信息传输、软件和信息技术服务业12.90% 文化、体育和娱乐业12.90%"
+    },
+    "黄冈师范学院_2023": {
+      "total_graduates": "从性别结构分布来看，男性毕业生共1771人，占毕业生总人数的32.63%；女性",
+      "ba_graduates": "毕业生规模学校2023届本科毕业生5427人。从性别结构分布来看，男性毕业生共1",
+      "dest_rate": "5427人，落实人数5108人，总体毕业去向落实率为94.12%。 分性别来看，男性毕业生毕业去",
+      "direct_emp_rate": "2023届毕业生毕业去向分布中，协议和合同就业率为45.44%，灵活就业率为37.87%，升学",
+      "flexible_emp_rate": "协议和合同就业率为45.44%，灵活就业率为37.87%，升学率为10.13%，自主创业",
+      "it_tech_ind_rate": "，人数占比为34.11%；其次为信息传输、软件和信息技术服务业（12.40%）；再次为制造业（9.46%）。"
+    },
+    "黄冈师范学院_2025": {
+      "dest_rate": "30日，学校2025届本科毕业生总体毕业去向落实率为94.05%。 2025届毕业生对母校人才培",
+      "it_tech_ind_rate": "教育，占比为30.64%；其次是信息传输、软件和信息技术服务业，占比为11.61%；再次是制造业，占比为10.39"
+    },
+    "黄山学院_2024": {
+      "dest_rate": "人，毕业去向落实人数4465人，总体毕业去向落实率91.93%， 5直接就业人数3903人。毕"
+    }
+  },
+  "post_crawl_year_fixes": [
+    [
+      "北京建筑大学",
+      2020,
+      2019,
+      "北京建筑大学_2020_46f1be98.pdf"
+    ],
+    [
+      "安徽新华学院",
+      2021,
+      2020,
+      "安徽新华学院_2021_1070276c.pdf"
+    ],
+    [
+      "浙江科技大学",
+      2022,
+      2021,
+      "浙江科技大学_2022_fe8376e9.pdf"
+    ],
+    [
+      "湖南农业大学",
+      2024,
+      2023,
+      "湖南农业大学_2024_1eac0d23.pdf"
+    ],
+    [
+      "芜湖学院",
+      2026,
+      2024,
+      "芜湖学院_2026_5341a42c.pdf"
+    ],
+    [
+      "黄冈师范学院",
+      2024,
+      2023,
+      "黄冈师范学院_2024_5a447ec1.pdf"
+    ]
+  ],
+  "post_crawl_outlier_fixes": [
+    {
+      "uni": "上海理工大学",
+      "year": 2022,
+      "verified_fields": {
+        "it_tech_ind_rate": 0.1301
+      }
+    },
+    {
+      "uni": "上海理工大学",
+      "year": 2024,
+      "verified_fields": {
+        "total_graduates": 7343,
+        "ba_graduates": 3972,
+        "it_tech_ind_rate": 0.1047
+      }
+    },
+    {
+      "uni": "东北大学",
+      "year": 2018,
+      "verified_fields": {
+        "it_tech_ind_rate": 0.191
+      }
+    },
+    {
+      "uni": "东北林业大学",
+      "year": 2022,
+      "verified_fields": {
+        "total_graduates": 6644,
+        "ba_graduates": 4756
+      }
+    },
+    {
+      "uni": "华南理工大学",
+      "year": 2019,
+      "verified_fields": {
+        "total_graduates": 9553,
+        "ba_graduates": 5654
+      }
+    },
+    {
+      "uni": "南京大学",
+      "year": 2021,
+      "verified_fields": {
+        "it_tech_ind_rate": 0.2538
+      }
+    },
+    {
+      "uni": "南京大学",
+      "year": 2024,
+      "verified_fields": {
+        "total_graduates": null,
+        "ba_further_study_rate": 0.7212
+      }
+    },
+    {
+      "uni": "江苏大学",
+      "year": 2021,
+      "verified_fields": {
+        "total_graduates": 8656,
+        "ba_graduates": 5789
+      }
+    },
+    {
+      "uni": "沈阳医学院",
+      "year": 2024,
+      "verified_fields": {
+        "it_tech_ind_rate": null
+      }
+    },
+    {
+      "uni": "陕西师范大学",
+      "year": 2020,
+      "verified_fields": {
+        "total_graduates": 7980,
+        "ba_graduates": 4380
+      }
+    }
+  ]
+}

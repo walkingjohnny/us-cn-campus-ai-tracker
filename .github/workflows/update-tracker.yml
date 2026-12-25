@@ -1,0 +1,71 @@
+name: Update US-China Campus AI Job Tracker
+
+run-name: "Campus AI Tracker · ${{ github.event_name == 'schedule' && github.event.schedule == '17 19 * * *' && 'freshness check' || 'daily sync' }}"
+
+on:
+  schedule:
+    # 1. Daily automated data collection at 00:30 Asia/Shanghai (16:30 UTC)
+    - cron: "30 16 * * *"
+    # 2. Read-only freshness & SHA-256 audit at 03:17 Asia/Shanghai (19:17 UTC)
+    - cron: "17 19 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "MOE 24365 crawl depth (fast = ~60s, full = 360-query national stratification)"
+        required: false
+        default: "full"
+        type: choice
+        options:
+          - fast
+          - full
+
+permissions:
+  contents: write
+
+concurrency:
+  group: us-cn-campus-ai-tracker-daily
+  cancel-in-progress: false
+
+jobs:
+  sync-or-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal dependencies
+        run: pip install --quiet pandas numpy
+
+      - name: Run read-only SHA-256 freshness audit (03:17 Beijing)
+        if: github.event_name == 'schedule' && github.event.schedule == '17 19 * * *'
+        run: python scripts/collect_daily_snapshot.py --check-freshness
+
+      - name: Run daily compliant first-party collection (MOE 24365 + Indeed GitHub)
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '30 16 * * *')
+        run: |
+          MODE="${{ inputs.mode || 'full' }}"
+          python scripts/collect_daily_snapshot.py --mode "$MODE"
+
+      - name: Verify newly generated SHA-256 receipt
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '30 16 * * *')
+        run: python scripts/collect_daily_snapshot.py --check-freshness
+
+      - name: Commit & publish updated tracker data to GitHub Pages
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '30 16 * * *')
+        run: |
+          if git diff --quiet -- data/tracker-data.json && [ -z "$(git ls-files --others --exclude-standard data/ingestion)" ]; then
+            echo "No new changes to publish."
+            exit 0
+          fi
+          DATE_BJ=$(TZ="Asia/Shanghai" date +%Y-%m-%d)
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/tracker-data.json data/ingestion
+          git commit -m "chore(tracker): daily SHA-256 verified snapshot ${DATE_BJ}"
+          git push origin HEAD
