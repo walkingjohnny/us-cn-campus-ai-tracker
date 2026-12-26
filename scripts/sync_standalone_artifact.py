@@ -139,15 +139,15 @@ def main() -> int:
     latest_hash = td["meta"]["latest_receipt_sha256"][:12]
     html = re.sub(r"SHA-256: [0-9a-f]+…", f"SHA-256: {latest_hash}…", html)
     html = re.sub(
-        r"全国 \d+ 所分层高校 \.edu\.cn 共 \d+ 份报告",
-        f"全国 {n_unis} 所分层高校 .edu.cn 共 {n_reports} 份报告（覆盖 {n_provs} 省 · 含 MinerU 4.5.3 OCR）",
+        r"全国 \d+ 所分层高校 \.edu\.cn 共 \d+ 份报告(?:（[^）]*）)?",
+        f"全国 {n_unis} 所分层高校 .edu.cn 共 {n_reports} 份报告（覆盖 {n_provs} 省 · 含官微长图/RapidOCR 审计）",
         html,
     )
     html = re.sub(r"4\. 全国 \d+ 所高校就业质量", f"4. 全国 {n_unis} 所高校就业质量", html)
     html = re.sub(r"`\$\{fmt\(rows\.length\)\} / \d+ 所`", f"`${{fmt(rows.length)}} / {n_unis} 所`", html)
     html = re.sub(
         r"\['985 / 211 / 双一流覆盖', '[^']*', '[^']*', 'text-\[var\(--chart-1\)\]'\]",
-        f"['985 / 211 / 双一流覆盖', '{n_elite} 所名校 + {n_other} 所地方/高职', '{n_985} 所 985 · {n_211} 所 211 · {n_dfc} 所双一流 · {n_voc} 所高职', 'text-[var(--chart-1)]']",
+        f"['985 / 211 / 双一流覆盖', '{n_elite} 所双一流/211 + {n_other} 所地方/高职', '{n_985} 所 985 · {n_211} 所 211 · {n_dfc} 所双一流 · {n_voc} 所高职', 'text-[var(--chart-1)]']",
         html,
     )
     html = re.sub(
@@ -155,7 +155,7 @@ def main() -> int:
         f"`{it_note}`",
         html,
     )
-    html = html.replace("cn_73uni_employment_panel.csv", f"cn_{n_unis}uni_employment_panel.csv")
+    html = re.sub(r"cn_\d+uni_employment_panel\.csv", f"cn_{n_unis}uni_employment_panel.csv", html)
     if "'Vocational_Undergrad_Private'" not in html:
         html = html.replace(
             "'Vocational_College_Public': '公办高职高专'",

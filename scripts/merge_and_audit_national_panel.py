@@ -152,13 +152,15 @@ def main() -> int:
     if args.merge_gaokao and GAOKAO_PARQUET.exists():
         gdf = pd.read_parquet(GAOKAO_PARQUET)
         gk_added = 0
+        gk_upgraded = 0
         gk_new_unis = 0
         have_unis = {u for u, _ in by_key.keys()}
         for rec in gdf.to_dict(orient="records"):
             u = str(rec["uni_name_cn"]).strip()
             y = int(rec["cohort_year"])
             k = (u, y)
-            if k in by_key:
+            if k in by_key and is_tier1(by_key[k].get("extraction_method", "")):
+                # NEVER overwrite a Tier-1 primary PDF / .edu.cn / official WeChat record
                 continue
             clean_rec = {
                 "uni_name_cn": u,
@@ -167,23 +169,36 @@ def main() -> int:
                 "cohort_year": y,
                 "total_graduates": int(rec["total_graduates"]) if pd.notna(rec.get("total_graduates")) else None,
                 "dest_rate": float(rec["dest_rate"]) if pd.notna(rec.get("dest_rate")) else None,
-                "further_study_rate": None,
+                "further_study_rate": float(rec["further_study_rate"]) if pd.notna(rec.get("further_study_rate")) else None,
                 "ba_further_study_rate": float(rec["ba_further_study_rate"]) if pd.notna(rec.get("ba_further_study_rate")) else None,
                 "direct_emp_rate": float(rec["direct_emp_rate"]) if pd.notna(rec.get("direct_emp_rate")) else None,
                 "flexible_emp_rate": float(rec["flexible_emp_rate"]) if pd.notna(rec.get("flexible_emp_rate")) else None,
                 "soe_emp_rate": float(rec["soe_emp_rate"]) if pd.notna(rec.get("soe_emp_rate")) else None,
+                "public_sector_rate": float(rec["public_sector_rate"]) if pd.notna(rec.get("public_sector_rate")) else None,
+                "home_prov_emp_rate": float(rec["home_prov_emp_rate"]) if pd.notna(rec.get("home_prov_emp_rate")) else None,
                 "it_tech_ind_rate": float(rec["it_tech_ind_rate"]) if pd.notna(rec.get("it_tech_ind_rate")) else None,
                 "source_url": str(rec["source_url"]),
                 "sha256": str(rec["sha256"]),
                 "local_archive": "",
                 "extraction_method": "gaokao_cn_eol_verified",
             }
-            by_key[k] = clean_rec
-            gk_added += 1
-            if u not in have_unis:
-                have_unis.add(u)
-                gk_new_unis += 1
-        print(f"[Merged gaokao.cn Tier-2] +{gk_new_unis} brand-new unis / +{gk_added} reports")
+            if k in by_key:
+                old = by_key[k]
+                # Preserve any non-null field on old Tier-2 record (e.g. eol_official_release)
+                if old.get("extraction_method") == "eol_official_release":
+                    for col in ("total_graduates", "dest_rate", "further_study_rate", "ba_further_study_rate", "soe_emp_rate", "public_sector_rate", "home_prov_emp_rate", "it_tech_ind_rate"):
+                        if old.get(col) is None and clean_rec.get(col) is not None:
+                            old[col] = clean_rec[col]
+                else:
+                    by_key[k] = clean_rec
+                gk_upgraded += 1
+            else:
+                by_key[k] = clean_rec
+                gk_added += 1
+                if u not in have_unis:
+                    have_unis.add(u)
+                    gk_new_unis += 1
+        print(f"[Merged gaokao.cn V2 Tier-2] +{gk_new_unis} brand-new unis / +{gk_added} new school-years / {gk_upgraded} enriched Tier-2 rows")
 
     # Enforce 1-to-1 tier per university
     tiers_by_u: dict[str, set[str]] = defaultdict(set)

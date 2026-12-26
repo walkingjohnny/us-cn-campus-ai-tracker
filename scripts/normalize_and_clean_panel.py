@@ -56,7 +56,8 @@ PROV_MAP = {
 
 METRIC_COLS = (
     "total_graduates", "dest_rate", "further_study_rate", "ba_further_study_rate",
-    "direct_emp_rate", "flexible_emp_rate", "soe_emp_rate", "it_tech_ind_rate",
+    "direct_emp_rate", "flexible_emp_rate", "soe_emp_rate", "public_sector_rate",
+    "home_prov_emp_rate", "it_tech_ind_rate",
 )
 
 

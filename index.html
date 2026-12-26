@@ -281,9 +281,9 @@
       <div class="controls" style="margin-bottom:0">
         <label>证据层级：
           <select id="flt-uni-ev">
-            <option value="ALL">全部核验来源（31省全覆盖）</option>
-            <option value="TIER1">仅 Tier 1：原版官方PDF / .edu.cn 官网</option>
-            <option value="TIER2">仅 Tier 2：中国教育在线 / 掌上高考核验</option>
+            <option value="ALL">全部核验来源（31省全覆盖 · 141所双一流全满贯）</option>
+            <option value="TIER1">仅 Tier 1：原版官方PDF / .edu.cn / 高校官微公众号</option>
+            <option value="TIER2">仅 Tier 2：中国教育在线 / 掌上高考交叉核验</option>
           </select>
         </label>
         <label>办学层次：
@@ -306,7 +306,7 @@
       </div>
       <div class="tbl-wrap" style="max-height:520px">
         <table>
-          <thead><tr><th>高校</th><th>层次</th><th>省份</th><th class="num">届别</th><th>证据层级</th><th class="num">毕业生总数</th><th class="num">去向落实率</th><th class="num">总深造率</th><th class="num">本科深造率</th><th class="num">直接就业率</th><th class="num">灵活就业率</th><th class="num">国企占比</th><th class="num">IT/科技占比</th><th>原文 SHA-256</th></tr></thead>
+          <thead><tr><th>高校</th><th>层次</th><th>省份</th><th class="num">届别</th><th>证据层级</th><th class="num">毕业生总数</th><th class="num">去向落实率</th><th class="num">总深造率</th><th class="num">本科深造率</th><th class="num">国企占比</th><th class="num">体制内占比</th><th class="num">本省留存率</th><th class="num">灵活就业率</th><th class="num">IT/科技占比</th><th>原文 SHA-256</th></tr></thead>
           <tbody id="tb-uni"></tbody>
         </table>
       </div>
@@ -678,6 +678,8 @@ const evLabel = r => {
   const m = (r.extraction_method || '').toLowerCase();
   if (m.includes('gaokao_cn')) return 'Tier2·掌上高考核验';
   if (m.includes('eol_official')) return 'Tier2·教育在线官发';
+  if (m.includes('wechat_mp')) return m.includes('ocr') ? 'Tier1·高校官微(长图OCR)' : 'Tier1·高校官微公众号';
+  if (m.includes('ncss_24365')) return 'Tier1·教育部24365直链';
   if (m.includes('mineru') || m.includes('rapidocr')) return 'Tier1·原版PDF(OCR)';
   if (m.includes('jiuye_archive')) return 'Tier1·原版PDF档案馆';
   return 'Tier1·.edu.cn官网原件';
@@ -720,12 +722,14 @@ function renderUni() {
   const medDest = validDest.length ? validDest[Math.floor(validDest.length/2)] : null;
   const validIT = rows.map(r => r.it_tech_ind_rate).filter(v => v != null && !isNaN(v));
   const meanIT = validIT.length ? validIT.reduce((a,b)=>a+b,0)/validIT.length : null;
+  const validSOE = rows.map(r => r.soe_emp_rate).filter(v => v != null && !isNaN(v));
+  const meanSOE = validSOE.length ? validSOE.reduce((a,b)=>a+b,0)/validSOE.length : null;
 
   document.getElementById('uni-kpis').innerHTML = `
-    <div class="card"><div class="kpi-label">已验证全国高校数</div><div class="kpi-val">${fmt(uniqUnis)} 所</div><div class="kpi-note">覆盖 ${uniqProvs}/31 省 · Tier1 原版PDF ${fmt(t1Unis)} 校 · ${uniqTiers} 层次</div></div>
-    <div class="card"><div class="kpi-label">已核验高校-年份报告</div><div class="kpi-val">${fmt(rows.length)} 份</div><div class="kpi-note">2018–2026 届 · 100% 附原始 URL 与 SHA-256</div></div>
+    <div class="card"><div class="kpi-label">已验证全国高校数</div><div class="kpi-val">${fmt(uniqUnis)} 所</div><div class="kpi-note">覆盖 ${uniqProvs}/31 省 · Tier1 原件/官微 ${fmt(t1Unis)} 校 · ${uniqTiers} 层次</div></div>
+    <div class="card"><div class="kpi-label">已核验高校-年份报告</div><div class="kpi-val">${fmt(rows.length)} 份</div><div class="kpi-note">2018–2026 届 · 国企去向有效观测 ${fmt(validSOE.length)} 份 (均值 ${pct(meanSOE,1)})</div></div>
     <div class="card"><div class="kpi-label">去向落实率中位数</div><div class="kpi-val" style="color:var(--c1)">${pct(medDest,2)}</div><div class="kpi-note">有效观测 ${fmt(validDest.length)} 份报告</div></div>
-    <div class="card"><div class="kpi-label">IT/软件行业去向均值</div><div class="kpi-val" style="color:var(--c2)">${pct(meanIT,2)}</div><div class="kpi-note">有效观测 ${fmt(validIT.length)} 份原版 PDF 报告</div></div>
+    <div class="card"><div class="kpi-label">IT/软件行业去向均值</div><div class="kpi-val" style="color:var(--c2)">${pct(meanIT,2)}</div><div class="kpi-note">有效观测 ${fmt(validIT.length)} 份原版 PDF/官微报告</div></div>
   `;
 
   // Compute 2018-2025 annual trend from currently filtered rows
@@ -759,7 +763,7 @@ function renderUni() {
       : '';
     document.getElementById('uni-count-note').innerHTML = `当前匹配 ${uniqUnis} 所高校 · ${rows.length} 份核验记录（表格已渲染 ${slice.length} 行，CSV 导出始终包含全部匹配行）${extraBtn}`;
     document.getElementById('tb-uni').innerHTML = slice.map(r => `
-      <tr><td>${r.uni_name_cn}</td><td>${TIER_LABELS[r.uni_tier] || r.uni_tier}</td><td>${r.province || '—'}</td><td class="num">${r.cohort_year}</td><td style="font-size:11px;white-space:nowrap">${evLabel(r)}</td><td class="num">${fmt(r.total_graduates)}</td><td class="num">${pct(r.dest_rate)}</td><td class="num">${pct(r.further_study_rate)}</td><td class="num">${pct(r.ba_further_study_rate)}</td><td class="num">${pct(r.direct_emp_rate)}</td><td class="num">${pct(r.flexible_emp_rate)}</td><td class="num">${pct(r.soe_emp_rate)}</td><td class="num">${pct(r.it_tech_ind_rate)}</td><td class="mono"><a href="${r.source_url}" target="_blank" rel="noopener" style="color:var(--accent)">${(r.sha256||'').slice(0,12)}…</a></td></tr>
+      <tr><td>${r.uni_name_cn}</td><td>${TIER_LABELS[r.uni_tier] || r.uni_tier}</td><td>${r.province || '—'}</td><td class="num">${r.cohort_year}</td><td style="font-size:11px;white-space:nowrap">${evLabel(r)}</td><td class="num">${fmt(r.total_graduates)}</td><td class="num">${pct(r.dest_rate)}</td><td class="num">${pct(r.further_study_rate)}</td><td class="num">${pct(r.ba_further_study_rate)}</td><td class="num">${pct(r.soe_emp_rate)}</td><td class="num">${pct(r.public_sector_rate)}</td><td class="num">${pct(r.home_prov_emp_rate)}</td><td class="num">${pct(r.flexible_emp_rate)}</td><td class="num">${pct(r.it_tech_ind_rate)}</td><td class="mono"><a href="${r.source_url}" target="_blank" rel="noopener" style="color:var(--accent)">${(r.sha256||'').slice(0,12)}…</a></td></tr>
     `).join('');
   };
   window.__renderUniTable = renderUniTable;
@@ -806,7 +810,7 @@ async function init() {
     <span class="badge mono">SHA-256: ${m.latest_receipt_sha256.slice(0,12)}…</span>
   `;
   const repCount = (DATA.cn_uni_panel || []).length;
-  document.getElementById('footer-src').textContent = `数据来源：教育部 24365 (ncss.cn) · Indeed Hiring Lab (GitHub) · 全国 ${uniCount} 所分层高校就业质量报告 (${repCount} 份，含原版 PDF 与中国教育在线交叉核验) · Eloundou et al. (2024 Science)`;
+  document.getElementById('footer-src').textContent = `数据来源：教育部 24365 (ncss.cn) · Indeed Hiring Lab (GitHub) · 全国 ${uniCount} 所分层高校就业质量报告 (${repCount} 份，含原版 PDF、高校官微长图 OCR 与中国教育在线交叉核验) · Eloundou et al. (2024 Science)`;
   document.getElementById('footer-hash').textContent = `Receipt SHA-256: ${m.latest_receipt_sha256}`;
 
   document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
@@ -835,7 +839,7 @@ async function init() {
     downloadCSV(`us_indeed_47sectors_${DATA.us_indeed.latest_date}.csv`, ['sector','ai_quartile','eloundou_beta','index_2022_11','index_latest','pct_change_post_chatgpt'], (window.__usRows||[]).map(r=>[r.sector,r.ai_quartile,r.eloundou_beta,r.index_2022_11,r.index_latest,r.pct_change_post_chatgpt]));
   });
   document.getElementById('btn-export-uni').addEventListener('click', () => {
-    downloadCSV(`cn_${uniCount}uni_employment_panel_${m.report_date}.csv`, ['uni_name_cn','tier','province','year','evidence_tier','extraction_method','graduates','dest_rate','further_study','ba_further_study','direct_emp','flexible_emp','soe_rate','it_rate','sha256','source_url'], (window.__uniRows||[]).map(r=>[r.uni_name_cn,r.uni_tier,r.province,r.cohort_year,isTier1(r)?'Tier1_Primary':'Tier2_EOL_Verified',r.extraction_method||'',r.total_graduates,r.dest_rate,r.further_study_rate,r.ba_further_study_rate,r.direct_emp_rate,r.flexible_emp_rate,r.soe_emp_rate,r.it_tech_ind_rate,r.sha256,r.source_url]));
+    downloadCSV(`cn_${uniCount}uni_employment_panel_${m.report_date}.csv`, ['uni_name_cn','tier','province','year','evidence_tier','extraction_method','graduates','dest_rate','further_study','ba_further_study','direct_emp','flexible_emp','soe_rate','public_sector_rate','home_prov_emp_rate','it_rate','sha256','source_url'], (window.__uniRows||[]).map(r=>[r.uni_name_cn,r.uni_tier,r.province,r.cohort_year,isTier1(r)?'Tier1_Primary':'Tier2_EOL_Verified',r.extraction_method||'',r.total_graduates,r.dest_rate,r.further_study_rate,r.ba_further_study_rate,r.direct_emp_rate,r.flexible_emp_rate,r.soe_emp_rate,r.public_sector_rate,r.home_prov_emp_rate,r.it_tech_ind_rate,r.sha256,r.source_url]));
   });
   window.addEventListener('resize', renderActive);
   renderDual();

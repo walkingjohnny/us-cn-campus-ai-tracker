@@ -2,7 +2,11 @@
 data/cn_uni_archive/
 data/cn_uni_scanned/
 data/mineru_out/
+data/*_done.json
+data/mineru_ocr_attempted_cache.json
+data/ncss_discovered_wechat_queue.json
 *.pdf
+*.tmp
 
 # Python & OS
 __pycache__/

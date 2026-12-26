@@ -1,35 +1,35 @@
 {
-  "crawl_finished_at": "2026-12-25T14:58:01.988625+00:00",
+  "crawl_finished_at": "2026-12-26T06:02:41.239884+00:00",
   "elapsed_sec": 549.3,
   "seed_universities_probed": 184,
-  "total_verified_universities": 2272,
-  "total_verified_school_years": 4259,
+  "total_verified_universities": 2338,
+  "total_verified_school_years": 4916,
   "new_school_years_added": 178,
   "provinces_covered": 31,
   "tier_breakdown": {
-    "Vocational_College_Public": 814,
-    "Regional_Applied_Public": 366,
-    "Regional_Applied_Private": 356,
-    "Provincial_Key_Public": 307,
-    "Vocational_College_Private": 243,
-    "211_DoubleFirstClass": 67,
+    "Vocational_College_Public": 849,
+    "Regional_Applied_Public": 377,
+    "Regional_Applied_Private": 361,
+    "Provincial_Key_Public": 309,
+    "Vocational_College_Private": 251,
+    "211_DoubleFirstClass": 70,
     "985_DoubleFirstClass_A": 35,
-    "DoubleFirstClass": 31,
+    "DoubleFirstClass": 32,
+    "Vocational_Undergrad_Private": 20,
     "Vocational_Undergrad_Public": 20,
-    "Vocational_Undergrad_Private": 19,
     "SinoForeign_Joint_Univ": 10,
     "985_DoubleFirstClass_B": 3,
     "211_DoubleFirstClass_Eng": 1
   },
   "year_breakdown": {
-    "2018": 432,
-    "2019": 448,
-    "2020": 294,
-    "2021": 510,
-    "2022": 428,
-    "2023": 222,
-    "2024": 1297,
-    "2025": 623,
+    "2018": 438,
+    "2019": 573,
+    "2020": 326,
+    "2021": 572,
+    "2022": 540,
+    "2023": 453,
+    "2024": 1366,
+    "2025": 643,
     "2026": 5
   },
   "per_university_audit": [
@@ -3264,5 +3264,88 @@
     "pdftotext_wave4_direct_curl": 4,
     "pdftotext_large_pdf_recovered": 2,
     "html_wave3_deep": 1
+  },
+  "moe_regular_registry_total": 2715,
+  "national_coverage_pct": 86.11,
+  "project_985_coverage": "38/38 (100.0%)",
+  "double_first_class_and_211_coverage": "141/141 (100.0%)",
+  "regular_undergraduate_coverage": "1233/1276 (96.63%)",
+  "tier1_primary_universities": 1068,
+  "tier1_primary_school_years": 2333,
+  "tier2_verified_school_years": 2583,
+  "extraction_method_breakdown": {
+    "gaokao_cn_eol_verified": 2565,
+    "pdftotext_jiuye_archive": 1588,
+    "pdftotext_national_v2": 269,
+    "pdftotext_edu_cn_primary": 250,
+    "pdftotext_wave3_deep": 143,
+    "rapidocr_jiuye_scanned_pdf": 25,
+    "eol_official_release": 18,
+    "wechat_mp_official_ocr": 11,
+    "docx_national_v2": 10,
+    "html_national_v2": 9,
+    "mineru_4.5.3_ocr": 6,
+    "rapidocr_local_ocr": 6,
+    "pdftotext_eol_pdf": 4,
+    "pdftotext_wave4_direct_curl": 4,
+    "ncss_24365_official_dir": 2,
+    "pdftotext_large_pdf_recovered": 2,
+    "mineru_rapidocr_verified": 1,
+    "html_wave3_deep": 1,
+    "wechat_mp_official_html": 1,
+    "edu_cn_primary": 1
+  },
+  "variable_non_null_counts": {
+    "total_graduates": {
+      "total": 3169,
+      "tier1": 2011
+    },
+    "dest_rate": {
+      "total": 3867,
+      "tier1": 1861
+    },
+    "further_study_rate": {
+      "total": 1001,
+      "tier1": 929
+    },
+    "ba_further_study_rate": {
+      "total": 1385,
+      "tier1": 128
+    },
+    "direct_emp_rate": {
+      "total": 301,
+      "tier1": 271
+    },
+    "flexible_emp_rate": {
+      "total": 322,
+      "tier1": 291
+    },
+    "soe_emp_rate": {
+      "total": 1877,
+      "tier1": 1063
+    },
+    "public_sector_rate": {
+      "total": 844,
+      "tier1": 3
+    },
+    "home_prov_emp_rate": {
+      "total": 1000,
+      "tier1": 120
+    },
+    "it_tech_ind_rate": {
+      "total": 1188,
+      "tier1": 1178
+    }
+  },
+  "gaokao_cn_cross_validation_vs_tier1_pdf": {
+    "overlap_school_years": 309,
+    "dest_rate_n": 121,
+    "dest_rate_median_abs_err_pp": 0.0,
+    "dest_rate_mean_abs_err_pp": 1.39,
+    "ba_further_study_rate_n": 5,
+    "ba_further_study_rate_median_abs_err_pp": 0.0,
+    "soe_emp_rate_n": 31,
+    "soe_emp_rate_median_abs_err_pp": 0.0,
+    "soe_emp_rate_mean_abs_err_pp": 1.64
   }
 }
