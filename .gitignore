@@ -2,6 +2,7 @@
 data/cn_uni_archive/
 data/cn_uni_scanned/
 data/mineru_out/
+data/qcc_firm_cache/
 data/*_done.json
 data/mineru_ocr_attempted_cache.json
 data/ncss_discovered_wechat_queue.json

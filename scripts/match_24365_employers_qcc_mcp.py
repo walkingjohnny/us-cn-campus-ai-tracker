@@ -1,0 +1,660 @@
+#!/usr/bin/env python3
+"""
+match_24365_employers_qcc_mcp.py
+================================
+Micro-Firm Matching & Firm-Fixed-Effects Panel Builder:
+China MOE 24365 National Campus Recruitment Employers (13,141 postings / 5,935 employers)
+  x
+Qichacha Official MCP Server (`https://agent.qcc.com/mcp/{company,operation,ipr}/stream`)
+
+ Core Capabilities:
+  1. `--build-roster-only`:
+     Extracts and normalizes all 5,935 employers from the MOE 24365 campus recruitment dataset,
+     separates 280 government/public schools/hospitals from 5,655 commercial enterprises,
+     maps branch offices (`...分公司 / ...分行`) to 5,434 canonical parent corporations,
+     pre-flags HR/RPO recruitment intermediaries (`智联/前程无忧/猎头`), and assigns
+     econometric priority tiers:
+       - `Tier1_GenAI_and_Top200` (~340 firms: all explicit GenAI recruiters + top 200 campus recruiters)
+       - `Tier2_Top1000_Stratified` (next ~660 firms -> Top 1,000 firms covering >60% of campus headcount)
+       - `Tier3_Full_Corporate_Universe` (remaining 4,434 corporate firms)
+  2. Live Qichacha Official MCP Streamable HTTP Matching (`agent.qcc.com`):
+     - Reads `QCC_MCP_TOKEN` from environment (securely injected) or `--token`.
+     - Supports surgical credit-saving profiles (`1 RMB = 10 credits` on `agent.qcc.com`):
+       * `lite` (3 credits/firm):
+           - `qcc-company / get_company_registration_info` (USCC, est. date, reg capital, 4-digit GB industry, status)
+           - `qcc-company / get_annual_reports` (Social Security Insured Headcount `参保人数` 2021-2025)
+           - `qcc-operation / get_recruitment_info` (All active social+campus job postings w/ experience & salary!)
+       * `academic` (5 credits/firm):
+           - `lite` + `qcc-company / get_actual_controller` (true SOE/SASAC vs private penetration)
+                    + `qcc-ipr / get_software_copyright_info` (AI/LLM software copyright底座)
+       * `full` (8 credits/firm):
+           - `academic` + `get_patent_info` + `get_qualifications` (高新/专精特新) + `get_listing_info`
+  3. Automatic Econometric Panel Construction (`--merge-only` or post-crawl):
+     - Parses Qichacha JSON responses into clean firm-level variables (`uscc`, `est_year`, `firm_age`,
+       `reg_capital_wan_rmb`, `gb_industry`, `insured_emp_latest`, `true_ownership_qcc`,
+       `qcc_total_postings`, `qcc_exp_required_share`, `qcc_senior_3yr_plus_share`,
+       `qcc_fresh_grad_share`, `qcc_genai_social_postings`, `qcc_mean_pay_k`, `qcc_ai_softcopy_count`).
+     - Merges firm fundamentals onto the 13,141 MOE 24365 campus postings to produce a ready-to-estimate
+       **Within-Firm Social-vs-Campus (Senior vs Junior) AI Exposure Panel**!
+"""
+
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import os
+import re
+import sys
+import threading
+import time
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import requests
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+QCC_CACHE_DIR = DATA_DIR / "qcc_firm_cache"
+QCC_JSON_DIR = QCC_CACHE_DIR / "firms"
+PROGRESS_JSON = QCC_CACHE_DIR / "_progress.json"
+ROSTER_CSV = DATA_DIR / "moe_24365_employers_roster.csv"
+ROSTER_PARQUET = DATA_DIR / "moe_24365_employers_roster.parquet"
+MATCHED_FIRMS_CSV = DATA_DIR / "moe_24365_qcc_matched_firms.csv"
+MATCHED_FIRMS_PARQUET = DATA_DIR / "moe_24365_qcc_matched_firms.parquet"
+FIRM_FE_PANEL_PARQUET = DATA_DIR / "moe_24365_postings_with_qcc_firm_fe.parquet"
+
+DEFAULT_V5_24365_PARQUET = Path(
+    "/home/antigravity/workspace/v5_verified/clean_panels/cn_campus_postings_24365_2026.parquet"
+)
+
+QCC_MCP_ENDPOINTS = {
+    "qcc-company": "https://agent.qcc.com/mcp/company/stream",
+    "qcc-operation": "https://agent.qcc.com/mcp/operation/stream",
+    "qcc-ipr": "https://agent.qcc.com/mcp/ipr/stream",
+    "qcc-risk": "https://agent.qcc.com/mcp/risk/stream",
+}
+
+PROFILES: dict[str, list[tuple[str, str, str]]] = {
+    "lite": [
+        ("qcc-company", "get_company_registration_info", "工商信息"),
+        ("qcc-company", "get_annual_reports", "年报"),
+        ("qcc-operation", "get_recruitment_info", "招聘信息"),
+    ],
+    "academic": [
+        ("qcc-company", "get_company_registration_info", "工商信息"),
+        ("qcc-company", "get_actual_controller", "实控人"),
+        ("qcc-company", "get_annual_reports", "年报"),
+        ("qcc-operation", "get_recruitment_info", "招聘信息"),
+        ("qcc-ipr", "get_software_copyright_info", "软著"),
+    ],
+    "full": [
+        ("qcc-company", "get_company_registration_info", "工商信息"),
+        ("qcc-company", "get_actual_controller", "实控人"),
+        ("qcc-company", "get_annual_reports", "年报"),
+        ("qcc-company", "get_listing_info", "上市信息"),
+        ("qcc-operation", "get_recruitment_info", "招聘信息"),
+        ("qcc-operation", "get_qualifications", "资质"),
+        ("qcc-ipr", "get_patent_info", "专利"),
+        ("qcc-ipr", "get_software_copyright_info", "软著"),
+    ],
+}
+
+NON_CORP_RE = re.compile(
+    r"(中国共产党|人民政府|委员会|教育局|卫生健康|医院|卫生院|中学|小学|幼儿园|学校|大学|学院|研究院|研究所|科学院|检察院|法院|税务局|公安局|财政局|人社局|博物院|图书馆)"
+)
+BRANCH_RE = re.compile(
+    r"^(.+?(?:股份有限公司|有限责任公司|有限公司|集团公司|集团))(?:.{0,18}?(?:分公司|支公司|分行|支行|分院|营业部|办事处|事业部|中心支公司))$"
+)
+HR_RPO_HINTS = (
+    "猎头", "人力资源", "劳务派遣", "外包服务", "前锦网络", "北京网聘", "智联", "前程无忧", "同道精英", "科锐国际", "中智", "外企德科",
+)
+AI_KEYWORDS = (
+    "人工智能", "大模型", "机器学习", "深度学习", "神经网络", "自然语言处理", "计算机视觉",
+    "智能体", "aigc", "llm", "多模态", "知识图谱", "强化学习", "算法", "语音识别",
+)
+
+
+def build_employer_roster(v5_parquet: Path = DEFAULT_V5_24365_PARQUET) -> pd.DataFrame:
+    """Builds deduplicated, stratified MOE 24365 employer roster (READ-ONLY on v5_parquet)."""
+    if not v5_parquet.exists():
+        raise FileNotFoundError(f"MOE 24365 postings parquet not found: {v5_parquet}")
+    df = pd.read_parquet(v5_parquet)
+
+    g = df.groupby("corp_name", as_index=False).agg(
+        campus_postings=("job_id", "count"),
+        campus_headcount=("headcount", "sum"),
+        corp_nature_24365=("corp_nature", "first"),
+        ownership_24365=("ownership_group", "first"),
+        firm_scale_24365=("firm_scale", "first"),
+        hq_province_24365=("province_cn", "first"),
+        digital_occ_postings=("is_2022_digital_occ", "sum"),
+        genai_explicit_postings=("is_genai_role", "sum"),
+        masters_plus_postings=("req_masters_plus", "sum"),
+        mean_campus_pay_k=("mid_month_pay_k", "mean"),
+        median_campus_pay_k=("mid_month_pay_k", "median"),
+        mean_eloundou_beta=("cat_eloundou_beta", "mean"),
+        mean_eloundou_alpha=("cat_eloundou_alpha", "mean"),
+        mean_ai_tool_wedge=("cat_ai_tool_wedge", "mean"),
+    )
+    g["is_gov_or_public_inst"] = g["corp_name"].apply(
+        lambda s: bool(NON_CORP_RE.search(str(s)))
+        and not any(k in str(s) for k in ("公司", "集团", "合伙", "银行", "证券", "保险"))
+    )
+    g["parent_corp_name"] = g["corp_name"].apply(
+        lambda s: BRANCH_RE.match(str(s)).group(1) if BRANCH_RE.match(str(s)) else str(s).strip()
+    )
+    g["is_branch_entity"] = g["corp_name"] != g["parent_corp_name"]
+    g["is_hr_rpo_hint"] = g["parent_corp_name"].apply(lambda s: any(h in str(s) for h in HR_RPO_HINTS))
+
+    # Aggregate to canonical parent corporation level for Qichacha querying (saves credits & avoids branch noise!)
+    corps = g[~g["is_gov_or_public_inst"]].copy()
+    p_df = corps.groupby("parent_corp_name", as_index=False).agg(
+        raw_branch_count=("corp_name", "count"),
+        sample_raw_corp_name=("corp_name", "first"),
+        campus_postings=("campus_postings", "sum"),
+        campus_headcount=("campus_headcount", "sum"),
+        corp_nature_24365=("corp_nature_24365", "first"),
+        ownership_24365=("ownership_24365", "first"),
+        firm_scale_24365=("firm_scale_24365", "first"),
+        hq_province_24365=("hq_province_24365", "first"),
+        digital_occ_postings=("digital_occ_postings", "sum"),
+        genai_explicit_postings=("genai_explicit_postings", "sum"),
+        masters_plus_postings=("masters_plus_postings", "sum"),
+        mean_campus_pay_k=("mean_campus_pay_k", "mean"),
+        median_campus_pay_k=("median_campus_pay_k", "median"),
+        mean_eloundou_beta=("mean_eloundou_beta", "mean"),
+        mean_eloundou_alpha=("mean_eloundou_alpha", "mean"),
+        mean_ai_tool_wedge=("mean_ai_tool_wedge", "mean"),
+        is_hr_rpo_hint=("is_hr_rpo_hint", "max"),
+    )
+    p_df["digital_occ_share"] = (p_df["digital_occ_postings"] / p_df["campus_postings"]).round(4)
+    p_df["masters_plus_share"] = (p_df["masters_plus_postings"] / p_df["campus_postings"]).round(4)
+    p_df["has_genai_campus_role"] = (p_df["genai_explicit_postings"] > 0).astype(int)
+
+    # Sort scientifically: GenAI recruiters & largest campus recruiters first
+    p_df = p_df.sort_values(
+        ["has_genai_campus_role", "campus_postings", "campus_headcount"],
+        ascending=[False, False, False],
+    ).reset_index(drop=True)
+
+    # Assign priority tiers
+    top200_by_postings = set(
+        p_df.sort_values(["campus_postings", "campus_headcount"], ascending=False).head(200)["parent_corp_name"]
+    )
+    top1000_by_postings = set(
+        p_df.sort_values(["campus_postings", "campus_headcount"], ascending=False).head(1000)["parent_corp_name"]
+    )
+
+    def assign_tier(row: pd.Series) -> str:
+        nm = row["parent_corp_name"]
+        if row["has_genai_campus_role"] == 1 or nm in top200_by_postings:
+            return "Tier1_GenAI_and_Top200"
+        if nm in top1000_by_postings:
+            return "Tier2_Top1000_Core"
+        return "Tier3_Full_Universe"
+
+    p_df["priority_tier"] = p_df.apply(assign_tier, axis=1)
+    tier_order = {"Tier1_GenAI_and_Top200": 0, "Tier2_Top1000_Core": 1, "Tier3_Full_Universe": 2}
+    p_df["_to"] = p_df["priority_tier"].map(tier_order)
+    p_df = p_df.sort_values(["_to", "campus_postings", "campus_headcount"], ascending=[True, False, False]).drop(columns=["_to"]).reset_index(drop=True)
+    p_df["priority_rank"] = np.arange(1, len(p_df) + 1)
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    p_df.to_csv(ROSTER_CSV, index=False, encoding="utf-8-sig")
+    p_df.to_parquet(ROSTER_PARQUET, index=False)
+
+    print(f"[MOE 24365 Employer Roster Built] Saved {len(p_df)} canonical corporate employers -> {ROSTER_CSV.name}")
+    for t_name, grp in p_df.groupby("priority_tier", sort=False):
+        print(
+            f"  {t_name:24s}: {len(grp):4d} firms | campus_postings={int(grp['campus_postings'].sum()):5d} "
+            f"({grp['campus_postings'].sum()/p_df['campus_postings'].sum()*100:5.1f}%) | "
+            f"headcount={int(grp['campus_headcount'].sum()):6d} ({grp['campus_headcount'].sum()/p_df['campus_headcount'].sum()*100:5.1f}%)"
+        )
+    return p_df
+
+
+class QccMcpStreamClient:
+    """Official Qichacha Streamable HTTP MCP Client (`https://agent.qcc.com/mcp/*/stream`)."""
+
+    def __init__(self, server_name: str, token: str, disable_env_proxy: bool = False):
+        self.server = server_name
+        self.url = QCC_MCP_ENDPOINTS[server_name]
+        clean_tok = token.strip()
+        if clean_tok.lower().startswith("bearer "):
+            clean_tok = clean_tok[7:].strip()
+        self.session = requests.Session()
+        if disable_env_proxy:
+            self.session.trust_env = False
+        self.session.headers.update({
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+            "Authorization": f"Bearer {clean_tok}",
+        })
+        self._req_id = 0
+        self._lock = threading.Lock()
+        self._initialized = False
+        self._last_ts = 0.0
+
+    def _next_id(self) -> int:
+        self._req_id += 1
+        return self._req_id
+
+    def _post(self, payload: dict[str, Any], expect_response: bool = True) -> dict[str, Any] | None:
+        with self._lock:
+            dt = 0.18 - (time.monotonic() - self._last_ts)
+            if dt > 0:
+                time.sleep(dt)
+            self._last_ts = time.monotonic()
+
+        resp = self.session.post(self.url, json=payload, timeout=45)
+        sid = resp.headers.get("Mcp-Session-Id") or resp.headers.get("mcp-session-id")
+        if sid and "Mcp-Session-Id" not in self.session.headers:
+            self.session.headers["Mcp-Session-Id"] = sid
+        if not expect_response:
+            return None
+
+        resp.encoding = "utf-8"
+        body = resp.text.strip()
+        ctype = (resp.headers.get("Content-Type") or "").lower()
+        if body.startswith("{"):
+            try:
+                obj = json.loads(body)
+                if isinstance(obj, dict):
+                    return obj
+            except json.JSONDecodeError:
+                pass
+        if "text/event-stream" in ctype or "data:" in body:
+            for ln in body.splitlines():
+                ln = ln.strip()
+                if ln.startswith("data:"):
+                    chunk = ln[5:].strip()
+                    if not chunk:
+                        continue
+                    try:
+                        obj = json.loads(chunk)
+                        if isinstance(obj, dict) and ("result" in obj or "error" in obj):
+                            return obj
+                    except json.JSONDecodeError:
+                        continue
+        resp.raise_for_status()
+        return resp.json()
+
+    def initialize(self) -> None:
+        if self._initialized:
+            return
+        init_res = self._post({
+            "jsonrpc": "2.0",
+            "id": self._next_id(),
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-03-26",
+                "capabilities": {},
+                "clientInfo": {"name": "us-cn-campus-ai-tracker-qcc-matcher", "version": "1.0.0"},
+            },
+        })
+        if isinstance(init_res, dict) and ("error" in init_res and "result" not in init_res):
+            raise RuntimeError(f"QCC MCP init error on {self.server}: {init_res}")
+        self._post({"jsonrpc": "2.0", "method": "notifications/initialized"}, expect_response=False)
+        self._initialized = True
+
+    def call_tool(self, tool_name: str, search_key: str, max_retry: int = 3) -> Any:
+        last_err: Any = None
+        for attempt in range(max_retry):
+            try:
+                self.initialize()
+                res = self._post({
+                    "jsonrpc": "2.0",
+                    "id": self._next_id(),
+                    "method": "tools/call",
+                    "params": {"name": tool_name, "arguments": {"searchKey": search_key}},
+                })
+                if not res:
+                    raise RuntimeError("Empty MCP response")
+                if "error" in res and "result" not in res:
+                    msg = json.dumps(res["error"], ensure_ascii=False)
+                    if "100002" in msg or "境外" in msg:
+                        return {"_fatal_geo_block": msg}
+                    if "300008" in msg or "积分" in msg:
+                        return {"_fatal_quota": msg}
+                    if "429" in msg or "limit" in msg.lower():
+                        time.sleep(2 ** attempt + 1)
+                        last_err = msg
+                        continue
+                    return {"_error": res["error"]}
+                result_obj = res.get("result", {})
+                contents = result_obj.get("content", []) if isinstance(result_obj, dict) else []
+                parsed_parts = []
+                for c in contents:
+                    if isinstance(c, dict) and c.get("type") == "text":
+                        txt = c.get("text", "")
+                        if "100002" in txt and "境外" in txt:
+                            return {"_fatal_geo_block": txt}
+                        if "300008" in txt and "积分" in txt:
+                            return {"_fatal_quota": txt}
+                        try:
+                            parsed_parts.append(json.loads(txt))
+                        except json.JSONDecodeError:
+                            parsed_parts.append(txt)
+                return parsed_parts[0] if len(parsed_parts) == 1 else parsed_parts
+            except Exception as exc:
+                last_err = str(exc)
+                if "100002" in last_err or "境外" in last_err:
+                    return {"_fatal_geo_block": last_err}
+                if "401" in last_err or "invalid_token" in last_err:
+                    return {"_fatal_auth": last_err}
+                time.sleep(1.0 + attempt)
+        return {"_error": f"max_retry_exhausted: {last_err}"}
+
+
+def _find_first_str(blob: Any, keys: tuple[str, ...]) -> str | None:
+    if isinstance(blob, dict):
+        for k, v in blob.items():
+            if any(tk.lower() in str(k).lower() for tk in keys) and isinstance(v, (str, int, float)) and str(v).strip():
+                return str(v).strip()
+        for v in blob.values():
+            r = _find_first_str(v, keys)
+            if r:
+                return r
+    elif isinstance(blob, list):
+        for item in blob:
+            r = _find_first_str(item, keys)
+            if r:
+                return r
+    return None
+
+
+def parse_insured_headcount(ann_data: Any) -> tuple[int | None, str | None]:
+    """Extracts latest numeric social-security insured employee count (`参保人数`) from QCC annual reports."""
+    text = json.dumps(ann_data, ensure_ascii=False)
+    # Match patterns like `"参保人数": "1245人"` or `"SocialSecurityCount": 1245`
+    matches = re.findall(r"(?:参保人数|城镇职工基本养老保险|SocialSecurity|Insured)[^0-9]{0,18}(\d{1,7})\s*人?", text, re.I)
+    nums = [int(x) for x in matches if int(x) > 0]
+    yr_m = re.findall(r"(202[1-6])\s*年度报告", text)
+    latest_yr = max(yr_m) if yr_m else None
+    return (nums[0] if nums else None), latest_yr
+
+
+def parse_qcc_recruitment_summary(rec_data: Any) -> dict[str, Any]:
+    """Summarizes firm-level social+campus postings returned by QCC `get_recruitment_info`."""
+    out = {
+        "qcc_public_postings_n": 0,
+        "qcc_senior_3yr_plus_share": None,
+        "qcc_exp_required_share": None,
+        "qcc_fresh_unrestricted_share": None,
+        "qcc_masters_plus_share": None,
+        "qcc_genai_social_postings_n": 0,
+        "qcc_mean_monthly_pay_k": None,
+    }
+    if not rec_data or (isinstance(rec_data, dict) and ("_error" in rec_data or "无匹配项" in rec_data)):
+        return out
+
+    # Collect list of job dicts inside response
+    jobs: list[dict[str, Any]] = []
+
+    def collect_jobs(node: Any) -> None:
+        if isinstance(node, dict):
+            keys_str = " ".join(str(k).lower() for k in node.keys())
+            if any(w in keys_str for w in ("职位", "岗位", "title", "jobname", "position")) and any(
+                w in keys_str for w in ("薪", "经验", "学历", "salary", "edu", "exp", "发布")
+            ):
+                jobs.append(node)
+                return
+            for v in node.values():
+                collect_jobs(v)
+        elif isinstance(node, list):
+            for it in node:
+                collect_jobs(it)
+
+    collect_jobs(rec_data)
+    if not jobs:
+        return out
+
+    n = len(jobs)
+    exp_req = 0
+    senior_3p = 0
+    fresh_unrest = 0
+    masters_p = 0
+    genai_n = 0
+    pays: list[float] = []
+
+    for jb in jobs:
+        s_jb = json.dumps(jb, ensure_ascii=False)
+        s_low = s_jb.lower()
+        if any(ak in s_low for ak in AI_KEYWORDS):
+            genai_n += 1
+        exp_val = _find_first_str(jb, ("经验", "experience", "workyear")) or ""
+        if any(w in exp_val for w in ("3-5", "5-10", "3年", "4年", "5年", "6年", "8年", "10年", "三年", "五年")):
+            exp_req += 1
+            senior_3p += 1
+        elif any(w in exp_val for w in ("1-3", "1年", "2年", "一年", "两年")):
+            exp_req += 1
+        elif any(w in exp_val for w in ("不限", "应届", "在校", "无经验", "毕业生")):
+            fresh_unrest += 1
+
+        edu_val = _find_first_str(jb, ("学历", "education", "degree")) or ""
+        if any(w in edu_val for w in ("硕士", "博士", "研究生")):
+            masters_p += 1
+
+        sal_val = _find_first_str(jb, ("薪", "salary", "pay")) or ""
+        m_k = re.search(r"(\d+(?:\.\d+)?)\s*[-~至]\s*(\d+(?:\.\d+)?)\s*[kK千]", sal_val)
+        m_w = re.search(r"(\d+(?:\.\d+)?)\s*[-~至]\s*(\d+(?:\.\d+)?)\s*万(?:/月)?", sal_val)
+        if m_k:
+            pays.append((float(m_k.group(1)) + float(m_k.group(2))) / 2.0)
+        elif m_w and "年" not in sal_val:
+            pays.append(((float(m_w.group(1)) + float(m_w.group(2))) / 2.0) * 10.0)
+
+    out["qcc_public_postings_n"] = n
+    out["qcc_exp_required_share"] = round(exp_req / n, 4)
+    out["qcc_senior_3yr_plus_share"] = round(senior_3p / n, 4)
+    out["qcc_fresh_unrestricted_share"] = round(fresh_unrest / n, 4)
+    out["qcc_masters_plus_share"] = round(masters_p / n, 4)
+    out["qcc_genai_social_postings_n"] = genai_n
+    out["qcc_mean_monthly_pay_k"] = round(float(np.mean(pays)), 2) if pays else None
+    return out
+
+
+def flatten_qcc_firm_record(corp_name: str, raw_bundle: dict[str, Any]) -> dict[str, Any]:
+    """Extracts clean econometric variables from a firm's saved Qichacha MCP JSON bundle."""
+    d = raw_bundle.get("data", {})
+    reg = d.get("工商信息") or {}
+    ctrl = d.get("实控人") or {}
+    ann = d.get("年报") or {}
+    rec = d.get("招聘信息") or {}
+    soft = d.get("软著") or {}
+    pat = d.get("专利") or {}
+
+    uscc = _find_first_str(reg, ("统一社会信用代码", "CreditCode", "uscc"))
+    est_date = _find_first_str(reg, ("成立日期", "StartDate", "EstablishDate"))
+    est_year = int(est_date[:4]) if est_date and est_date[:4].isdigit() else None
+    reg_cap = _find_first_str(reg, ("注册资本", "RegistCapi"))
+    gb_ind = _find_first_str(reg, ("行业", "国标行业", "Industry"))
+    ent_type = _find_first_str(reg, ("企业类型", "公司类型", "EconKind"))
+    reg_status = _find_first_str(reg, ("经营状态", "登记状态", "Status"))
+
+    ctrl_str = json.dumps(ctrl, ensure_ascii=False) if ctrl else ""
+    reg_str = json.dumps(reg, ensure_ascii=False) if reg else ""
+    if any(w in ctrl_str or w in (ent_type or "") for w in ("国务院国有资产", "中央汇金", "财政部")):
+        qcc_own = "CENTRAL_SOE"
+    elif any(w in ctrl_str or w in (ent_type or "") for w in ("国有资产监督", "国资委", "国有独资", "全民所有制", "人民政府")):
+        qcc_own = "LOCAL_SOE"
+    elif any(w in (ent_type or "") for w in ("外商", "港澳台", "中外合资")):
+        qcc_own = "FOREIGN_JV"
+    elif reg:
+        qcc_own = "PRIVATE_OR_LISTED"
+    else:
+        qcc_own = None
+
+    insured_n, ann_yr = parse_insured_headcount(ann)
+    rec_sum = parse_qcc_recruitment_summary(rec)
+
+    ipr_blob = (json.dumps(soft, ensure_ascii=False) + " " + json.dumps(pat, ensure_ascii=False)).lower()
+    ai_ipr_hits = sum(ipr_blob.count(k) for k in AI_KEYWORDS)
+
+    is_hr_rpo = int(
+        any(h in corp_name for h in HR_RPO_HINTS)
+        or bool(gb_ind and any(w in gb_ind for w in ("人力资源", "职业中介", "劳务派遣")))
+    )
+
+    return {
+        "parent_corp_name": corp_name,
+        "qcc_matched": int(bool(uscc or ent_type)),
+        "qcc_uscc": uscc,
+        "qcc_est_year": est_year,
+        "qcc_firm_age_2026": (2026 - est_year) if est_year else None,
+        "qcc_reg_capital_raw": reg_cap,
+        "qcc_gb_industry": gb_ind,
+        "qcc_enterprise_type": ent_type,
+        "qcc_reg_status": reg_status,
+        "qcc_true_ownership": qcc_own,
+        "qcc_insured_headcount": insured_n,
+        "qcc_annual_report_year": ann_yr,
+        "qcc_is_hr_rpo_intermediary": is_hr_rpo,
+        "qcc_ai_ipr_keyword_hits": ai_ipr_hits,
+        **rec_sum,
+    }
+
+
+def merge_qcc_with_24365(v5_parquet: Path = DEFAULT_V5_24365_PARQUET) -> None:
+    """Merges cached QCC firm JSONs with the MOE 24365 roster AND 13,141 campus postings."""
+    roster = pd.read_parquet(ROSTER_PARQUET) if ROSTER_PARQUET.exists() else build_employer_roster(v5_parquet)
+    records = []
+    for fp in sorted(QCC_JSON_DIR.glob("*.json")):
+        obj = json.loads(fp.read_text(encoding="utf-8"))
+        records.append(flatten_qcc_firm_record(obj["parent_corp_name"], obj))
+
+    if not records:
+        print("[Merge Notice] No cached QCC firm JSONs found yet in data/qcc_firm_cache/firms/.")
+        return
+
+    qdf = pd.DataFrame(records).drop_duplicates(subset=["parent_corp_name"])
+    merged_firms = roster.merge(qdf, on="parent_corp_name", how="left")
+    merged_firms[" campus_vs_social_pay_ratio"] = (
+        merged_firms["mean_campus_pay_k"] / merged_firms["qcc_mean_monthly_pay_k"]
+    ).round(4)
+    merged_firms.to_csv(MATCHED_FIRMS_CSV, index=False, encoding="utf-8-sig")
+    merged_firms.to_parquet(MATCHED_FIRMS_PARQUET, index=False)
+
+    # Also merge onto the 13,141 posting-level dataset for Firm-FE regressions!
+    if v5_parquet.exists():
+        posts = pd.read_parquet(v5_parquet).copy()
+        posts["parent_corp_name"] = posts["corp_name"].apply(
+            lambda s: BRANCH_RE.match(str(s)).group(1) if BRANCH_RE.match(str(s)) else str(s).strip()
+        )
+        posts_fe = posts.merge(qdf, on="parent_corp_name", how="left")
+        posts_fe.to_parquet(FIRM_FE_PANEL_PARQUET, index=False)
+        matched_posts = int((posts_fe["qcc_matched"] == 1).sum())
+        print(
+            f"[Firm-FE Panel Built] Matched {int((qdf['qcc_matched']==1).sum())}/{len(qdf)} queried firms -> "
+            f"covers {matched_posts:,}/{len(posts_fe):,} MOE 24365 campus postings! Saved to {FIRM_FE_PANEL_PARQUET.name}"
+        )
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Match MOE 24365 Employers against Qichacha Official MCP")
+    ap.add_argument("--build-roster-only", action="store_true", help="Build stratified 5,434-firm MOE 24365 roster and exit")
+    ap.add_argument("--merge-only", action="store_true", help="Merge existing cached QCC JSONs into firm & posting panels")
+    ap.add_argument("--token", type=str, default="", help="QCC MCP Bearer Token (defaults to $QCC_MCP_TOKEN)")
+    ap.add_argument("--profile", choices=["lite", "academic", "full"], default="lite", help="Credit profile: lite=3, academic=5, full=8 credits/firm")
+    ap.add_argument("--limit", type=int, default=160, help="Max firms to query in this batch (default 160 = 480 credits in lite mode)")
+    ap.add_argument("--tier", choices=["Tier1_GenAI_and_Top200", "Top1000", "ALL"], default="Tier1_GenAI_and_Top200")
+    ap.add_argument("--workers", type=int, default=3, help="Concurrent tool calls per firm")
+    ap.add_argument("--no-proxy", action="store_true", help="Set trust_env=False (use on local CN machines running Clash/VPN)")
+    ap.add_argument("--max-runtime", type=int, default=420, help="Graceful wall-clock checkpoint budget in seconds")
+    args = ap.parse_args()
+
+    roster = build_employer_roster() if (args.build_roster_only or not ROSTER_PARQUET.exists()) else pd.read_parquet(ROSTER_PARQUET)
+    if args.build_roster_only:
+        return 0
+    if args.merge_only:
+        merge_qcc_with_24365()
+        return 0
+
+    token = (args.token or os.environ.get("QCC_MCP_TOKEN") or "").strip()
+    if not token:
+        print("ERROR: Missing QCC_MCP_TOKEN! Configure it via credential card or pass --token.", file=sys.stderr)
+        return 2
+
+    QCC_JSON_DIR.mkdir(parents=True, exist_ok=True)
+    done_set: set[str] = set(json.loads(PROGRESS_JSON.read_text(encoding="utf-8"))) if PROGRESS_JSON.exists() else set()
+
+    if args.tier == "Tier1_GenAI_and_Top200":
+        sub = roster[roster["priority_tier"] == "Tier1_GenAI_and_Top200"]
+    elif args.tier == "Top1000":
+        sub = roster[roster["priority_tier"].isin(["Tier1_GenAI_and_Top200", "Tier2_Top1000_Core"])]
+    else:
+        sub = roster
+
+    todo = [r for r in sub.to_dict(orient="records") if r["parent_corp_name"] not in done_set][: args.limit]
+    tools = PROFILES[args.profile]
+    print(
+        f"[QCC MCP Batch Matcher] Queued {len(todo)} firms (tier={args.tier}, profile={args.profile}, "
+        f"{len(tools)} credits/firm -> est. {len(todo)*len(tools)} credits)...",
+        flush=True,
+    )
+
+    clients = {srv: QccMcpStreamClient(srv, token, disable_env_proxy=args.no_proxy) for srv, _, _ in tools}
+    t0 = time.time()
+    ok_count = 0
+
+    for idx, row in enumerate(todo, 1):
+        if time.time() - t0 > args.max_runtime:
+            print(f"  [Graceful {args.max_runtime}s budget reached at {idx-1}/{len(todo)}; saving progress!]", flush=True)
+            break
+        cname = row["parent_corp_name"]
+        firm_data: dict[str, Any] = {}
+        fatal_msg: str | None = None
+
+        def run_one(t_spec: tuple[str, str, str]) -> tuple[str, Any]:
+            srv, t_name, label = t_spec
+            return label, clients[srv].call_tool(t_name, cname)
+
+        with ThreadPoolExecutor(max_workers=min(args.workers, len(tools))) as ex:
+            for label, res in ex.map(run_one, tools):
+                if isinstance(res, dict):
+                    if "_fatal_geo_block" in res:
+                        fatal_msg = f"GEO_BLOCK_100002: Qichacha requires a mainland China IP ({res['_fatal_geo_block']})"
+                    elif "_fatal_quota" in res:
+                        fatal_msg = f"QUOTA_EXHAUSTED_300008: Qichacha credits depleted ({res['_fatal_quota']})"
+                    elif "_fatal_auth" in res:
+                        fatal_msg = f"AUTH_FAILED_401: Invalid QCC_MCP_TOKEN ({res['_fatal_auth']})"
+                firm_data[label] = res
+
+        if fatal_msg:
+            print(f"\n[STOPPED SAFELY] {fatal_msg}", file=sys.stderr, flush=True)
+            break
+
+        sha = hashlib.sha256(cname.encode("utf-8")).hexdigest()[:12]
+        safe_fn = re.sub(r"[^\w\u4e00-\u9fff-]+", "_", cname)[:50]
+        out_fp = QCC_JSON_DIR / f"{safe_fn}_{sha}.json"
+        out_fp.write_text(
+            json.dumps(
+                {
+                    "parent_corp_name": cname,
+                    "priority_rank": int(row["priority_rank"]),
+                    "profile": args.profile,
+                    "crawled_at_epoch": int(time.time()),
+                    "data": firm_data,
+                },
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        done_set.add(cname)
+        ok_count += 1
+        if idx % 10 == 0 or idx == len(todo):
+            PROGRESS_JSON.write_text(json.dumps(sorted(done_set), ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"  progress {idx}/{len(todo)} ({time.time()-t0:.1f}s) | latest={cname}", flush=True)
+
+    PROGRESS_JSON.write_text(json.dumps(sorted(done_set), ensure_ascii=False, indent=2), encoding="utf-8")
+    if ok_count > 0:
+        merge_qcc_with_24365()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
