@@ -85,7 +85,8 @@
     <button class="tab" data-tab="cn">2. 中国 24365 校招多维切片</button>
     <button class="tab" data-tab="us">3. 美国 Indeed 47 行业 AI 极化</button>
     <button class="tab" data-tab="uni" id="tab-btn-uni">4. 中国高校就业质量面板</button>
-    <button class="tab" data-tab="audit">5. SHA-256 日度审计链</button>
+    <button class="tab" data-tab="qcc" id="tab-btn-qcc">5. 微观企业 Firm-FE 与社招对比</button>
+    <button class="tab" data-tab="audit">6. SHA-256 日度审计链</button>
   </nav>
 
   <!-- TAB 1: DUAL MONITOR -->
@@ -313,7 +314,132 @@
     </div>
   </section>
 
-  <!-- TAB 5: SHA-256 AUDIT TRAIL -->
+  <!-- TAB 5: MICRO-FIRM FIRM-FE & SOCIAL VS CAMPUS -->
+  <section id="panel-qcc" class="hidden">
+    <div class="kpis" id="qcc-kpis"></div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">企业固定效应 (Within-Firm FE) 系数阶梯与 95% 置信区间</h2>
+          <div class="controls" style="margin:0">
+            <select id="qcc-fe-mode">
+              <option value="both" selected>双指标对比：人数压缩 vs 起薪刚性</option>
+              <option value="hc">仅校招人数 ln(1+Headcount)</option>
+              <option value="pay">仅校招起薪 ln(Monthly Pay)</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-box" style="height:310px"><canvas id="cv-qcc-fe"></canvas><div class="tooltip" id="tt-qcc-fe"></div></div>
+        <div class="legend">
+          <span class="leg-item"><span class="swatch" style="background:var(--c2)"></span>校招人数对 AI 暴露度 β̂（企业聚类 SE · 95% CI）</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--c1)"></span>校招起薪对 AI 暴露度 β̂（均不显著 = 起薪刚性）</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">同企业「校招月薪 vs 社招月薪」对比（虚线 = 45° 等薪线）</h2>
+          <div class="controls" style="margin:0">
+            <select id="qcc-sc-own">
+              <option value="ALL">全部穿透产权</option>
+              <option value="SOE">央企 + 地方国企</option>
+              <option value="LISTED_CORP">民营/混合上市</option>
+              <option value="PRIVATE">非上市民企</option>
+              <option value="FOREIGN_JV">外资 / 合资</option>
+            </select>
+          </div>
+        </div>
+        <div class="chart-box" style="height:310px"><canvas id="cv-qcc-pay-scatter"></canvas><div class="tooltip" id="tt-qcc-pay-scatter"></div></div>
+        <div class="legend">
+          <span class="leg-item"><span class="swatch" style="background:var(--c2)"></span>央企/国企</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--c5)"></span>上市公司</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--c1)"></span>非上市民企</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--c3)"></span>外资/合资</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">同企业「社招 vs 校招」结构剪刀差分组统计</h2>
+          <div class="controls" style="margin:0">
+            <select id="qcc-grp-mode">
+              <option value="own" selected>按真实穿透产权分组（5 类）</option>
+              <option value="aiq">按企业 AI 暴露度四分位（Q1→Q4）</option>
+            </select>
+          </div>
+        </div>
+        <div class="tbl-wrap" style="max-height:290px">
+          <table>
+            <thead id="th-qcc-grp"></thead>
+            <tbody id="tb-qcc-grp"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">工商社保真实性清洗台账（捕获的 RPO 中介与参保 ≤5 人微企）</h2>
+          <span class="kpi-note" id="qcc-clean-note"></span>
+        </div>
+        <div class="tbl-wrap" style="max-height:290px">
+          <table>
+            <thead><tr><th>清洗类别</th><th>企业全称</th><th>国标行业大类</th><th class="num">社保参保</th><th class="num">24365 岗</th><th class="num">虚增需求人数</th></tr></thead>
+            <tbody id="tb-qcc-clean"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="controls" style="margin-bottom:0">
+        <label>真实穿透产权：
+          <select id="flt-qcc-own">
+            <option value="ALL">全部产权</option>
+            <option value="CENTRAL_SOE">中央国有企业</option>
+            <option value="LOCAL_SOE">地方国有企业</option>
+            <option value="LISTED_CORP">民营/混合上市</option>
+            <option value="PRIVATE">非上市民企</option>
+            <option value="FOREIGN_JV">外资 / 合资</option>
+          </select>
+        </label>
+        <label>数据清洗状态：
+          <select id="flt-qcc-clean">
+            <option value="ALL">全部已匹配企业</option>
+            <option value="CLEAN" selected>纯净正规直招（剔除 RPO 与参保≤5人微企）</option>
+            <option value="MICRO">仅参保 ≤5 人微企</option>
+            <option value="RPO">仅 HR / RPO 代理中介</option>
+          </select>
+        </label>
+        <label>样本层级：
+          <select id="flt-qcc-tier">
+            <option value="ALL">Tier 1 + Tier 2 (100% 闭环)</option>
+            <option value="T1">Tier 1（GenAI 雇主 + Top200）</option>
+            <option value="T2">Tier 2（Top1000 核心大中企业）</option>
+          </select>
+        </label>
+        <input type="search" id="flt-qcc-kw" placeholder="搜索企业名 / 行业 / 省份 / 信用代码…" />
+        <button class="btn" id="btn-export-qcc">导出筛选企业 CSV</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">教育部 24365 × 企查查官方 MCP 微观企业核验总表（Tier 1 + Tier 2 全闭环）</h2>
+        <span class="kpi-note" id="qcc-count-note"></span>
+      </div>
+      <div class="tbl-wrap" style="max-height:480px">
+        <table>
+          <thead><tr><th>企业全称</th><th>层</th><th>穿透产权</th><th>清洗状态</th><th>国标行业大类</th><th>省份</th><th class="num">成立年</th><th class="num">社保参保</th><th class="num">校招岗</th><th class="num">校招人数</th><th class="num">AI 暴露 β</th><th class="num">校招月薪(k)</th><th class="num">社招明细数</th><th class="num">社招需经验</th><th class="num">社招月薪(k)</th><th>统一信用代码</th></tr></thead>
+          <tbody id="tb-qcc-firms"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: SHA-256 AUDIT TRAIL -->
   <section id="panel-audit" class="hidden">
     <div class="kpis" id="audit-kpis"></div>
     <div class="card" style="margin-bottom:14px">
@@ -770,6 +896,256 @@ function renderUni() {
   renderUniTable();
 }
 
+const QCC_OWN_LABELS = {
+  CENTRAL_SOE: '中央国有企业',
+  LOCAL_SOE: '地方国有企业',
+  LISTED_CORP: '民营/混合上市',
+  PRIVATE: '非上市民企',
+  FOREIGN_JV: '外资/合资'
+};
+const QCC_OWN_COLOR = {
+  CENTRAL_SOE: '--c2',
+  LOCAL_SOE: '--c2',
+  LISTED_CORP: '--c5',
+  PRIVATE: '--c1',
+  FOREIGN_JV: '--c3'
+};
+const QCC_CLEAN_BADGE = {
+  CLEAN: '<span class="pill q1">纯净正规直招</span>',
+  MICRO: '<span class="pill q4">参保≤5人微企</span>',
+  RPO: '<span class="pill mid">HR/RPO中介</span>'
+};
+
+function drawForestPlot(cvId, ttId, specs, mode) {
+  const cv = document.getElementById(cvId), tt = document.getElementById(ttId);
+  if (!cv || !specs.length) return;
+  const { ctx, w, h } = setupCanvas(cv);
+  const pad = { l: 138, r: 22, t: 18, b: 34 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+  let vals = [0];
+  specs.forEach(s => {
+    if (mode !== 'pay' && s.hc.ci_lo != null) { vals.push(s.hc.ci_lo, s.hc.ci_hi); }
+    if (mode !== 'hc' && s.pay.ci_lo != null) { vals.push(s.pay.ci_lo, s.pay.ci_hi); }
+  });
+  let xMin = Math.min(...vals) - 0.12, xMax = Math.max(...vals) + 0.12;
+  const xp = v => pad.l + ((v - xMin) / Math.max(1e-6, xMax - xMin)) * pw;
+  const rowH = ph / specs.length;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = css('--border'); ctx.fillStyle = css('--muted'); ctx.font = '11px sans-serif';
+
+  // Vertical grid ticks
+  for (let i = 0; i <= 5; i++) {
+    const xv = xMin + (i / 5) * (xMax - xMin), x = xp(xv);
+    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.fillText(xv.toFixed(2), x, h - 18);
+  }
+  ctx.textAlign = 'center';
+  ctx.fillText('Within-Firm FE 回归系数 β̂（95% 置信区间 · 企业层面聚类标准误）', pad.l + pw / 2, h - 4);
+
+  // Zero dashed reference line
+  const x0 = xp(0);
+  ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = css('--fg'); ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(x0, pad.t); ctx.lineTo(x0, h - pad.b); ctx.stroke(); ctx.restore();
+
+  const hitTargets = [];
+  specs.forEach((sp, i) => {
+    const cy = pad.t + (i + 0.5) * rowH;
+    // Row subtle separator
+    if (i > 0) {
+      ctx.strokeStyle = css('--border'); ctx.lineWidth = 0.6;
+      ctx.beginPath(); ctx.moveTo(pad.l, pad.t + i * rowH); ctx.lineTo(w - pad.r, pad.t + i * rowH); ctx.stroke();
+    }
+    ctx.fillStyle = css('--fg'); ctx.textAlign = 'right'; ctx.font = '11.5px sans-serif';
+    ctx.fillText(sp.label_cn, pad.l - 8, cy + 4);
+
+    const drawSeries = (obj, dy, colVar, tag) => {
+      if (!obj || obj.beta == null) return;
+      const y = cy + dy;
+      const xLo = xp(obj.ci_lo), xHi = xp(obj.ci_hi), xB = xp(obj.beta);
+      ctx.strokeStyle = css(colVar); ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(xLo, y); ctx.lineTo(xHi, y); ctx.stroke();
+      // Caps
+      ctx.beginPath(); ctx.moveTo(xLo, y - 4); ctx.lineTo(xLo, y + 4); ctx.moveTo(xHi, y - 4); ctx.lineTo(xHi, y + 4); ctx.stroke();
+      // Point
+      ctx.beginPath(); ctx.arc(xB, y, 4.5, 0, Math.PI * 2); ctx.fillStyle = css(colVar); ctx.fill();
+      ctx.strokeStyle = css('--card'); ctx.lineWidth = 1.2; ctx.stroke();
+      hitTargets.push({ x: xB, y, sp, obj, tag, colVar });
+    };
+
+    if (mode === 'both') {
+      drawSeries(sp.hc, -7, '--c2', '校招人数 ln(1+Headcount)');
+      drawSeries(sp.pay, +7, '--c1', '校招起薪 ln(Pay)');
+    } else if (mode === 'hc') {
+      drawSeries(sp.hc, 0, '--c2', '校招人数 ln(1+Headcount)');
+    } else {
+      drawSeries(sp.pay, 0, '--c1', '校招起薪 ln(Pay)');
+    }
+  });
+
+  cv.onmousemove = (e) => {
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    const rowIdx = Math.floor((my - pad.t) / rowH);
+    if (rowIdx >= 0 && rowIdx < specs.length) {
+      const sp = specs[rowIdx];
+      tt.innerHTML = `
+        <div style="font-weight:700;margin-bottom:4px">${sp.label_cn}</div>
+        <div style="color:${css('--c2')}">人数压缩 β̂ = <strong class="mono">${sp.hc.beta?.toFixed(4)}</strong> (SE=${sp.hc.se?.toFixed(4)}, t=${sp.hc.t})</div>
+        <div style="color:${css('--c1')}">起薪刚性 β̂ = <strong class="mono">${sp.pay.beta?.toFixed(4)}</strong> (SE=${sp.pay.se?.toFixed(4)}, t=${sp.pay.t})</div>
+        <div style="color:${css('--muted')};margin-top:3px">样本：${fmt(sp.hc.n_obs)} 校招岗位 / ${fmt(sp.hc.n_firms)} 家多岗位企业</div>
+      `;
+      tt.style.display = 'block';
+      tt.style.left = Math.min(w - 250, Math.max(8, mx + 12)) + 'px';
+      tt.style.top = Math.max(8, my - 20) + 'px';
+    } else { tt.style.display = 'none'; }
+  };
+  cv.onmouseleave = () => { tt.style.display = 'none'; };
+}
+
+function drawPayScatter45(cvId, ttId, pts) {
+  const cv = document.getElementById(cvId), tt = document.getElementById(ttId);
+  if (!cv || !pts.length) return;
+  const { ctx, w, h } = setupCanvas(cv);
+  const pad = { l: 48, r: 18, t: 18, b: 36 };
+  const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+  const xMax = Math.max(25, Math.ceil(Math.max(...pts.map(p => p[2])) / 5) * 5);
+  const yMax = Math.max(35, Math.ceil(Math.max(...pts.map(p => p[3])) / 5) * 5);
+  const xp = v => pad.l + (v / xMax) * pw;
+  const yp = v => pad.t + ph - (v / yMax) * ph;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = css('--border'); ctx.fillStyle = css('--muted'); ctx.font = '11px sans-serif';
+  for (let i = 0; i <= 4; i++) {
+    const yv = (i / 4) * yMax, y = yp(yv);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.fillText('¥' + yv.toFixed(0) + 'k', pad.l - 6, y + 4);
+  }
+  for (let i = 0; i <= 4; i++) {
+    const xv = (i / 4) * xMax, x = xp(xv);
+    ctx.textAlign = 'center'; ctx.fillText('¥' + xv.toFixed(0) + 'k', x, h - 18);
+  }
+  ctx.textAlign = 'center'; ctx.fillText('同企业教育部 24365 校招平均月薪 (k RMB)', pad.l + pw / 2, h - 4);
+
+  // 45-degree equal pay line (y = x)
+  const diagMax = Math.min(xMax, yMax);
+  ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = css('--warn'); ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(xp(0), yp(0)); ctx.lineTo(xp(diagMax), yp(diagMax)); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = css('--warn'); ctx.textAlign = 'left';
+  ctx.fillText('y = x 等薪线（上方=社招溢价）', xp(diagMax * 0.42), yp(diagMax * 0.42) + 14);
+
+  const coords = pts.map(p => ({
+    raw: p, cx: xp(p[2]), cy: yp(p[3]),
+    rad: Math.max(3.5, Math.min(9, Math.sqrt(p[4]) * 1.1 + 2.5)),
+    colVar: QCC_OWN_COLOR[p[1]] || '--c1'
+  }));
+  coords.forEach(c => {
+    ctx.beginPath(); ctx.arc(c.cx, c.cy, c.rad, 0, Math.PI * 2);
+    ctx.fillStyle = css(c.colVar) + '99'; ctx.fill();
+    ctx.strokeStyle = css(c.colVar); ctx.lineWidth = 1; ctx.stroke();
+  });
+
+  cv.onmousemove = (e) => {
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    let best = null, bd = 18;
+    coords.forEach(c => { const d = Math.hypot(c.cx - mx, c.cy - my); if (d < bd) { bd = d; best = c; } });
+    if (best) {
+      const p = best.raw;
+      const prem = p[2] > 0 ? (p[3] / p[2]).toFixed(2) + '×' : '—';
+      tt.innerHTML = `
+        <div style="font-weight:700;margin-bottom:3px">${p[0]}</div>
+        <div>产权：${QCC_OWN_LABELS[p[1]] || p[1]} · 参保：${fmt(p[7])} 人</div>
+        <div>校招月薪：<strong class="mono">¥${p[2]}k</strong> (${p[4]}岗) → 社招月薪：<strong class="mono">¥${p[3]}k</strong> (${p[5]}岗)</div>
+        <div>同企业社招溢价：<strong style="color:var(--c2)">${prem}</strong> · 社招需经验：${p[6]!=null?pct(p[6],0):'—'}</div>
+      `;
+      tt.style.display = 'block';
+      tt.style.left = Math.min(w - 255, Math.max(8, mx + 12)) + 'px';
+      tt.style.top = Math.max(8, my - 24) + 'px';
+    } else { tt.style.display = 'none'; }
+  };
+  cv.onmouseleave = () => { tt.style.display = 'none'; };
+}
+
+function renderQcc() {
+  const q = DATA.qcc_micro_firm;
+  if (!q) {
+    document.getElementById('qcc-kpis').innerHTML = '<div class="card"><div class="kpi-label">微观企业面板加载提示</div><div class="kpi-note">当前 JSON 尚未包含 qcc_micro_firm 数据模块。</div></div>';
+    return;
+  }
+  const s = q.summary;
+  const cleanSpec = q.fe_specs[1] || q.fe_specs[0];
+  const largeSpec = q.fe_specs[2];
+  const cl = s.cleaning;
+
+  document.getElementById('qcc-kpis').innerHTML = `
+    <div class="card"><div class="kpi-label">企查查官方 MCP 闭环核验核心企业</div><div class="kpi-val">${fmt(s.matched_firms)} <span style="font-size:14px;color:var(--muted)">/ ${fmt(s.queried_core_firms)} 家</span></div><div class="kpi-note">Tier1 (100%) + Tier2 (100%) · 覆盖 ${s.matched_campus_postings_pct}% 校招岗 / ${s.matched_campus_headcount_pct}% 需求人数 · ${(s.total_insured_headcount/10000).toFixed(1)} 万参保职工</div></div>
+    <div class="card"><div class="kpi-label">Firm-FE 校招人数压缩（剔除≤5人微企）</div><div class="kpi-val" style="color:var(--c2)">β̂ = ${cleanSpec.hc.beta.toFixed(3)} <span style="font-size:14px">(t=${cleanSpec.hc.t})</span></div><div class="kpi-note">${fmt(cleanSpec.hc.n_firms)} 家正规多岗位企业 · 大型企业(≥500人)更达 β̂=${largeSpec.hc.beta.toFixed(3)} (t=${largeSpec.hc.t})</div></div>
+    <div class="card"><div class="kpi-label">Firm-FE 校招起薪刚性检验</div><div class="kpi-val" style="color:var(--c1)">β̂ = +${cleanSpec.pay.beta.toFixed(3)} <span style="font-size:14px;color:var(--muted)">(t=+${cleanSpec.pay.t})</span></div><div class="kpi-note">统计不显著 · 证实「起薪向下刚性 + 数量剧烈压缩」结构失衡</div></div>
+    <div class="card"><div class="kpi-label">同企业「社招 vs 校招」剪刀差</div><div class="kpi-val" style="color:var(--c5)">${s.social_wage_premium_x}× <span style="font-size:14px;color:var(--muted)">社招月薪溢价</span></div><div class="kpi-note">${fmt(s.qcc_social_postings_total)} 条社招明细 (至 ${s.qcc_latest_posting_date}) · ${pct(s.social_exp_required_share,1)} 需经验 · 3年以上 ${pct(s.social_senior_3p_share,1)}</div></div>
+  `;
+
+  // Chart 1: Forest Plot
+  const feMode = document.getElementById('qcc-fe-mode').value;
+  drawForestPlot('cv-qcc-fe', 'tt-qcc-fe', q.fe_specs, feMode);
+
+  // Chart 2: Pay Scatter with 45-deg line
+  const scOwn = document.getElementById('qcc-sc-own').value;
+  const scPts = q.pay_scatter.filter(p => {
+    if (scOwn === 'ALL') return true;
+    if (scOwn === 'SOE') return p[1] === 'CENTRAL_SOE' || p[1] === 'LOCAL_SOE';
+    return p[1] === scOwn;
+  });
+  drawPayScatter45('cv-qcc-pay-scatter', 'tt-qcc-pay-scatter', scPts);
+
+  // Table 1: Ownership vs AI Quartile toggle
+  const grpMode = document.getElementById('qcc-grp-mode').value;
+  if (grpMode === 'own') {
+    document.getElementById('th-qcc-grp').innerHTML = '<tr><th>穿透真实产权</th><th class="num">企业数</th><th class="num">校招中位薪</th><th class="num">社招中位薪</th><th class="num">社招溢价</th><th class="num">社招需经验</th><th class="num">3年以上资深</th></tr>';
+    document.getElementById('tb-qcc-grp').innerHTML = q.by_ownership.map(r => `
+      <tr><td><strong>${r.name_cn}</strong></td><td class="num">${fmt(r.firms)}</td><td class="num">¥${r.median_campus_pay_k??'—'}k</td><td class="num">¥${r.median_social_pay_k??'—'}k</td><td class="num" style="color:var(--c2);font-weight:700">${r.social_wage_premium_x??'—'}×</td><td class="num">${pct(r.social_exp_req_share,1)}</td><td class="num">${pct(r.social_senior_3p_share,1)}</td></tr>
+    `).join('');
+  } else {
+    document.getElementById('th-qcc-grp').innerHTML = '<tr><th>企业 AI 暴露四分位</th><th class="num">企业数</th><th class="num">均值 β</th><th class="num">中位校招人数</th><th class="num">硕博门槛</th><th class="num">社招溢价</th><th class="num">社招需经验</th></tr>';
+    document.getElementById('tb-qcc-grp').innerHTML = q.by_ai_quartile.map(r => `
+      <tr><td><strong>${r.quartile}</strong></td><td class="num">${fmt(r.firms)}</td><td class="num">${r.mean_beta.toFixed(3)}</td><td class="num">${fmt(r.median_campus_hc)}</td><td class="num">${pct(r.masters_plus_share,1)}</td><td class="num" style="color:var(--c2);font-weight:700">${r.social_wage_premium_x??'—'}×</td><td class="num">${pct(r.social_exp_req_share,1)}</td></tr>
+    `).join('');
+  }
+
+  // Table 2: Cleaning Audit
+  document.getElementById('qcc-clean-note').textContent = `共清洗 ${cl.rpo_firms} 家 RPO + ${cl.micro_le5_firms} 家≤5人微企，剔除 ${fmt(cl.rpo_headcount + cl.micro_le5_headcount)} 名虚增校招人数`;
+  document.getElementById('tb-qcc-clean').innerHTML = q.cleaning_examples.map(r => `
+    <tr><td><span class="pill ${r.type.includes('RPO')?'mid':'q4'}">${r.type}</span></td><td>${r.name}</td><td>${r.gb_sector}</td><td class="num">${fmt(r.insured)}</td><td class="num">${fmt(r.campus_postings)}</td><td class="num" style="color:var(--c2);font-weight:700">${fmt(r.campus_headcount)}</td></tr>
+  `).join('');
+
+  // Table 3: Filterable 1,180 Matched Firms Explorer
+  const ownF = document.getElementById('flt-qcc-own').value;
+  const clnF = document.getElementById('flt-qcc-clean').value;
+  const tierF = document.getElementById('flt-qcc-tier').value;
+  const kwF = document.getElementById('flt-qcc-kw').value.trim().toLowerCase();
+  const rows = q.firms_rows.filter(r =>
+    (ownF === 'ALL' || r[2] === ownF) &&
+    (clnF === 'ALL' || r[3] === clnF) &&
+    (tierF === 'ALL' || r[1] === tierF) &&
+    (!kwF || r[0].toLowerCase().includes(kwF) || r[4].toLowerCase().includes(kwF) || r[5].toLowerCase().includes(kwF) || (r[15]||'').toLowerCase().includes(kwF))
+  );
+  window.__qccRows = rows;
+  window.__qccShowAll = false;
+  const renderQccTable = () => {
+    const cap = window.__qccShowAll ? rows.length : Math.min(rows.length, 200);
+    const slice = rows.slice(0, cap);
+    const extraBtn = rows.length > 200 && !window.__qccShowAll
+      ? ` <button class="btn" style="margin-left:8px;padding:3px 9px;font-size:11px" onclick="window.__qccShowAll=true;window.__renderQccTable()">显示全部 ${rows.length} 家企业</button>`
+      : '';
+    document.getElementById('qcc-count-note').innerHTML = `当前筛选 ${fmt(rows.length)} / ${fmt(q.firms_rows.length)} 家核心企业（已渲染 ${slice.length} 行，导出包含全部匹配行）${extraBtn}`;
+    document.getElementById('tb-qcc-firms').innerHTML = slice.map(r => `
+      <tr><td><strong>${r[0]}</strong></td><td class="mono">${r[1]}</td><td>${QCC_OWN_LABELS[r[2]]||r[2]}</td><td>${QCC_CLEAN_BADGE[r[3]]||r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td class="num">${r[6]??'—'}</td><td class="num">${fmt(r[7])}</td><td class="num">${fmt(r[8])}</td><td class="num">${fmt(r[9])}</td><td class="num">${r[10]!=null?r[10].toFixed(3):'—'}</td><td class="num">${r[11]!=null?'¥'+r[11]+'k':'—'}</td><td class="num">${fmt(r[12])}</td><td class="num">${r[13]!=null?pct(r[13],0):'—'}</td><td class="num">${r[14]!=null?'¥'+r[14]+'k':'—'}</td><td class="mono">${r[15]||'—'}</td></tr>
+    `).join('');
+  };
+  window.__renderQccTable = renderQccTable;
+  renderQccTable();
+}
+
 function renderAudit() {
   const m = DATA.meta, probe = m.moe_live_probe || {};
   document.getElementById('audit-kpis').innerHTML = `
@@ -790,6 +1166,7 @@ function renderActive() {
   if (active === 'cn') renderCN();
   if (active === 'us') renderUS();
   if (active === 'uni') renderUni();
+  if (active === 'qcc') renderQcc();
   if (active === 'audit') renderAudit();
 }
 
@@ -802,21 +1179,26 @@ async function init() {
   }
   const m = DATA.meta;
   const uniCount = new Set((DATA.cn_uni_panel || []).map(r => r.uni_name_cn)).size;
+  const qccSum = DATA.qcc_micro_firm?.summary;
   document.getElementById('tab-btn-uni').textContent = `4. 全国 ${uniCount} 所高校就业质量`;
+  if (qccSum) {
+    document.getElementById('tab-btn-qcc').textContent = `5. 微观企业 Firm-FE (${fmt(qccSum.matched_firms)}企·${fmt(qccSum.qcc_social_postings_total)}社招)`;
+  }
   document.getElementById('meta-badges').innerHTML = `
     <span class="badge ok"><span class="dot"></span>MOE 24365 实时接口正常 (${m.report_date})</span>
     <span class="badge">US Indeed 截至 ${DATA.us_indeed.latest_date}</span>
     <span class="badge">全国 ${uniCount} 所高校 · ${(DATA.cn_uni_panel||[]).length} 份报告</span>
+    ${qccSum ? `<span class="badge ok">企查查 MCP ${fmt(qccSum.matched_firms)} 企闭环 · ${fmt(qccSum.qcc_social_postings_total)} 社招</span>` : ''}
     <span class="badge mono">SHA-256: ${m.latest_receipt_sha256.slice(0,12)}…</span>
   `;
   const repCount = (DATA.cn_uni_panel || []).length;
-  document.getElementById('footer-src').textContent = `数据来源：教育部 24365 (ncss.cn) · Indeed Hiring Lab (GitHub) · 全国 ${uniCount} 所分层高校就业质量报告 (${repCount} 份，含原版 PDF、高校官微长图 OCR 与中国教育在线交叉核验) · Eloundou et al. (2024 Science)`;
+  document.getElementById('footer-src').textContent = `数据来源：教育部 24365 (ncss.cn) · 企查查官方 MCP (1,230 核心企业工商/实控人/社招核验) · Indeed Hiring Lab (GitHub) · 全国 ${uniCount} 所分层高校就业质量报告 (${repCount} 份) · Eloundou et al. (2024 Science)`;
   document.getElementById('footer-hash').textContent = `Receipt SHA-256: ${m.latest_receipt_sha256}`;
 
   document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    ['dual','cn','us','uni','audit'].forEach(t => document.getElementById('panel-'+t).classList.toggle('hidden', t !== btn.dataset.tab));
+    ['dual','cn','us','uni','qcc','audit'].forEach(t => document.getElementById('panel-'+t).classList.toggle('hidden', t !== btn.dataset.tab));
     renderActive();
   }));
   ['us-range','us-scale','cn-flow-metric'].forEach(id => document.getElementById(id).addEventListener('change', renderDual));
@@ -824,6 +1206,8 @@ async function init() {
   ['flt-us-q','flt-us-search'].forEach(id => document.getElementById(id).addEventListener('input', renderUS));
   ['flt-uni-ev','flt-uni-tier','flt-uni-prov','flt-uni'].forEach(id => document.getElementById(id).addEventListener('change', renderUni));
   document.getElementById('flt-uni-kw').addEventListener('input', renderUni);
+  ['qcc-fe-mode','qcc-sc-own','qcc-grp-mode','flt-qcc-own','flt-qcc-clean','flt-qcc-tier'].forEach(id => document.getElementById(id).addEventListener('change', renderQcc));
+  document.getElementById('flt-qcc-kw').addEventListener('input', renderQcc);
   document.getElementById('btn-theme').addEventListener('click', () => {
     document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark';
     renderActive();
@@ -840,6 +1224,9 @@ async function init() {
   });
   document.getElementById('btn-export-uni').addEventListener('click', () => {
     downloadCSV(`cn_${uniCount}uni_employment_panel_${m.report_date}.csv`, ['uni_name_cn','tier','province','year','evidence_tier','extraction_method','graduates','dest_rate','further_study','ba_further_study','direct_emp','flexible_emp','soe_rate','public_sector_rate','home_prov_emp_rate','it_rate','sha256','source_url'], (window.__uniRows||[]).map(r=>[r.uni_name_cn,r.uni_tier,r.province,r.cohort_year,isTier1(r)?'Tier1_Primary':'Tier2_EOL_Verified',r.extraction_method||'',r.total_graduates,r.dest_rate,r.further_study_rate,r.ba_further_study_rate,r.direct_emp_rate,r.flexible_emp_rate,r.soe_emp_rate,r.public_sector_rate,r.home_prov_emp_rate,r.it_tech_ind_rate,r.sha256,r.source_url]));
+  });
+  document.getElementById('btn-export-qcc').addEventListener('click', () => {
+    downloadCSV(`cn_24365_qcc_micro_firms_${m.report_date}.csv`, ['corp_name','tier','true_ownership','clean_status','gb_major_industry','province','est_year','insured_headcount','campus_postings','campus_headcount','eloundou_beta','campus_mean_pay_k','qcc_social_postings','qcc_exp_req_share','qcc_social_pay_k','uscc'], window.__qccRows||[]);
   });
   window.addEventListener('resize', renderActive);
   renderDual();

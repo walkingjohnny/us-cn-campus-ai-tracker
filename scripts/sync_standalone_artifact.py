@@ -131,18 +131,28 @@ def main() -> int:
     D["uni_provinces"] = n_provs
     D["meta"] = td["meta"]
     D["ledger"] = td["daily_ledger"]
+    if td.get("qcc_micro_firm"):
+        D["qcc"] = td["qcc_micro_firm"]
 
     new_d_str = json.dumps(D, ensure_ascii=False, separators=(",", ":"))
     html = html[:m.start(1)] + new_d_str + html[m.end(1):]
 
-    # Update visible labels & dynamic strings
+    # Update visible labels & dynamic strings (idempotent)
     latest_hash = td["meta"]["latest_receipt_sha256"][:12]
     html = re.sub(r"SHA-256: [0-9a-f]+…", f"SHA-256: {latest_hash}…", html)
-    html = re.sub(
-        r"全国 \d+ 所分层高校 \.edu\.cn 共 \d+ 份报告(?:（[^）]*）)?",
-        f"全国 {n_unis} 所分层高校 .edu.cn 共 {n_reports} 份报告（覆盖 {n_provs} 省 · 含官微长图/RapidOCR 审计）",
-        html,
-    )
+    qcc_sum = (td.get("qcc_micro_firm") or {}).get("summary")
+    if qcc_sum:
+        mf = f"{int(qcc_sum['matched_firms']):,}"
+        sp = f"{int(qcc_sum['qcc_social_postings_total']):,}"
+        qf = f"{int(qcc_sum['queried_core_firms']):,}"
+        html = re.sub(r"企查查 MCP [0-9,]+ 企闭环 · [0-9,]+ 社招", f"企查查 MCP {mf} 企闭环 · {sp} 社招", html)
+        html = re.sub(r"5\. 微观企业 Firm-FE \([^)]+\)", f"5. 微观企业 Firm-FE ({mf}企·{sp}社招)", html)
+        html = re.sub(
+            r'(<p class="text-xs sm:text-sm text-\[var\(--muted-foreground\)\]" id="hdr-sub">\s*)(.*?)(\s*</p>)',
+            rf"\g<1>100% 一手官方与公开合规源（教育部 24365 公开接口 + 企查查官方 MCP {qf} 核心企业核验 + Indeed Hiring Lab 官方 GitHub + 全国 {n_unis} 所分层高校共 {n_reports} 份就业质量报告）· GitHub Actions 每日自动更新 + SHA-256 审计链\g<3>",
+            html,
+            flags=re.S,
+        )
     html = re.sub(r"4\. 全国 \d+ 所高校就业质量", f"4. 全国 {n_unis} 所高校就业质量", html)
     html = re.sub(r"`\$\{fmt\(rows\.length\)\} / \d+ 所`", f"`${{fmt(rows.length)}} / {n_unis} 所`", html)
     html = re.sub(
@@ -175,7 +185,8 @@ def main() -> int:
         print("ERROR: JS syntax error after artifact sync:", r.stderr, file=sys.stderr)
         return 1
 
-    print(f"[Artifact Synced OK] {n_unis} unis | {n_reports} reports | {n_provs} provinces | {len(td['daily_ledger'])} ledger days | JS syntax PASS")
+    q_note = f" | QCC {qcc_sum['matched_firms']} firms / {qcc_sum['qcc_social_postings_total']} social jobs" if qcc_sum else ""
+    print(f"[Artifact Synced OK] {n_unis} unis | {n_reports} reports | {n_provs} provinces{q_note} | {len(td['daily_ledger'])} ledger days | JS syntax PASS")
     return 0
 
 

@@ -781,6 +781,9 @@ def main() -> int:
             "us_indeed_ai_share_pct": p["us_indeed_ai_share_pct"],
         })
 
+    qcc_payload_path = DATA_DIR / "qcc_micro_panel_dashboard.json"
+    qcc_micro_firm = json.loads(qcc_payload_path.read_text(encoding="utf-8")) if qcc_payload_path.exists() else None
+
     tracker_data = {
         "meta": {
             "title": "中美大学生校招与 AI 冲击实时监测看板 (US-China College Graduate & GenAI Job Tracker)",
@@ -789,13 +792,14 @@ def main() -> int:
             "last_updated_bj": generated_at,
             "report_date": report_date,
             "latest_receipt_sha256": payload_hash,
-            "compliance_statement": f"100% 一手官方与公开合规接口（教育部24365国家大学生就业服务平台公开接口 + Indeed Hiring Lab官方GitHub日度库 + 全国{len({r.get('uni_name_cn') for r in cn_uni_panel if r.get('uni_name_cn')})}所分层高校.edu.cn共{len(cn_uni_panel)}份就业质量报告），零登录绕过、零验证码破解、零加密逆向。",
+            "compliance_statement": f"100% 一手官方与公开合规接口（教育部24365国家大学生就业服务平台公开接口 + Indeed Hiring Lab官方GitHub日度库 + 全国{len({r.get('uni_name_cn') for r in cn_uni_panel if r.get('uni_name_cn')})}所分层高校.edu.cn共{len(cn_uni_panel)}份就业质量报告 + 企查查官方MCP 1,230家核心企业工商与社招核验），零登录绕过、零验证码破解、零加密逆向。",
             "moe_live_probe": moe_probe,
         },
         "daily_ledger": ledger,
         "cn_24365": cn_summary,
         "us_indeed": us_indeed,
         "cn_uni_panel": cn_uni_panel,
+        **({"qcc_micro_firm": qcc_micro_firm} if qcc_micro_firm else {}),
     }
 
     tracker_path = DATA_DIR / "tracker-data.json"
