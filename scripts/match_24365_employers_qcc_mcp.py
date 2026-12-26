@@ -81,7 +81,7 @@ QCC_MCP_ENDPOINTS = {
 PROFILES: dict[str, list[tuple[str, str, str]]] = {
     "lite": [
         ("qcc-company", "get_company_registration_info", "工商信息"),
-        ("qcc-company", "get_annual_reports", "年报"),
+        ("qcc-company", "get_actual_controller", "实控人"),
         ("qcc-operation", "get_recruitment_info", "招聘信息"),
     ],
     "academic": [
@@ -104,7 +104,7 @@ PROFILES: dict[str, list[tuple[str, str, str]]] = {
 }
 
 NON_CORP_RE = re.compile(
-    r"(中国共产党|人民政府|委员会|教育局|卫生健康|医院|卫生院|中学|小学|幼儿园|学校|大学|学院|研究院|研究所|科学院|检察院|法院|税务局|公安局|财政局|人社局|博物院|图书馆)"
+    r"(中国共产党|人民政府|街道办事处|委员会|教育局|卫生健康|医院|卫生院|中学|小学|幼儿园|学校|大学|学院|研究院|研究所|科学院|检察院|法院|税务局|公安局|财政局|人社局|博物院|图书馆|微招聘|原文未标注)"
 )
 BRANCH_RE = re.compile(
     r"^(.+?(?:股份有限公司|有限责任公司|有限公司|集团公司|集团))(?:.{0,18}?(?:分公司|支公司|分行|支行|分院|营业部|办事处|事业部|中心支公司))$"
@@ -144,9 +144,12 @@ def build_employer_roster(v5_parquet: Path = DEFAULT_V5_24365_PARQUET) -> pd.Dat
         lambda s: bool(NON_CORP_RE.search(str(s)))
         and not any(k in str(s) for k in ("公司", "集团", "合伙", "银行", "证券", "保险"))
     )
-    g["parent_corp_name"] = g["corp_name"].apply(
-        lambda s: BRANCH_RE.match(str(s)).group(1) if BRANCH_RE.match(str(s)) else str(s).strip()
-    )
+    def norm_corp(s: Any) -> str:
+        t = str(s or "").strip().replace("(", "（").replace(")", "）")
+        m_br = BRANCH_RE.match(t)
+        return m_br.group(1) if m_br else t
+
+    g["parent_corp_name"] = g["corp_name"].apply(norm_corp)
     g["is_branch_entity"] = g["corp_name"] != g["parent_corp_name"]
     g["is_hr_rpo_hint"] = g["parent_corp_name"].apply(lambda s: any(h in str(s) for h in HR_RPO_HINTS))
 
@@ -378,10 +381,20 @@ def parse_insured_headcount(ann_data: Any) -> tuple[int | None, str | None]:
     return (nums[0] if nums else None), latest_yr
 
 
+def _parse_single_pay_k(val_str: str, unit_str: str, fallback_unit: str) -> float:
+    v = float(val_str)
+    u = unit_str or fallback_unit
+    if "万" in u or u.lower() == "w":
+        return v * 10.0
+    return v
+
+
 def parse_qcc_recruitment_summary(rec_data: Any) -> dict[str, Any]:
     """Summarizes firm-level social+campus postings returned by QCC `get_recruitment_info`."""
-    out = {
+    out: dict[str, Any] = {
+        "qcc_cumulative_postings_total": None,
         "qcc_public_postings_n": 0,
+        "qcc_latest_posting_date": None,
         "qcc_senior_3yr_plus_share": None,
         "qcc_exp_required_share": None,
         "qcc_fresh_unrestricted_share": None,
@@ -392,24 +405,31 @@ def parse_qcc_recruitment_summary(rec_data: Any) -> dict[str, Any]:
     if not rec_data or (isinstance(rec_data, dict) and ("_error" in rec_data or "无匹配项" in rec_data)):
         return out
 
-    # Collect list of job dicts inside response
+    if isinstance(rec_data, dict):
+        abs_txt = str(rec_data.get("摘要") or "")
+        m_tot = re.search(r"共有\s*(\d+)\s*条招聘", abs_txt)
+        if m_tot:
+            out["qcc_cumulative_postings_total"] = int(m_tot.group(1))
+
     jobs: list[dict[str, Any]] = []
+    if isinstance(rec_data, dict) and isinstance(rec_data.get("招聘信息"), list):
+        jobs = [x for x in rec_data["招聘信息"] if isinstance(x, dict)]
+    else:
+        def collect_jobs(node: Any) -> None:
+            if isinstance(node, dict):
+                keys_str = " ".join(str(k).lower() for k in node.keys())
+                if any(w in keys_str for w in ("职位", "岗位", "title", "jobname")) and any(
+                    w in keys_str for w in ("薪", "经验", "学历", "发布")
+                ):
+                    jobs.append(node)
+                    return
+                for v in node.values():
+                    collect_jobs(v)
+            elif isinstance(node, list):
+                for it in node:
+                    collect_jobs(it)
+        collect_jobs(rec_data)
 
-    def collect_jobs(node: Any) -> None:
-        if isinstance(node, dict):
-            keys_str = " ".join(str(k).lower() for k in node.keys())
-            if any(w in keys_str for w in ("职位", "岗位", "title", "jobname", "position")) and any(
-                w in keys_str for w in ("薪", "经验", "学历", "salary", "edu", "exp", "发布")
-            ):
-                jobs.append(node)
-                return
-            for v in node.values():
-                collect_jobs(v)
-        elif isinstance(node, list):
-            for it in node:
-                collect_jobs(it)
-
-    collect_jobs(rec_data)
     if not jobs:
         return out
 
@@ -420,34 +440,48 @@ def parse_qcc_recruitment_summary(rec_data: Any) -> dict[str, Any]:
     masters_p = 0
     genai_n = 0
     pays: list[float] = []
+    dates: list[str] = []
 
     for jb in jobs:
-        s_jb = json.dumps(jb, ensure_ascii=False)
-        s_low = s_jb.lower()
+        title_val = str(jb.get("招聘职位") or _find_first_str(jb, ("职位", "岗位", "title")) or "")
+        exp_val = str(jb.get("经验") if "经验" in jb else (_find_first_str(jb, ("经验", "experience")) or ""))
+        edu_val = str(jb.get("学历") if "学历" in jb else (_find_first_str(jb, ("学历", "education")) or ""))
+        sal_val = str(jb.get("月薪") if "月薪" in jb else (_find_first_str(jb, ("薪", "salary")) or ""))
+        dt_val = str(jb.get("发布日期") or "")
+        if re.match(r"202\d-\d{2}-\d{2}", dt_val):
+            dates.append(dt_val[:10])
+
+        s_low = (title_val + " " + exp_val).lower()
         if any(ak in s_low for ak in AI_KEYWORDS):
             genai_n += 1
-        exp_val = _find_first_str(jb, ("经验", "experience", "workyear")) or ""
-        if any(w in exp_val for w in ("3-5", "5-10", "3年", "4年", "5年", "6年", "8年", "10年", "三年", "五年")):
+
+        if any(w in exp_val for w in ("3-5", "5-10", "3年", "4年", "5年", "6年", "8年", "10年", "三年", "五年", "10年以上")):
             exp_req += 1
             senior_3p += 1
         elif any(w in exp_val for w in ("1-3", "1年", "2年", "一年", "两年")):
             exp_req += 1
-        elif any(w in exp_val for w in ("不限", "应届", "在校", "无经验", "毕业生")):
+        elif (
+            not exp_val.strip()
+            or any(w in exp_val for w in ("不限", "无需经验", "无经验", "应届", "在校", "毕业生"))
+            or any(w in title_val for w in ("应届", "校招", "管培生", "26届", "27届", "实习"))
+        ):
             fresh_unrest += 1
 
-        edu_val = _find_first_str(jb, ("学历", "education", "degree")) or ""
         if any(w in edu_val for w in ("硕士", "博士", "研究生")):
             masters_p += 1
 
-        sal_val = _find_first_str(jb, ("薪", "salary", "pay")) or ""
-        m_k = re.search(r"(\d+(?:\.\d+)?)\s*[-~至]\s*(\d+(?:\.\d+)?)\s*[kK千]", sal_val)
-        m_w = re.search(r"(\d+(?:\.\d+)?)\s*[-~至]\s*(\d+(?:\.\d+)?)\s*万(?:/月)?", sal_val)
-        if m_k:
-            pays.append((float(m_k.group(1)) + float(m_k.group(2))) / 2.0)
-        elif m_w and "年" not in sal_val:
-            pays.append(((float(m_w.group(1)) + float(m_w.group(2))) / 2.0) * 10.0)
+        if "年" not in sal_val:
+            m_rng = re.search(r"(\d+(?:\.\d+)?)\s*([kK千wW万]?)\s*[-~至]\s*(\d+(?:\.\d+)?)\s*([kK千wW万])", sal_val)
+            if m_rng:
+                u2 = m_rng.group(4)
+                u1 = m_rng.group(2) or u2
+                p1 = _parse_single_pay_k(m_rng.group(1), u1, u2)
+                p2 = _parse_single_pay_k(m_rng.group(3), u2, u2)
+                if 1.0 <= (p1 + p2) / 2.0 <= 250.0:
+                    pays.append((p1 + p2) / 2.0)
 
     out["qcc_public_postings_n"] = n
+    out["qcc_latest_posting_date"] = max(dates) if dates else None
     out["qcc_exp_required_share"] = round(exp_req / n, 4)
     out["qcc_senior_3yr_plus_share"] = round(senior_3p / n, 4)
     out["qcc_fresh_unrestricted_share"] = round(fresh_unrest / n, 4)
@@ -460,38 +494,78 @@ def parse_qcc_recruitment_summary(rec_data: Any) -> dict[str, Any]:
 def flatten_qcc_firm_record(corp_name: str, raw_bundle: dict[str, Any]) -> dict[str, Any]:
     """Extracts clean econometric variables from a firm's saved Qichacha MCP JSON bundle."""
     d = raw_bundle.get("data", {})
-    reg = d.get("工商信息") or {}
+    reg = d.get("工商信息") if isinstance(d.get("工商信息"), dict) else {}
     ctrl = d.get("实控人") or {}
     ann = d.get("年报") or {}
     rec = d.get("招聘信息") or {}
     soft = d.get("软著") or {}
     pat = d.get("专利") or {}
 
-    uscc = _find_first_str(reg, ("统一社会信用代码", "CreditCode", "uscc"))
-    est_date = _find_first_str(reg, ("成立日期", "StartDate", "EstablishDate"))
-    est_year = int(est_date[:4]) if est_date and est_date[:4].isdigit() else None
-    reg_cap = _find_first_str(reg, ("注册资本", "RegistCapi"))
-    gb_ind = _find_first_str(reg, ("行业", "国标行业", "Industry"))
-    ent_type = _find_first_str(reg, ("企业类型", "公司类型", "EconKind"))
-    reg_status = _find_first_str(reg, ("经营状态", "登记状态", "Status"))
+    uscc = str(reg.get("统一社会信用代码") or _find_first_str(reg, ("统一社会信用代码", "CreditCode")) or "") or None
+    est_date = str(reg.get("成立日期") or _find_first_str(reg, ("成立日期", "StartDate")) or "")
+    est_year = int(est_date[:4]) if len(est_date) >= 4 and est_date[:4].isdigit() else None
+    reg_cap = str(reg.get("注册资本") or "") or None
+    paid_cap = str(reg.get("实缴资本") or "") or None
+    staff_scale_qcc = str(reg.get("人员规模") or "") or None
+    ent_type = str(reg.get("企业类型") or "") or None
+    reg_status = str(reg.get("登记状态") or "") or None
 
+    # Parse numeric registered capital in 万元 RMB
+    reg_cap_wan = None
+    if reg_cap:
+        m_cap = re.search(r"(\d+(?:\.\d+)?)", reg_cap.replace(",", ""))
+        if m_cap:
+            v_cap = float(m_cap.group(1))
+            if "亿" in reg_cap:
+                v_cap *= 10000.0
+            reg_cap_wan = round(v_cap, 2)
+
+    # Parse 4-level GB National Industry dict (`门类 / 大类 / 中类 / 小类`)
+    gb_obj = reg.get("国标行业")
+    if isinstance(gb_obj, dict):
+        gb_sector = gb_obj.get("门类") or None
+        gb_major = gb_obj.get("大类") or None
+        gb_mid = gb_obj.get("中类") or None
+        gb_sub = gb_obj.get("小类") or None
+        gb_ind = " > ".join(x for x in (gb_sector, gb_major, gb_mid, gb_sub) if x) or None
+    else:
+        gb_sector = gb_major = gb_sub = None
+        gb_ind = str(gb_obj) if gb_obj else None
+
+    # Parse Region dict
+    reg_area = reg.get("地区信息") if isinstance(reg.get("地区信息"), dict) else {}
+    qcc_prov = reg_area.get("省份") or None
+    qcc_city = reg_area.get("城市") or None
+
+    # Parse exact Social Security Insured Headcount (`参保人数` + `分支机构参保人数`)
+    ins_raw = str(reg.get("参保人数") or "").strip()
+    br_ins_raw = str(reg.get("分支机构参保人数") or "").strip()
+    insured_hq = int(re.sub(r"\D", "", ins_raw)) if re.sub(r"\D", "", ins_raw) else None
+    insured_branch = int(re.sub(r"\D", "", br_ins_raw)) if re.sub(r"\D", "", br_ins_raw) else 0
+    if insured_hq is None and ann:
+        insured_hq, _ = parse_insured_headcount(ann)
+    insured_total = (insured_hq + insured_branch) if insured_hq is not None else None
+
+    # Determine true ownership via Actual Controller penetration + Enterprise Type
     ctrl_str = json.dumps(ctrl, ensure_ascii=False) if ctrl else ""
-    reg_str = json.dumps(reg, ensure_ascii=False) if reg else ""
-    if any(w in ctrl_str or w in (ent_type or "") for w in ("国务院国有资产", "中央汇金", "财政部")):
+    ctrl_name = _find_first_str(ctrl, ("实际控制人名称", "名称", "姓名", "ControllerName")) if isinstance(ctrl, (dict, list)) else None
+    et_s = ent_type or ""
+    if any(w in ctrl_str or w in et_s for w in ("国务院国有资产", "中央汇金", "财政部", "国务院")):
         qcc_own = "CENTRAL_SOE"
-    elif any(w in ctrl_str or w in (ent_type or "") for w in ("国有资产监督", "国资委", "国有独资", "全民所有制", "人民政府")):
+    elif any(w in ctrl_str or w in et_s for w in ("国有资产监督", "国资委", "国有独资", "全民所有制", "人民政府", "国有控股")):
         qcc_own = "LOCAL_SOE"
-    elif any(w in (ent_type or "") for w in ("外商", "港澳台", "中外合资")):
+    elif "上市" in et_s:
+        qcc_own = "LISTED_CORP"
+    elif any(w in et_s for w in ("外商独资", "外国法人独资", "台港澳法人独资")):
         qcc_own = "FOREIGN_JV"
-    elif reg:
-        qcc_own = "PRIVATE_OR_LISTED"
+    elif uscc or ent_type:
+        qcc_own = "PRIVATE"
     else:
         qcc_own = None
 
-    insured_n, ann_yr = parse_insured_headcount(ann)
     rec_sum = parse_qcc_recruitment_summary(rec)
-
-    ipr_blob = (json.dumps(soft, ensure_ascii=False) + " " + json.dumps(pat, ensure_ascii=False)).lower()
+    scope_str = str(reg.get("经营范围") or "")
+    ipr_blob = (scope_str + " " + json.dumps(soft, ensure_ascii=False) + " " + json.dumps(pat, ensure_ascii=False)).lower()
     ai_ipr_hits = sum(ipr_blob.count(k) for k in AI_KEYWORDS)
 
     is_hr_rpo = int(
@@ -506,14 +580,24 @@ def flatten_qcc_firm_record(corp_name: str, raw_bundle: dict[str, Any]) -> dict[
         "qcc_est_year": est_year,
         "qcc_firm_age_2026": (2026 - est_year) if est_year else None,
         "qcc_reg_capital_raw": reg_cap,
-        "qcc_gb_industry": gb_ind,
+        "qcc_reg_capital_wan_rmb": reg_cap_wan,
+        "qcc_paid_capital_raw": paid_cap,
+        "qcc_staff_scale_range": staff_scale_qcc,
+        "qcc_insured_hq": insured_hq,
+        "qcc_insured_branch": insured_branch if insured_hq is not None else None,
+        "qcc_insured_headcount": insured_total,
+        "qcc_gb_sector": gb_sector,
+        "qcc_gb_major_industry": gb_major,
+        "qcc_gb_sub_industry": gb_sub,
+        "qcc_gb_industry_full": gb_ind,
+        "qcc_province": qcc_prov,
+        "qcc_city": qcc_city,
         "qcc_enterprise_type": ent_type,
         "qcc_reg_status": reg_status,
+        "qcc_actual_controller": ctrl_name,
         "qcc_true_ownership": qcc_own,
-        "qcc_insured_headcount": insured_n,
-        "qcc_annual_report_year": ann_yr,
         "qcc_is_hr_rpo_intermediary": is_hr_rpo,
-        "qcc_ai_ipr_keyword_hits": ai_ipr_hits,
+        "qcc_ai_keyword_hits": ai_ipr_hits,
         **rec_sum,
     }
 
@@ -573,9 +657,15 @@ def main() -> int:
         merge_qcc_with_24365()
         return 0
 
-    token = (args.token or os.environ.get("QCC_MCP_TOKEN") or "").strip()
+    token = (
+        args.token
+        or os.environ.get("QCC_RAW_MCP_TOKEN")
+        or os.environ.get("QCC_MCP_TOKEN")
+        or os.environ.get("QCC_API_KEY")
+        or ""
+    ).strip()
     if not token:
-        print("ERROR: Missing QCC_MCP_TOKEN! Configure it via credential card or pass --token.", file=sys.stderr)
+        print("ERROR: Missing QCC token! Configure QCC_RAW_MCP_TOKEN via credential card or pass --token.", file=sys.stderr)
         return 2
 
     QCC_JSON_DIR.mkdir(parents=True, exist_ok=True)
