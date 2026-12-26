@@ -626,7 +626,9 @@ def merge_qcc_with_24365(v5_parquet: Path = DEFAULT_V5_24365_PARQUET) -> None:
     if v5_parquet.exists():
         posts = pd.read_parquet(v5_parquet).copy()
         posts["parent_corp_name"] = posts["corp_name"].apply(
-            lambda s: BRANCH_RE.match(str(s)).group(1) if BRANCH_RE.match(str(s)) else str(s).strip()
+            lambda s: BRANCH_RE.match(str(s or "").strip().replace("(", "（").replace(")", "）")).group(1)
+            if BRANCH_RE.match(str(s or "").strip().replace("(", "（").replace(")", "）"))
+            else str(s or "").strip().replace("(", "（").replace(")", "）")
         )
         posts_fe = posts.merge(qdf, on="parent_corp_name", how="left")
         posts_fe.to_parquet(FIRM_FE_PANEL_PARQUET, index=False)
@@ -643,11 +645,11 @@ def main() -> int:
     ap.add_argument("--merge-only", action="store_true", help="Merge existing cached QCC JSONs into firm & posting panels")
     ap.add_argument("--token", type=str, default="", help="QCC MCP Bearer Token (defaults to $QCC_MCP_TOKEN)")
     ap.add_argument("--profile", choices=["lite", "academic", "full"], default="lite", help="Credit profile: lite=3, academic=5, full=8 credits/firm")
-    ap.add_argument("--limit", type=int, default=160, help="Max firms to query in this batch (default 160 = 480 credits in lite mode)")
-    ap.add_argument("--tier", choices=["Tier1_GenAI_and_Top200", "Top1000", "ALL"], default="Tier1_GenAI_and_Top200")
-    ap.add_argument("--workers", type=int, default=3, help="Concurrent tool calls per firm")
+    ap.add_argument("--limit", type=int, default=1500, help="Max firms to query in this batch")
+    ap.add_argument("--tier", choices=["Tier1_GenAI_and_Top200", "Top1000", "ALL"], default="ALL")
+    ap.add_argument("--workers", type=int, default=3, help="Concurrent firms in flight")
     ap.add_argument("--no-proxy", action="store_true", help="Set trust_env=False (use on local CN machines running Clash/VPN)")
-    ap.add_argument("--max-runtime", type=int, default=420, help="Graceful wall-clock checkpoint budget in seconds")
+    ap.add_argument("--max-runtime", type=int, default=410, help="Graceful wall-clock checkpoint budget in seconds")
     args = ap.parse_args()
 
     roster = build_employer_roster() if (args.build_roster_only or not ROSTER_PARQUET.exists()) else pd.read_parquet(ROSTER_PARQUET)
@@ -682,40 +684,59 @@ def main() -> int:
     tools = PROFILES[args.profile]
     print(
         f"[QCC MCP Batch Matcher] Queued {len(todo)} firms (tier={args.tier}, profile={args.profile}, "
-        f"{len(tools)} credits/firm -> est. {len(todo)*len(tools)} credits)...",
+        f"up to {len(tools)} credits/firm -> max est. {len(todo)*len(tools)} credits)...",
         flush=True,
     )
 
-    clients = {srv: QccMcpStreamClient(srv, token, disable_env_proxy=args.no_proxy) for srv, _, _ in tools}
+    tls_clients = threading.local()
+
+    def get_worker_clients() -> dict[str, QccMcpStreamClient]:
+        if not hasattr(tls_clients, "c"):
+            tls_clients.c = {srv: QccMcpStreamClient(srv, token, disable_env_proxy=args.no_proxy) for srv, _, _ in tools}
+        return tls_clients.c
+
     t0 = time.time()
     ok_count = 0
+    matched_this_run = 0
+    stop_flag = False
+    fatal_reason: str | None = None
+    state_lock = threading.Lock()
 
-    for idx, row in enumerate(todo, 1):
-        if time.time() - t0 > args.max_runtime:
-            print(f"  [Graceful {args.max_runtime}s budget reached at {idx-1}/{len(todo)}; saving progress!]", flush=True)
-            break
+    def save_progress() -> None:
+        tmp_p = PROGRESS_JSON.with_suffix(".json.tmp")
+        tmp_p.write_text(json.dumps(sorted(done_set), ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp_p.replace(PROGRESS_JSON)
+
+    def process_one_firm(row: dict[str, Any]) -> tuple[str, bool, str | None]:
         cname = row["parent_corp_name"]
-        firm_data: dict[str, Any] = {}
-        fatal_msg: str | None = None
+        if stop_flag or (time.time() - t0 > args.max_runtime):
+            return cname, False, "TIME_OR_STOP"
+        w_clients = get_worker_clients()
 
-        def run_one(t_spec: tuple[str, str, str]) -> tuple[str, Any]:
-            srv, t_name, label = t_spec
-            return label, clients[srv].call_tool(t_name, cname)
+        # Stage 1: Registration Info first (so we get exact 18-digit USCC & skip non-matches to save credits!)
+        q_key = cname
+        if "（" in q_key and "）" not in q_key:
+            q_key = q_key.split("（", 1)[0].strip()
+        reg_res = w_clients["qcc-company"].call_tool("get_company_registration_info", q_key)
+        if isinstance(reg_res, dict):
+            for fk in ("_fatal_geo_block", "_fatal_quota", "_fatal_auth"):
+                if fk in reg_res:
+                    return cname, False, f"{fk}:{reg_res[fk]}"
 
-        with ThreadPoolExecutor(max_workers=min(args.workers, len(tools))) as ex:
-            for label, res in ex.map(run_one, tools):
+        firm_data: dict[str, Any] = {"工商信息": reg_res}
+        has_reg = isinstance(reg_res, dict) and bool(reg_res.get("统一社会信用代码") or reg_res.get("企业名称")) and ("无匹配项" not in reg_res)
+
+        if has_reg:
+            anchor_key = str(reg_res.get("统一社会信用代码") or reg_res.get("企业名称") or q_key).strip()
+            for srv, t_name, label in tools:
+                if label == "工商信息":
+                    continue
+                res = w_clients[srv].call_tool(t_name, anchor_key)
                 if isinstance(res, dict):
-                    if "_fatal_geo_block" in res:
-                        fatal_msg = f"GEO_BLOCK_100002: Qichacha requires a mainland China IP ({res['_fatal_geo_block']})"
-                    elif "_fatal_quota" in res:
-                        fatal_msg = f"QUOTA_EXHAUSTED_300008: Qichacha credits depleted ({res['_fatal_quota']})"
-                    elif "_fatal_auth" in res:
-                        fatal_msg = f"AUTH_FAILED_401: Invalid QCC_MCP_TOKEN ({res['_fatal_auth']})"
+                    for fk in ("_fatal_geo_block", "_fatal_quota", "_fatal_auth"):
+                        if fk in res:
+                            return cname, False, f"{fk}:{res[fk]}"
                 firm_data[label] = res
-
-        if fatal_msg:
-            print(f"\n[STOPPED SAFELY] {fatal_msg}", file=sys.stderr, flush=True)
-            break
 
         sha = hashlib.sha256(cname.encode("utf-8")).hexdigest()[:12]
         safe_fn = re.sub(r"[^\w\u4e00-\u9fff-]+", "_", cname)[:50]
@@ -734,13 +755,38 @@ def main() -> int:
             ),
             encoding="utf-8",
         )
-        done_set.add(cname)
-        ok_count += 1
-        if idx % 10 == 0 or idx == len(todo):
-            PROGRESS_JSON.write_text(json.dumps(sorted(done_set), ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"  progress {idx}/{len(todo)} ({time.time()-t0:.1f}s) | latest={cname}", flush=True)
+        return cname, has_reg, None
 
-    PROGRESS_JSON.write_text(json.dumps(sorted(done_set), ensure_ascii=False, indent=2), encoding="utf-8")
+    processed = 0
+    for ch_i in range(0, len(todo), 30):
+        if stop_flag or (time.time() - t0 > args.max_runtime):
+            print(f"  [Graceful checkpoint reached at {processed}/{len(todo)} ({time.time()-t0:.1f}s)]", flush=True)
+            break
+        batch = todo[ch_i : ch_i + 30]
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            for cname_out, is_m, err_fatal in ex.map(process_one_firm, batch):
+                if err_fatal:
+                    if err_fatal != "TIME_OR_STOP":
+                        with state_lock:
+                            stop_flag = True
+                            fatal_reason = err_fatal
+                    continue
+                processed += 1
+                ok_count += 1
+                if is_m:
+                    matched_this_run += 1
+                done_set.add(cname_out)
+        save_progress()
+        print(
+            f"  checkpoint {processed}/{len(todo)} | matched_this_run={matched_this_run}/{ok_count} "
+            f"({time.time()-t0:.1f}s) | latest={batch[-1]['parent_corp_name']}",
+            flush=True,
+        )
+        if fatal_reason:
+            print(f"\n[STOPPED SAFELY] {fatal_reason}", file=sys.stderr, flush=True)
+            break
+
+    save_progress()
     if ok_count > 0:
         merge_qcc_with_24365()
     return 0
