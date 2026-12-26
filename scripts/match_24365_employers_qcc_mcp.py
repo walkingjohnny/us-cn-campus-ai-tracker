@@ -78,7 +78,13 @@ QCC_MCP_ENDPOINTS = {
     "qcc-risk": "https://agent.qcc.com/mcp/risk/stream",
 }
 
+# Official agent.qcc.com/credits tiered pricing note:
+# Different tools cost 1 / 3 / 5 / 20 credits per call (NOT flat 1 credit/tool!).
+# `reg_only` calls ONLY `get_company_registration_info` (lowest-cost 1-tool mode, already includes USCC, insured headcount & 4-level GB industry).
 PROFILES: dict[str, list[tuple[str, str, str]]] = {
+    "reg_only": [
+        ("qcc-company", "get_company_registration_info", "工商信息"),
+    ],
     "lite": [
         ("qcc-company", "get_company_registration_info", "工商信息"),
         ("qcc-company", "get_actual_controller", "实控人"),
@@ -644,8 +650,8 @@ def main() -> int:
     ap.add_argument("--build-roster-only", action="store_true", help="Build stratified 5,434-firm MOE 24365 roster and exit")
     ap.add_argument("--merge-only", action="store_true", help="Merge existing cached QCC JSONs into firm & posting panels")
     ap.add_argument("--token", type=str, default="", help="QCC MCP Bearer Token (defaults to $QCC_MCP_TOKEN)")
-    ap.add_argument("--profile", choices=["lite", "academic", "full"], default="lite", help="Credit profile: lite=3, academic=5, full=8 credits/firm")
-    ap.add_argument("--limit", type=int, default=1500, help="Max firms to query in this batch")
+    ap.add_argument("--profile", choices=["reg_only", "lite", "academic", "full"], default="reg_only", help="Tool bundle (default reg_only = lowest-cost single registration tool)")
+    ap.add_argument("--limit", type=int, default=50, help="Max firms to query in this batch")
     ap.add_argument("--tier", choices=["Tier1_GenAI_and_Top200", "Top1000", "ALL"], default="ALL")
     ap.add_argument("--workers", type=int, default=3, help="Concurrent firms in flight")
     ap.add_argument("--no-proxy", action="store_true", help="Set trust_env=False (use on local CN machines running Clash/VPN)")
