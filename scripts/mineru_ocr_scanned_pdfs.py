@@ -18,6 +18,7 @@ Workflow:
 
 from __future__ import annotations
 
+import argparse
 import concurrent.futures
 import datetime
 import json
@@ -32,7 +33,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from crawl_cn_universities_wave2 import parse_metrics_hardened  # noqa: E402
+from crawl_cn_universities_national_v2 import parse_metrics_v2  # noqa: E402
 
 MINERU_BIN = Path("/home/antigravity/.venvs/mineru/bin/mineru")
 SCANNED_QUEUE_JSON = ROOT / "data" / "cn_uni_scanned_queue.json"
@@ -40,6 +41,7 @@ MINERU_OUT_DIR = ROOT / "data" / "mineru_out"
 MINERU_OUT_DIR.mkdir(parents=True, exist_ok=True)
 PANEL_JSON = ROOT / "config" / "cn_uni_employment_panel.json"
 AUDIT_JSON = ROOT / "data" / "cn_uni_crawl_audit.json"
+OCR_CACHE_JSON = ROOT / "data" / "mineru_ocr_attempted_cache.json"
 
 
 def ensure_mineru_server():
@@ -51,15 +53,53 @@ def ensure_mineru_server():
 
 def clean_markdown_for_regex(md: str) -> str:
     """Convert MinerU Markdown + HTML tables into clean text while preserving label->number adjacency."""
-    # Strip HTML tags inside MinerU HTML tables (<td>label</td><td>12.34%</td> -> label 12.34%)
     txt = re.sub(r"</?(?:table|thead|tbody|tr|th|td|br|p|span|div|strong|b|em)[^>]*>", " ", md, flags=re.I)
-    # Strip Markdown table pipes and formatting
     txt = re.sub(r"[|*#`>_]", " ", txt)
     txt = re.sub(r"\s+", " ", txt)
     return txt
 
 
-def ocr_one(item: dict[str, Any]) -> dict[str, Any]:
+_RAPID_OCR = None
+
+
+def get_rapid_ocr():
+    global _RAPID_OCR
+    if _RAPID_OCR is None:
+        from rapidocr_onnxruntime import RapidOCR
+        _RAPID_OCR = RapidOCR()
+    return _RAPID_OCR
+
+
+def rapidocr_pdf_to_md(pdf_path: Path, out_md: Path, max_pages: int = 16) -> bool:
+    """Quota-free local Chinese OCR fallback using pdftoppm + RapidOCR (PaddleOCR-v4 ONNX)."""
+    import tempfile
+    ocr = get_rapid_ocr()
+    with tempfile.TemporaryDirectory(prefix="rapidocr_") as td:
+        td_path = Path(td)
+        prefix = td_path / "pg"
+        sp = subprocess.run(
+            ["pdftoppm", "-png", "-r", "150", "-f", "1", "-l", str(max_pages), str(pdf_path), str(prefix)],
+            capture_output=True, text=True, timeout=90,
+        )
+        if sp.returncode != 0:
+            return False
+        imgs = sorted(td_path.glob("pg-*.png"))
+        if not imgs:
+            return False
+        parts: list[str] = []
+        for idx, img in enumerate(imgs, 1):
+            res, _ = ocr(str(img))
+            if res:
+                lines = [str(item[1]) for item in res if len(item) >= 2 and item[1]]
+                parts.append(f"<!-- page {idx} of {len(imgs)} -->\n" + "\n".join(lines))
+        full_md = "\n\n".join(parts)
+        if len(full_md) >= 200:
+            out_md.write_text(full_md, encoding="utf-8")
+            return True
+    return False
+
+
+def ocr_one(item: dict[str, Any], engine: str = "auto") -> dict[str, Any]:
     pdf_path = Path(item["local_path"])
     uni = item["uni_name_cn"]
     tier = item["uni_tier"]
@@ -67,6 +107,7 @@ def ocr_one(item: dict[str, Any]) -> dict[str, Any]:
     sha = item["sha256"]
     gy = item.get("guessed_year")
     out_md = MINERU_OUT_DIR / f"{uni}_{gy or 'unk'}_{sha[:8]}.md"
+    used_engine = "mineru_4.5.3_ocr"
 
     result = {
         "uni_name_cn": uni,
@@ -82,62 +123,68 @@ def ocr_one(item: dict[str, Any]) -> dict[str, Any]:
         return result
 
     if not out_md.exists() or out_md.stat().st_size < 300:
-        parse_target = pdf_path
-        sliced_tmp = None
-        try:
-            sliced_candidate = MINERU_OUT_DIR / f"_slice_{sha[:8]}.pdf"
-            slice_code = (
-                "import sys; from pypdf import PdfReader, PdfWriter; "
-                "rd = PdfReader(sys.argv[1]); "
-                "n = len(rd.pages); "
-                "import os; sz = os.path.getsize(sys.argv[1]); "
-                "if n > 16 or sz > 5_000_000:\n"
-                "  w = PdfWriter()\n"
-                "  for i in range(min(16, n)): w.add_page(rd.pages[i])\n"
-                "  with open(sys.argv[2], 'wb') as f: w.write(f)\n"
-                "  print('SLICED', n, min(16, n))\n"
-            )
-            sp = subprocess.run(
-                ["/home/antigravity/.venvs/mineru/bin/python", "-c", slice_code, str(pdf_path), str(sliced_candidate)],
-                capture_output=True, text=True, timeout=30,
-            )
-            if sp.returncode == 0 and sliced_candidate.exists() and sliced_candidate.stat().st_size > 1000:
-                sliced_tmp = sliced_candidate
-                parse_target = sliced_tmp
-        except Exception:
+        if engine == "rapidocr":
+            used_engine = "rapidocr_local_ocr"
+            ok = rapidocr_pdf_to_md(pdf_path, out_md, max_pages=16)
+            if not ok:
+                result["status"] = "RAPIDOCR_ERR"
+                return result
+        else:
             parse_target = pdf_path
+            sliced_tmp = None
+            try:
+                sliced_candidate = MINERU_OUT_DIR / f"_slice_{sha[:8]}.pdf"
+                slice_code = (
+                    "import sys, os; from pypdf import PdfReader, PdfWriter; "
+                    "rd = PdfReader(sys.argv[1]); "
+                    "n = len(rd.pages); "
+                    "sz = os.path.getsize(sys.argv[1]); "
+                    "if n > 16 or sz > 5_000_000:\n"
+                    "  w = PdfWriter()\n"
+                    "  for i in range(min(16, n)): w.add_page(rd.pages[i])\n"
+                    "  with open(sys.argv[2], 'wb') as f: w.write(f)\n"
+                )
+                sp = subprocess.run(
+                    ["/home/antigravity/.venvs/mineru/bin/python", "-c", slice_code, str(pdf_path), str(sliced_candidate)],
+                    capture_output=True, text=True, timeout=30,
+                )
+                if sp.returncode == 0 and sliced_candidate.exists() and sliced_candidate.stat().st_size > 1000:
+                    sliced_tmp = sliced_candidate
+                    parse_target = sliced_tmp
+            except Exception:
+                parse_target = pdf_path
 
-        try:
-            proc = None
-            for attempt in range(2):
+            try:
                 proc = subprocess.run(
                     [
                         str(MINERU_BIN), "parse", str(parse_target),
                         "--remote", "--pages", "all", "--wait", "240",
                         "-o", str(out_md),
                     ],
-                    capture_output=True,
-                    text=True,
-                    timeout=260,
+                    capture_output=True, text=True, timeout=260,
                 )
-                if proc.returncode == 0 and out_md.exists() and out_md.stat().st_size >= 300:
-                    break
-                time.sleep(4)
-            if proc is None or proc.returncode != 0 or not out_md.exists():
-                err_txt = ((proc.stderr or proc.stdout).strip()[:120]) if proc else "NO_PROC"
-                result["status"] = f"MINERU_ERR:{err_txt}"
+                if proc.returncode != 0 or not out_md.exists() or out_md.stat().st_size < 300:
+                    err_txt = (proc.stderr or proc.stdout).strip()[:120]
+                    if engine == "auto":
+                        used_engine = "rapidocr_local_ocr"
+                        ok = rapidocr_pdf_to_md(pdf_path, out_md, max_pages=16)
+                        if not ok:
+                            result["status"] = f"MINERU+RAPID_ERR:{err_txt}"
+                            return result
+                    else:
+                        result["status"] = f"MINERU_ERR:{err_txt}"
+                        return result
+            except Exception as exc:
+                result["status"] = f"MINERU_EXC:{type(exc).__name__}"
                 return result
-        except Exception as exc:
-            result["status"] = f"MINERU_EXC:{type(exc).__name__}"
-            return result
-        finally:
-            if sliced_tmp and sliced_tmp.exists():
-                sliced_tmp.unlink(missing_ok=True)
+            finally:
+                if sliced_tmp and sliced_tmp.exists():
+                    sliced_tmp.unlink(missing_ok=True)
 
     md_text = out_md.read_text(encoding="utf-8", errors="ignore")
     result["md_chars"] = len(md_text)
     cleaned = clean_markdown_for_regex(md_text)
-    parsed = parse_metrics_hardened(cleaned, uni, gy)
+    parsed = parse_metrics_v2(cleaned, uni, gy)
     if parsed is None:
         result["status"] = "OCR_OK_NO_METRICS"
         return result
@@ -151,17 +198,35 @@ def ocr_one(item: dict[str, Any]) -> dict[str, Any]:
         "source_url": item["source_url"],
         "sha256": sha,
         "local_archive": pdf_path.name,
-        "extraction_method": "mineru_4.5.3_ocr",
+        "extraction_method": used_engine,
     }
-    result["status"] = "EXTRACTED_VIA_MINERU"
+    result["status"] = f"EXTRACTED_VIA_{used_engine.upper()}"
     result["record"] = rec
     result["evidence"] = ev
     return result
 
 
+def flush_panel(existing: list[dict[str, Any]], ocr_cache: dict[str, Any]) -> pd.DataFrame:
+    existing.sort(key=lambda r: (r["uni_name_cn"], int(r["cohort_year"])))
+    PANEL_JSON.write_text(json.dumps(existing, ensure_ascii=False, indent=2), encoding="utf-8")
+    df = pd.DataFrame(existing)
+    df.to_csv(ROOT / "data" / "cn_uni_employment_panel_expanded.csv", index=False, encoding="utf-8-sig")
+    df.to_parquet(ROOT / "data" / "cn_uni_employment_panel_expanded.parquet", index=False)
+    OCR_CACHE_JSON.write_text(json.dumps(ocr_cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    return df
+
+
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=30, help="Max scanned PDFs to OCR in this run")
+    ap.add_argument("--workers", type=int, default=2, help="Concurrent OCR workers")
+    ap.add_argument("--engine", choices=["auto", "mineru", "rapidocr"], default="auto")
+    ap.add_argument("--reparse-cached-md", action="store_true", help="Re-parse existing mineru_out/*.md with parse_metrics_v2")
+    args = ap.parse_args()
+
     t0 = time.time()
-    ensure_mineru_server()
+    if args.engine != "rapidocr":
+        ensure_mineru_server()
 
     if not SCANNED_QUEUE_JSON.exists():
         print("No scanned queue found at", SCANNED_QUEUE_JSON)
@@ -169,34 +234,62 @@ def main() -> int:
 
     queue: list[dict[str, Any]] = json.loads(SCANNED_QUEUE_JSON.read_text(encoding="utf-8"))
     existing: list[dict[str, Any]] = json.loads(PANEL_JSON.read_text(encoding="utf-8"))
+    ocr_cache: dict[str, Any] = json.loads(OCR_CACHE_JSON.read_text(encoding="utf-8")) if OCR_CACHE_JSON.exists() else {}
+
     have_keys = {(r["uni_name_cn"], int(r["cohort_year"])) for r in existing}
+    have_shas = {r.get("sha256") for r in existing if r.get("sha256")}
     have_unis = {r["uni_name_cn"] for r in existing}
 
-    # Prioritize universities NOT yet in panel, then 985/211 schools
+    dedup: list[dict[str, Any]] = []
+    seen_sha: set[str] = set()
+    for it in queue:
+        sha = it.get("sha256", "")
+        if not sha or sha in seen_sha or sha in have_shas:
+            continue
+        seen_sha.add(sha)
+        gy = it.get("guessed_year")
+        if gy and (it["uni_name_cn"], int(gy)) in have_keys:
+            continue
+        cached_st = ocr_cache.get(sha, {}).get("status", "")
+        if not args.reparse_cached_md and (cached_st.startswith("EXTRACTED_VIA_") or cached_st in ("OCR_OK_NO_METRICS", "FILE_MISSING")):
+            continue
+        dedup.append(it)
+
     def prio(it: dict[str, Any]) -> tuple[int, int, int]:
         is_new_uni = 1 if it["uni_name_cn"] not in have_unis else 0
-        is_top = 1 if ("985" in it["uni_tier"] or "211" in it["uni_tier"]) else 0
+        tier = it.get("uni_tier", "")
+        is_top = 2 if ("985" in tier or "211" in tier) else (1 if "DoubleFirstClass" in tier or "Key" in tier else 0)
         yr = it.get("guessed_year") or 0
         return (is_new_uni, is_top, yr)
 
-    queue.sort(key=prio, reverse=True)
-    # Process up to 35 scanned PDFs per batch
-    batch = queue[:35]
-    print(f"[MinerU OCR] Queue total={len(queue)}, running MinerU 4.5.3 on top {len(batch)} scanned PDFs (2 workers)...", flush=True)
+    dedup.sort(key=prio, reverse=True)
+    batch = dedup[: args.limit]
+    print(f"[OCR engine={args.engine}] Queue total={len(queue)} | pending={len(dedup)} | running batch={len(batch)} ({args.workers} workers)...", flush=True)
+
+    if not batch:
+        print("[OCR] Nothing pending to OCR!")
+        return 0
 
     ocr_audit: list[dict[str, Any]] = []
     added = 0
     new_unis_added: set[str] = set()
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
-        futs = {ex.submit(ocr_one, it): it for it in batch}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
+        futs = {ex.submit(ocr_one, it, args.engine): it for it in batch}
         done = 0
         for fut in concurrent.futures.as_completed(futs):
             done += 1
             r = fut.result()
+            sha = r["sha256"]
+            ocr_cache[sha] = {
+                "uni_name_cn": r["uni_name_cn"],
+                "status": r["status"],
+                "md_chars": r["md_chars"],
+                "ts": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            }
             ocr_audit.append({
                 "uni_name_cn": r["uni_name_cn"],
-                "sha256": r["sha256"][:12],
+                "sha256": sha[:12],
                 "status": r["status"],
                 "md_chars": r["md_chars"],
                 "evidence": r["evidence"],
@@ -210,16 +303,16 @@ def main() -> int:
                     added += 1
                     if rec["uni_name_cn"] not in have_unis:
                         new_unis_added.add(rec["uni_name_cn"])
+                        have_unis.add(rec["uni_name_cn"])
                 print(f"  [{done}/{len(batch)}] OK {rec['uni_name_cn']} {rec['cohort_year']} | tg={rec['total_graduates']} dest={rec['dest_rate']} it={rec['it_tech_ind_rate']} fs_ba={rec['ba_further_study_rate']}", flush=True)
             else:
                 print(f"  [{done}/{len(batch)}] {r['status']} {r['uni_name_cn']} (md={r['md_chars']}c)", flush=True)
 
-    existing.sort(key=lambda r: (r["uni_name_cn"], int(r["cohort_year"])))
-    PANEL_JSON.write_text(json.dumps(existing, ensure_ascii=False, indent=2), encoding="utf-8")
+            if done % 10 == 0:
+                df_cp = flush_panel(existing, ocr_cache)
+                print(f"  [CHECKPOINT {done}/{len(batch)}] Panel: {df_cp['uni_name_cn'].nunique()} unis | {len(df_cp)} reports | {df_cp['province'].nunique()} provs", flush=True)
 
-    df = pd.DataFrame(existing)
-    df.to_csv(ROOT / "data" / "cn_uni_employment_panel_expanded.csv", index=False, encoding="utf-8-sig")
-    df.to_parquet(ROOT / "data" / "cn_uni_employment_panel_expanded.parquet", index=False)
+    df = flush_panel(existing, ocr_cache)
 
     audit = json.loads(AUDIT_JSON.read_text(encoding="utf-8")) if AUDIT_JSON.exists() else {}
     audit["mineru_ocr_finished_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()

@@ -1,0 +1,134 @@
+{
+  "c5e384831c82027894b58824e4255accb829d86a70fc82055950ae66dcb397df": {
+    "uni_name_cn": "上海财经大学",
+    "status": "EXTRACTED_VIA_MINERU_4.5.3_OCR",
+    "md_chars": 9205,
+    "ts": "2026-12-26T00:47:10.891285+00:00"
+  },
+  "7a0f3dc6a1fee69decea8ef75f3530f7386d9dc8c40ec192d837264ce2d0feb6": {
+    "uni_name_cn": "北京大学",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 8251,
+    "ts": "2026-12-26T00:47:10.902658+00:00"
+  },
+  "3b641c60c0b44a5cf014a24474faadabdde028e904993e4229c449851745992b": {
+    "uni_name_cn": "四川农业大学",
+    "status": "RAPIDOCR_ERR",
+    "md_chars": 0,
+    "ts": "2026-12-26T00:57:11.923506+00:00"
+  },
+  "6e0db0a3c210f582c171aadfe114977642726400a7677ff42041b8e8bcd6f180": {
+    "uni_name_cn": "中南林业科技大学",
+    "status": "RAPIDOCR_ERR",
+    "md_chars": 0,
+    "ts": "2026-12-26T00:57:17.883640+00:00"
+  },
+  "8d850df697918355f686d497dc0789a5a6a171e9e2dd2bced904e92e3f143895": {
+    "uni_name_cn": "河南大学",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 5374,
+    "ts": "2026-12-26T00:47:18.539412+00:00"
+  },
+  "90723f9ce03699218d45139ccd90deb2b5050a04f027ca8db29345fe7e68e7f4": {
+    "uni_name_cn": "山西大同大学",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 4008,
+    "ts": "2026-12-26T00:47:18.546664+00:00"
+  },
+  "dc72e03fefd0b6a48eb57effc8691d1cb69fc00c48b6b163ec784b524d76d21e": {
+    "uni_name_cn": "深圳技术大学",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 3283,
+    "ts": "2026-12-26T00:48:23.377168+00:00"
+  },
+  "2e74e67a772a274eb4ff6c9081156ce9e54ad8384220f7755dd1ac71e6437468": {
+    "uni_name_cn": "贵州医科大学",
+    "status": "RAPIDOCR_ERR",
+    "md_chars": 0,
+    "ts": "2026-12-26T00:57:18.942791+00:00"
+  },
+  "88771c1c4d690d5be6239b45aa446530a38f41de1b64a8239f170d9b8607e95d": {
+    "uni_name_cn": "赣南医科大学",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 2142,
+    "ts": "2026-12-26T00:48:45.561105+00:00"
+  },
+  "23988711b075bdddd66274635affb542f07abdc65b7368d074ec6e02370fe196": {
+    "uni_name_cn": "长春工业大学",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 2350,
+    "ts": "2026-12-26T00:49:01.122497+00:00"
+  },
+  "c3f43d1a4c405aac7063298701160939a72166f6b52ffbfb212b77accb09cf0e": {
+    "uni_name_cn": "南通师范高等专科学校",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 536,
+    "ts": "2026-12-26T00:49:05.813788+00:00"
+  },
+  "f4397fb82187cbdccc89be72a800ee6dbd04ce72ea6f87c47cad0665fef84b5f": {
+    "uni_name_cn": "广东梅州职业技术学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 638,
+    "ts": "2026-12-26T00:49:14.132782+00:00"
+  },
+  "c267791c3cda5d57dfaf6bac3b2e27efd98761cdb46ad595510f24b005a085b8": {
+    "uni_name_cn": "漯河职业技术学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 5223,
+    "ts": "2026-12-26T00:50:07.152553+00:00"
+  },
+  "68fec0fb84acc40631fc74fb9b07f63fc250dafc12b74399d5e01b67e5b414c8": {
+    "uni_name_cn": "辽宁科技学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 14913,
+    "ts": "2026-12-26T00:52:06.408746+00:00"
+  },
+  "039ae54649d7b84f17ec9f2f9b11554c7988338749052f801243d643c9c49f1c": {
+    "uni_name_cn": "四川音乐学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 2338,
+    "ts": "2026-12-26T00:52:47.713878+00:00"
+  },
+  "d213e6b582b04d25c44b165f371f384403837d46fe501662861fed20448c6cb9": {
+    "uni_name_cn": "厦门大学嘉庚学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 13175,
+    "ts": "2026-12-26T00:54:33.285340+00:00"
+  },
+  "7c8e1927a9b28c1fc59ed9ae1fd21565d8ce07717bb834012be9a78bb0e0363d": {
+    "uni_name_cn": "大连东软信息学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 577,
+    "ts": "2026-12-26T00:54:39.867990+00:00"
+  },
+  "2599d95fcbee723f83bcdc78eb4a5c0206c1d58987331e8b8a98dcbd5fa543b0": {
+    "uni_name_cn": "三亚中瑞酒店管理职业学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 2388,
+    "ts": "2026-12-26T00:55:00.692223+00:00"
+  },
+  "a8e55f8df9d4274b27e21d2bca95ba2591619289117b64d755fadcad438958c3": {
+    "uni_name_cn": "海南职业技术学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 1613,
+    "ts": "2026-12-26T00:55:19.056732+00:00"
+  },
+  "e2ebee6584d9fc43c1f7a9eb75ca20928e926324795c496e4cbb2d783724e813": {
+    "uni_name_cn": "辽宁石化职业技术学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 1361,
+    "ts": "2026-12-26T00:55:33.067021+00:00"
+  },
+  "c9b2eb5271c91879c8518424ff0873be2af0d4a1aaf75934457a576c666782f3": {
+    "uni_name_cn": "重庆三峡职业学院",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 9927,
+    "ts": "2026-12-26T00:57:18.955127+00:00"
+  },
+  "fe8b256c5c4bb4318afa377a24db437959c5b42d582978e878aa2c056f70476c": {
+    "uni_name_cn": "南京农业大学",
+    "status": "OCR_OK_NO_METRICS",
+    "md_chars": 7551,
+    "ts": "2026-12-26T00:59:07.120542+00:00"
+  }
+}

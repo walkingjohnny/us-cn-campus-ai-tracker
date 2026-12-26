@@ -1,0 +1,14 @@
+[
+  {"uni_name_cn": "上海交通大学", "province": "上海", "uni_tier": "985_A", "urls": ["https://gk.sjtu.edu.cn/phone/list/gxbysjyzlndbg"]},
+  {"uni_name_cn": "东南大学", "province": "江苏", "uni_tier": "985_A", "urls": ["https://xxgk.seu.edu.cn/gxbysjyzlndbg/list.htm", "https://xxgk.seu.edu.cn/bysjyzlbg/list.htm"]},
+  {"uni_name_cn": "中国人民大学", "province": "北京", "uni_tier": "985_A", "urls": ["https://xxgk.ruc.edu.cn/gksx/jxzl/gxbysjyzlndbg/index.htm"]},
+  {"uni_name_cn": "北京邮电大学", "province": "北京", "uni_tier": "211", "urls": ["https://xxgk.bupt.edu.cn/xxgksxqd1/jxzlxx/gxbysjyzlndbg.htm", "https://xxgk.bupt.edu.cn/xxgksxqd1/jxzlxx/bysdgm_jg_jyl_jylx.htm", "https://xxgk.bupt.edu.cn/info/1043/4422.htm"]},
+  {"uni_name_cn": "河海大学", "province": "江苏", "uni_tier": "211", "urls": ["https://xxgk.hhu.edu.cn/9476/listm.htm"]},
+  {"uni_name_cn": "北京外国语大学", "province": "北京", "uni_tier": "211", "urls": ["https://xxgk.bfsu.edu.cn/xxgkml/jxzlxx/gxbysjyzlndbg.htm"]},
+  {"uni_name_cn": "北京工业大学", "province": "北京", "uni_tier": "211", "urls": ["https://www.bjut.edu.cn/info/1352/8199.htm"]},
+  {"uni_name_cn": "上海财经大学", "province": "上海", "uni_tier": "211", "urls": ["https://gongkai.sufe.edu.cn/jyzlndbg/list.htm"]},
+  {"uni_name_cn": "南京理工大学", "province": "江苏", "uni_tier": "211", "urls": ["https://xxgk.njust.edu.cn/14483/list.htm"]},
+  {"uni_name_cn": "内蒙古大学", "province": "内蒙古", "uni_tier": "211", "urls": ["https://xxgk.imu.edu.cn/xxgklm/jxzl/jyzlndbg.htm"]},
+  {"uni_name_cn": "中国农业大学", "province": "北京", "uni_tier": "985_A", "urls": ["https://xxgk.cau.edu.cn/col/col25327/index.html"]},
+  {"uni_name_cn": "西北农林科技大学", "province": "陕西", "uni_tier": "985_B", "urls": ["https://xxgk.nwsuaf.edu.cn/xxgkml2015/jxzlxx2015/jyzd2015/index.htm"]}
+]
