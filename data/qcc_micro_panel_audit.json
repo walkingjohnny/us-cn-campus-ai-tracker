@@ -1,0 +1,88 @@
+{
+  "total_corporate_roster": 5417,
+  "queried_firms_in_roster": 1230,
+  "cached_raw_files": 1234,
+  "matched_firms": 1180,
+  "match_rate_pct": 95.93,
+  "matched_campus_postings": 6797,
+  "matched_campus_postings_pct": 54.81,
+  "matched_campus_headcount": 119824,
+  "matched_campus_headcount_pct": 59.87,
+  "total_insured_headcount": 10088754,
+  "qcc_individual_social_postings": 22199,
+  "qcc_latest_posting_date": "2026-12-26",
+  "tier_coverage": {
+    "Tier1_GenAI_and_Top200": {
+      "total_firms": 558,
+      "queried_firms": 558,
+      "matched_firms": 538,
+      "completion_pct": 100.0
+    },
+    "Tier2_Top1000_Core": {
+      "total_firms": 672,
+      "queried_firms": 672,
+      "matched_firms": 642,
+      "completion_pct": 100.0
+    },
+    "Tier3_Full_Universe": {
+      "total_firms": 4187,
+      "queried_firms": 0,
+      "matched_firms": 0,
+      "completion_pct": 0.0
+    }
+  },
+  "ownership_distribution": {
+    "PRIVATE": 650,
+    "LISTED_CORP": 237,
+    "LOCAL_SOE": 139,
+    "CENTRAL_SOE": 109,
+    "FOREIGN_JV": 45
+  },
+  "cleaning_audit": {
+    "rpo_firms": 17,
+    "rpo_postings": 128,
+    "rpo_headcount": 9245,
+    "micro_le5_firms": 127,
+    "micro_le5_postings": 654,
+    "micro_le5_headcount": 10701
+  },
+  "social_vs_campus_wedge": {
+    "firms_with_qcc_postings": 918,
+    "mean_exp_required_share": 0.6453,
+    "mean_senior_3yr_plus_share": 0.5511,
+    "median_campus_to_social_pay_ratio": 0.64,
+    "implied_social_wage_premium_x": 1.56
+  },
+  "within_firm_fe_direct_all": {
+    "ln_headcount_on_eloundou_beta": {
+      "n_obs": 6547,
+      "n_firms": 1041,
+      "beta": -0.7577,
+      "se_cluster": 0.1592,
+      "t_stat": -4.76
+    },
+    "ln_pay_on_eloundou_beta": {
+      "n_obs": 5806,
+      "n_firms": 951,
+      "beta": 0.0228,
+      "se_cluster": 0.0543,
+      "t_stat": 0.42
+    }
+  },
+  "within_firm_fe_direct_excl_micro": {
+    "ln_headcount_on_eloundou_beta": {
+      "n_obs": 5911,
+      "n_firms": 932,
+      "beta": -0.853,
+      "se_cluster": 0.1579,
+      "t_stat": -5.4
+    },
+    "ln_pay_on_eloundou_beta": {
+      "n_obs": 5211,
+      "n_firms": 849,
+      "beta": 0.0181,
+      "se_cluster": 0.0572,
+      "t_stat": 0.32
+    }
+  }
+}
