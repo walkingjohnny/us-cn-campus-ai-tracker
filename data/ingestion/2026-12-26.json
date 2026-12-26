@@ -1,15 +1,15 @@
 {
   "receipt_date": "2026-12-26",
   "schema_version": "us-cn-campus-ai-tracker-v1",
-  "payload_sha256": "3a554d39177758e39559353c934c71794fa8e6d7edd400d38dbb4094f5665389",
+  "payload_sha256": "d1083f8691795cd9edc2d617844c3c156f7d496decc2f0a4004fbf39ace805a4",
   "payload": {
     "date": "2026-12-26",
-    "generated_at_bj": "2026-12-26T09:03:13+08:00",
+    "generated_at_bj": "2026-12-26T10:50:33+08:00",
     "schema_version": "us-cn-campus-ai-tracker-v1",
     "method": "stratified-public-api-plus-github-firstparty-v1",
-    "crawl_mode": "MOE 24365 Live Stratified Crawl (fast, 2,433 deduplicated postings)",
-    "cn_24365_postings": 2433,
-    "cn_24365_headcount": 31936,
+    "crawl_mode": "MOE 24365 Live Stratified Crawl (fast, 2,432 deduplicated postings)",
+    "cn_24365_postings": 2432,
+    "cn_24365_headcount": 31934,
     "cn_24365_soe_postings": 293,
     "cn_24365_digital97_postings": 241,
     "cn_24365_genai_postings": 23,
@@ -21,7 +21,7 @@
     "us_indeed_q1_low_ai": 128.22,
     "us_indeed_ai_share_pct": 8.076,
     "source_hashes": {
-      "cn_24365_source_sha256": "ac789449dd69f40b70b983a4c56dc0c515b1f8fd19970133493d7b6cdd320ee5",
+      "cn_24365_source_sha256": "05f64c0ebc188e7a4397b4e6654157f35e99ceb9e42631d6fe99034c6d75a4c6",
       "indeed_us_aggregate_sha256": "ead8d15efb4aed2e775d2e53114a3a9ac5b809c3711dbc08e2ea92947bf6fc0b",
       "indeed_us_sector_sha256": "c9dc8435caceae4b70e9348baa59ab80be4f5c15870f0518dd76ff4119ef8b95",
       "indeed_ai_share_sha256": "36b74436d77e8efbc4c86707c8834a295d3156bc4b93ce41ad33449d584194bc"
@@ -29,9 +29,9 @@
     "moe_live_probe": {
       "status": "LIVE_OK",
       "endpoint": "https://www.ncss.cn/student/jobs/jobslist/ajax/",
-      "latency_ms": 1321,
+      "latency_ms": 1443,
       "sample_count": 10,
-      "latest_observed_posting_ts": "2026-12-26 07:00:00+08:00",
+      "latest_observed_posting_ts": "2026-12-26 10:00:00+08:00",
       "sample_title": "中央纪委国家监委机关直属单位2027年度公开招聘工作人员公告"
     },
     "compliance": {
