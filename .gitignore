@@ -10,6 +10,7 @@ data/ncss_discovered_wechat_queue.json
 *.tmp
 data/tech_net_cn/shards/
 data/tech_net_cn/yearly/
+data/tech_net_cn/state/mineru_refined_results.jsonl
 
 # Python & OS
 __pycache__/
