@@ -1,0 +1,154 @@
+{
+  "total_indexed_rows": 15986,
+  "total_ok_pdfs": 15638,
+  "school_ok_pdfs": 15242,
+  "provincial_ok_pdfs": 396,
+  "unique_schools_with_pdf": 1699,
+  "total_pdf_gb": 63.6,
+  "non_null_metrics_school": {
+    "total_graduates": 11001,
+    "full_time_students": 4097,
+    "dest_rate": 13394,
+    "home_prov_emp_rate": 1421,
+    "major_match_rate": 8166,
+    "monthly_income_rmb": 9404,
+    "employer_satisfaction": 1124,
+    "further_study_rate": 1757,
+    "soe_emp_rate": 759,
+    "it_tech_ind_rate": 230
+  },
+  "extraction_modes_ok": {
+    "pdftotext": 15446,
+    "scanned_deferred": 120,
+    "rapidocr_front_back": 59,
+    "rapidocr_6p": 13
+  },
+  "status_breakdown": {
+    "ok": 15638,
+    "pdf_download_fail_200": 159,
+    "soft_404_html": 92,
+    "no_pdf_link": 76,
+    "doc_only": 9,
+    "pdf_download_fail_err": 6,
+    "art_fetch_failed": 6
+  },
+  "by_year": {
+    "2011": {
+      "total_rows": 268,
+      "ok_pdfs": 20,
+      "school_ok": 0,
+      "dest_rate_parsed": 13,
+      "graduates_parsed": 3,
+      "income_parsed": 0,
+      "pdf_gb": 0.01
+    },
+    "2012": {
+      "total_rows": 617,
+      "ok_pdfs": 615,
+      "school_ok": 585,
+      "dest_rate_parsed": 494,
+      "graduates_parsed": 271,
+      "income_parsed": 102,
+      "pdf_gb": 1.04
+    },
+    "2013": {
+      "total_rows": 1178,
+      "ok_pdfs": 1105,
+      "school_ok": 1074,
+      "dest_rate_parsed": 985,
+      "graduates_parsed": 543,
+      "income_parsed": 789,
+      "pdf_gb": 3.2
+    },
+    "2014": {
+      "total_rows": 1304,
+      "ok_pdfs": 1300,
+      "school_ok": 1270,
+      "dest_rate_parsed": 1137,
+      "graduates_parsed": 817,
+      "income_parsed": 807,
+      "pdf_gb": 3.46
+    },
+    "2015": {
+      "total_rows": 1309,
+      "ok_pdfs": 1307,
+      "school_ok": 1276,
+      "dest_rate_parsed": 1069,
+      "graduates_parsed": 885,
+      "income_parsed": 801,
+      "pdf_gb": 3.49
+    },
+    "2016": {
+      "total_rows": 1330,
+      "ok_pdfs": 1327,
+      "school_ok": 1295,
+      "dest_rate_parsed": 1222,
+      "graduates_parsed": 1049,
+      "income_parsed": 987,
+      "pdf_gb": 2.49
+    },
+    "2017": {
+      "total_rows": 1368,
+      "ok_pdfs": 1367,
+      "school_ok": 1335,
+      "dest_rate_parsed": 1201,
+      "graduates_parsed": 1032,
+      "income_parsed": 1027,
+      "pdf_gb": 3.7
+    },
+    "2018": {
+      "total_rows": 1382,
+      "ok_pdfs": 1373,
+      "school_ok": 1342,
+      "dest_rate_parsed": 1195,
+      "graduates_parsed": 1026,
+      "income_parsed": 1035,
+      "pdf_gb": 4.26
+    },
+    "2019": {
+      "total_rows": 1402,
+      "ok_pdfs": 1402,
+      "school_ok": 1370,
+      "dest_rate_parsed": 1317,
+      "graduates_parsed": 1187,
+      "income_parsed": 1196,
+      "pdf_gb": 4.16
+    },
+    "2020": {
+      "total_rows": 1419,
+      "ok_pdfs": 1419,
+      "school_ok": 1387,
+      "dest_rate_parsed": 1240,
+      "graduates_parsed": 948,
+      "income_parsed": 564,
+      "pdf_gb": 6.14
+    },
+    "2021": {
+      "total_rows": 1470,
+      "ok_pdfs": 1465,
+      "school_ok": 1433,
+      "dest_rate_parsed": 1353,
+      "graduates_parsed": 1222,
+      "income_parsed": 1135,
+      "pdf_gb": 7.28
+    },
+    "2022": {
+      "total_rows": 1457,
+      "ok_pdfs": 1457,
+      "school_ok": 1425,
+      "dest_rate_parsed": 1227,
+      "graduates_parsed": 1067,
+      "income_parsed": 665,
+      "pdf_gb": 10.79
+    },
+    "2023": {
+      "total_rows": 1482,
+      "ok_pdfs": 1481,
+      "school_ok": 1450,
+      "dest_rate_parsed": 1286,
+      "graduates_parsed": 1092,
+      "income_parsed": 533,
+      "pdf_gb": 13.6
+    }
+  }
+}

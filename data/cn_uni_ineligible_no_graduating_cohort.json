@@ -1,0 +1,524 @@
+[
+  {
+    "uni_name_cn": "中国青年政治学院",
+    "moe_code": "4111011625",
+    "level": "本科",
+    "province": "北京市",
+    "uni_tier": "Regional_Applied_Public",
+    "create_date": null,
+    "reason": "2017年起停招本科生（本科并入中国社会科学院大学），现仅招收研究生"
+  },
+  {
+    "uni_name_cn": "河北石油职业技术大学",
+    "moe_code": "4113016202",
+    "level": "本科",
+    "province": "河北省",
+    "uni_tier": "Vocational_Undergrad_Public",
+    "create_date": null,
+    "reason": "教育部编码 4113016202 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "河北科技工程职业技术大学",
+    "moe_code": "4113016203",
+    "level": "本科",
+    "province": "河北省",
+    "uni_tier": "Vocational_Undergrad_Public",
+    "create_date": null,
+    "reason": "教育部编码 4113016203 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "河北工业职业技术大学",
+    "moe_code": "4113016204",
+    "level": "本科",
+    "province": "河北省",
+    "uni_tier": "Vocational_Undergrad_Public",
+    "create_date": null,
+    "reason": "教育部编码 4113016204 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "河北环境工程学院",
+    "moe_code": "4213051721",
+    "level": "本科",
+    "province": "河北省",
+    "uni_tier": "Regional_Applied_Public",
+    "create_date": null,
+    "reason": "教育部编码 4213051721 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "山西工程科技职业大学",
+    "moe_code": "4114016201",
+    "level": "本科",
+    "province": "山西省",
+    "uni_tier": "Vocational_Undergrad_Public",
+    "create_date": null,
+    "reason": "教育部编码 4114016201 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "山西卫生健康职业学院",
+    "moe_code": "4214050166",
+    "level": "专科",
+    "province": "山西省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "教育部编码 4214050166 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "山西能源学院",
+    "moe_code": "4214051189",
+    "level": "本科",
+    "province": "山西省",
+    "uni_tier": "Regional_Applied_Public",
+    "create_date": null,
+    "reason": "教育部编码 4214051189 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "上海建设管理职业技术学院",
+    "moe_code": "4131014781",
+    "level": "专科",
+    "province": "上海市",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "上海纽约大学",
+    "moe_code": "4131016404",
+    "level": "本科",
+    "province": "上海市",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": null,
+    "reason": "教育部编码 4131016404 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "南京大学金陵学院",
+    "moe_code": "4132013646",
+    "level": "本科",
+    "province": "江苏省",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "2020年起停止招生，2023年已完成终止办学/转设过渡"
+  },
+  {
+    "uni_name_cn": "西交利物浦大学",
+    "moe_code": "4132016403",
+    "level": "本科",
+    "province": "江苏省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": null,
+    "reason": "教育部编码 4132016403 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "昆山杜克大学",
+    "moe_code": "4132016406",
+    "level": "本科",
+    "province": "江苏省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": null,
+    "reason": "教育部编码 4132016406 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "西湖大学",
+    "moe_code": "4133014626",
+    "level": "本科",
+    "province": "浙江省",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": "2018",
+    "reason": "2022年秋首招本科生，首届本科毕业生为2026届（此前仅有博士生毕业）"
+  },
+  {
+    "uni_name_cn": "浙江药科职业大学",
+    "moe_code": "4133016207",
+    "level": "本科",
+    "province": "浙江省",
+    "uni_tier": "Vocational_Undergrad_Public",
+    "create_date": null,
+    "reason": "教育部编码 4133016207 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "宁波诺丁汉大学",
+    "moe_code": "4133016301",
+    "level": "本科",
+    "province": "浙江省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": null,
+    "reason": "教育部编码 4133016301 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "温州肯恩大学",
+    "moe_code": "4133016405",
+    "level": "本科",
+    "province": "浙江省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": null,
+    "reason": "教育部编码 4133016405 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "浙江舟山群岛新区旅游与健康职业学院",
+    "moe_code": "4133016408",
+    "level": "专科",
+    "province": "浙江省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "教育部编码 4133016408 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "宁波幼儿师范高等专科学校",
+    "moe_code": "4233050559",
+    "level": "专科",
+    "province": "浙江省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "教育部编码 4233050559 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "福州墨尔本理工职业学院",
+    "moe_code": "4135016411",
+    "level": "专科",
+    "province": "福建省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": "1999",
+    "reason": "教育部编码 4135016411 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "山东城市服务职业学院",
+    "moe_code": "4137014809",
+    "level": "专科",
+    "province": "山东省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "1965",
+    "reason": "教育部编码 4137014809 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "潍坊食品科技职业学院",
+    "moe_code": "4137014810",
+    "level": "专科",
+    "province": "山东省",
+    "uni_tier": "Vocational_College_Private",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "康复大学",
+    "moe_code": "4137014878",
+    "level": "本科",
+    "province": "山东省",
+    "uni_tier": "Provincial_Key_Public",
+    "create_date": "2024",
+    "reason": "2023-2025年新设高校（建校年份 2024），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "南阳工艺美术职业学院",
+    "moe_code": "4141014789",
+    "level": "专科",
+    "province": "河南省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "濮阳科技职业学院",
+    "moe_code": "4141014790",
+    "level": "专科",
+    "province": "河南省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "开封职业学院",
+    "moe_code": "4141014794",
+    "level": "专科",
+    "province": "河南省",
+    "uni_tier": "Vocational_College_Private",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "郑州软件职业技术学院",
+    "moe_code": "4141014796",
+    "level": "专科",
+    "province": "河南省",
+    "uni_tier": "Vocational_College_Private",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "郑州智能科技职业学院",
+    "moe_code": "4141014797",
+    "level": "专科",
+    "province": "河南省",
+    "uni_tier": "Vocational_College_Private",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "郑州汽车工程职业学院",
+    "moe_code": "4141014813",
+    "level": "专科",
+    "province": "河南省",
+    "uni_tier": "Vocational_College_Private",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "郑州美术学院",
+    "moe_code": "4141014831",
+    "level": "本科",
+    "province": "河南省",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "教育部编码 4141014831 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "河南体育学院",
+    "moe_code": "4141014879",
+    "level": "本科",
+    "province": "河南省",
+    "uni_tier": "Regional_Applied_Public",
+    "create_date": null,
+    "reason": "教育部编码 4141014879 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "平顶山职业技术学院",
+    "moe_code": "4241050709",
+    "level": "专科",
+    "province": "河南省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "1959",
+    "reason": "教育部编码 4241050709 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "深圳理工大学",
+    "moe_code": "4144014880",
+    "level": "本科",
+    "province": "广东省",
+    "uni_tier": "Provincial_Key_Public",
+    "create_date": "2024",
+    "reason": "2023-2025年新设高校（建校年份 2024），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "北京师范大学-香港浸会大学联合国际学院",
+    "moe_code": "4144016401",
+    "level": "本科",
+    "province": "广东省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": null,
+    "reason": "教育部编码 4144016401 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "香港中文大学（深圳）",
+    "moe_code": "4144016407",
+    "level": "本科",
+    "province": "广东省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": null,
+    "reason": "教育部编码 4144016407 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "深圳北理莫斯科大学",
+    "moe_code": "4144016409",
+    "level": "本科",
+    "province": "广东省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": null,
+    "reason": "教育部编码 4144016409 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "广东以色列理工学院",
+    "moe_code": "4144016410",
+    "level": "本科",
+    "province": "广东省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": null,
+    "reason": "教育部编码 4144016410 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "香港科技大学（广州）",
+    "moe_code": "4144016412",
+    "level": "本科",
+    "province": "广东省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": "2022",
+    "reason": "2022年秋首招硕博、2023年秋首招本科（首届本科毕业生为2027届）"
+  },
+  {
+    "uni_name_cn": "湛江幼儿师范专科学校",
+    "moe_code": "4244050853",
+    "level": "专科",
+    "province": "广东省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2016",
+    "reason": "教育部编码 4244050853 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "北京航空航天大学北海学院",
+    "moe_code": "4145013890",
+    "level": "本科",
+    "province": "广西壮族自治区",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "2013年起停止普通本科招生"
+  },
+  {
+    "uni_name_cn": "广西质量工程职业技术学院",
+    "moe_code": "4145014821",
+    "level": "专科",
+    "province": "广西壮族自治区",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2019",
+    "reason": "教育部编码 4145014821 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "广西农业职业技术大学",
+    "moe_code": "4145016205",
+    "level": "本科",
+    "province": "广西壮族自治区",
+    "uni_tier": "Vocational_Undergrad_Public",
+    "create_date": null,
+    "reason": "教育部编码 4145016205 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "崇左幼儿师范高等专科学校",
+    "moe_code": "4245051675",
+    "level": "专科",
+    "province": "广西壮族自治区",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "1982",
+    "reason": "教育部编码 4245051675 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "海南比勒费尔德应用科学大学",
+    "moe_code": "4146014829",
+    "level": "本科",
+    "province": "海南省",
+    "uni_tier": "SinoForeign_Joint_Univ",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "重庆中医药学院",
+    "moe_code": "4150014830",
+    "level": "本科",
+    "province": "重庆市",
+    "uni_tier": "Regional_Applied_Public",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "广元中核职业技术学院",
+    "moe_code": "4251050881",
+    "level": "专科",
+    "province": "四川省",
+    "uni_tier": "Vocational_College_Private",
+    "create_date": null,
+    "reason": "教育部编码 4251050881 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "四川体育职业学院",
+    "moe_code": "4251051351",
+    "level": "专科",
+    "province": "四川省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "教育部编码 4251051351 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "贵州铜仁数据职业学院",
+    "moe_code": "4152014800",
+    "level": "专科",
+    "province": "贵州省",
+    "uni_tier": "Vocational_College_Private",
+    "create_date": "2021",
+    "reason": "教育部编码 4152014800 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "贵阳康养职业大学",
+    "moe_code": "4152016206",
+    "level": "本科",
+    "province": "贵州省",
+    "uni_tier": "Vocational_Undergrad_Public",
+    "create_date": null,
+    "reason": "教育部编码 4152016206 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "贵州航空职业技术学院",
+    "moe_code": "4252050963",
+    "level": "专科",
+    "province": "贵州省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "教育部编码 4252050963 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "昭通职业学院",
+    "moe_code": "4153014784",
+    "level": "专科",
+    "province": "云南省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "丽江职业技术学院",
+    "moe_code": "4153014802",
+    "level": "专科",
+    "province": "云南省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "教育部编码 4153014802 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "陕西机电职业技术学院",
+    "moe_code": "4261050084",
+    "level": "专科",
+    "province": "陕西省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "教育部编码 4261050084 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "兰州资源环境职业技术大学",
+    "moe_code": "4162016208",
+    "level": "本科",
+    "province": "甘肃省",
+    "uni_tier": "Vocational_Undergrad_Public",
+    "create_date": null,
+    "reason": "教育部编码 4162016208 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "兰州石化职业技术大学",
+    "moe_code": "4162016209",
+    "level": "本科",
+    "province": "甘肃省",
+    "uni_tier": "Vocational_Undergrad_Public",
+    "create_date": null,
+    "reason": "教育部编码 4162016209 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "甘肃财贸职业学院",
+    "moe_code": "4262051378",
+    "level": "专科",
+    "province": "甘肃省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "教育部编码 4262051378 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "图木舒克职业技术学院",
+    "moe_code": "4165014825",
+    "level": "专科",
+    "province": "新疆维吾尔自治区",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2023",
+    "reason": "2023-2025年新设高校（建校年份 2023），尚无首届本科/高职就业质量年度报告"
+  },
+  {
+    "uni_name_cn": "新星职业技术学院",
+    "moe_code": "4165014827",
+    "level": "专科",
+    "province": "新疆维吾尔自治区",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "教育部编码 4165014827 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  }
+]

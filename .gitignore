@@ -8,6 +8,8 @@ data/mineru_ocr_attempted_cache.json
 data/ncss_discovered_wechat_queue.json
 *.pdf
 *.tmp
+data/tech_net_cn/shards/
+data/tech_net_cn/yearly/
 
 # Python & OS
 __pycache__/
