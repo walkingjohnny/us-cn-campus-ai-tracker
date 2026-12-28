@@ -189,8 +189,10 @@ def main() -> int:
         td["cn_uni_major_panel_summary"] = json.loads(MAJOR_SUMMARY_JSON.read_text(encoding="utf-8"))
     g_ug_pdfs = len({p.name for p in (ROOT / "data" / "campaign_g").rglob("*.pdf") if "ug_pdfs" in p.parts}) if (ROOT / "data" / "campaign_g").exists() else 0
     g_voc_pdfs = len({p.name for p in (ROOT / "data" / "campaign_g").rglob("*.pdf") if "voc_pdfs" in p.parts}) if (ROOT / "data" / "campaign_g").exists() else 0
-    tot_voc_pdfs = 16073 + g_voc_pdfs
-    tot_ug_pdfs = 1176 + g_ug_pdfs
+    h_ug_pdfs = len({p.name for p in (ROOT / "data" / "campaign_h").rglob("*.pdf") if any("ug_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_h").exists() else 0
+    h_voc_pdfs = len({p.name for p in (ROOT / "data" / "campaign_h").rglob("*.pdf") if any("voc_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_h").exists() else 0
+    tot_voc_pdfs = 16073 + g_voc_pdfs + h_voc_pdfs
+    tot_ug_pdfs = 1176 + g_ug_pdfs + h_ug_pdfs
     if isinstance(td.get("meta"), dict):
         td["meta"]["compliance_statement"] = (
             f"100% 一手官方与公开合规接口（教育部24365国家大学生就业服务平台公开接口 + Indeed Hiring Lab官方GitHub日度库 + "
