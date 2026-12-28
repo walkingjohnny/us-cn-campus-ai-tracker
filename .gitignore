@@ -23,6 +23,9 @@ data/vocational_2024_2025/gdrive_zips/
 data/vocational_2024_2025/state/
 data/eol_emp_reports/
 data/campaign_e_pdfs/
+data/undergrad_quality/campaign_f/
+data/vocational_2024_2025/campaign_f_deep/
+data/campaign_f_gdrive_zips/
 
 # Python & OS
 __pycache__/

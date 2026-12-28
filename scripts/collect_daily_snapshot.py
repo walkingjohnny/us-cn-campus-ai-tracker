@@ -794,7 +794,7 @@ def main() -> int:
             "last_updated_bj": generated_at,
             "report_date": report_date,
             "latest_receipt_sha256": payload_hash,
-            "compliance_statement": f"100% 一手官方与公开合规接口（教育部24365国家大学生就业服务平台公开接口 + Indeed Hiring Lab官方GitHub日度库 + 全国{len({r.get('uni_name_cn') for r in cn_uni_panel if r.get('uni_name_cn')})}所分层高校共{len(cn_uni_panel)}份就业与教学质量报告含高职2011-2025原件16,011份与本科2018-2025原件927份 + 企查查官方MCP 1,230家核心企业工商与社招核验），零登录绕过、零验证码破解、零加密逆向。",
+            "compliance_statement": f"100% 一手官方与公开合规接口（教育部24365国家大学生就业服务平台公开接口 + Indeed Hiring Lab官方GitHub日度库 + 全国{len({r.get('uni_name_cn') for r in cn_uni_panel if r.get('uni_name_cn')})}所分层高校共{len(cn_uni_panel)}份就业与教学质量报告含高职2011-2025原件16,073份与本科2018-2026原件1,176份 + 389校43,897行分专业微观面板 + 企查查官方MCP 1,230家核心企业工商与社招核验），零登录绕过、零验证码破解、零加密逆向。",
             "moe_live_probe": moe_probe,
         },
         "daily_ledger": ledger,

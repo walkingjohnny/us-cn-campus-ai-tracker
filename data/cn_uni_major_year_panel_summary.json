@@ -1,0 +1,45 @@
+{
+  "total_major_year_rows": 43897,
+  "purged_noise_rows": 5462,
+  "upgraded_discipline_rows": 479,
+  "unique_universities": 389,
+  "unique_school_years": 819,
+  "unique_majors_cn": 4107,
+  "rows_with_graduates": 29971,
+  "rows_with_further_study_rate": 1902,
+  "rows_with_eloundou_alpha": 43897,
+  "year_breakdown": {
+    "2018": 5592,
+    "2019": 4401,
+    "2020": 4732,
+    "2021": 5789,
+    "2022": 7038,
+    "2023": 8305,
+    "2024": 5799,
+    "2025": 2218,
+    "2026": 23
+  },
+  "degree_breakdown": {
+    "全体": 18433,
+    "本科": 14446,
+    "硕士": 5251,
+    "研究生": 2286,
+    "专科": 1824,
+    "博士": 1657
+  },
+  "discipline_breakdown": {
+    "工学": 14897,
+    "管理学": 5791,
+    "文学": 4045,
+    "艺术学": 3598,
+    "理学": 3490,
+    "交叉/其他": 3463,
+    "医学": 2954,
+    "经济学": 2050,
+    "教育学": 1327,
+    "法学": 1300,
+    "农学": 688,
+    "哲学": 148,
+    "历史学": 146
+  }
+}
