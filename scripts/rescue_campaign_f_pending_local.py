@@ -113,6 +113,9 @@ def _clean_pdf_text(raw: str) -> str:
     """Remove standalone page numbers / running headers and collapse CJK line-wraps."""
     if not raw:
         return ""
+    if "<table" in raw or "<td" in raw:
+        raw = re.sub(r"</tr\s*>", "\n", raw, flags=re.I)
+        raw = re.sub(r"<[^>]+>", " ", raw)
     raw = raw.replace("％", "%").replace("℅", "%").replace("：", ":").replace("，", ",").replace("（", "(").replace("）", ")")
     lines = []
     for ln in raw.splitlines():
