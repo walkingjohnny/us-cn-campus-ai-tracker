@@ -26,8 +26,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "黑龙江",
     "cohort_year": 2019,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 582,
+    "dest_rate": 0.9021,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -39,7 +39,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/hlj/hlj%20(39).pdf",
     "sha256": "2c740d8581a55c124432735838ea23b37a43643569f620ad7b5551fb4a9f7b53",
     "local_archive": "gdrive:1UhKjEB9LRiLdAG9TXqPVI3158-cZouyB/2019_黑龙江省_七台河职业学院_12753_2c740d85.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "major_match_rate": 0.574
   },
   {
@@ -4013,7 +4013,7 @@
     "province": "上海",
     "cohort_year": 2019,
     "total_graduates": 1779,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -4025,7 +4025,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/shanghai/shanghai%20(8).pdf",
     "sha256": "21356c0ebb4a3467260c75d393b1650c5c35781152738b168306c5b3aa5b459e",
     "local_archive": "gdrive:1n3VEgRWBFCz-F6eYYgko6MudgnwM3oGY/2019_上海市_上海工商职业技术学院_13319_21356c0e.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col",
     "monthly_income_rmb": 4427.7,
     "major_match_rate": 0.8699
   },
@@ -8447,7 +8447,7 @@
     "province": "上海",
     "cohort_year": 2019,
     "total_graduates": 1298,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -8459,7 +8459,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/shanghai/shanghai%20(1).pdf",
     "sha256": "24afcf1e47e21573172e6f8783fe57614d997fc2bbf15b8050b98d5fdcfd125e",
     "local_archive": "gdrive:1n3VEgRWBFCz-F6eYYgko6MudgnwM3oGY/2019_上海市_上海邦德职业技术学院_13312_24afcf1e.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 3248.3,
     "major_match_rate": 0.6286,
     "full_time_students": 3471
@@ -9930,21 +9930,63 @@
     "uni_name_cn": "东华理工大学",
     "uni_tier": "Provincial_Key_Public",
     "province": "江西",
+    "cohort_year": 2019,
+    "source_url": "https://www.ecut.edu.cn/_upload/article/files/8f/b6/6d9b05c44c3997a92a096b6cb4e9/12e6d85c-741a-4c40-bf98-88fb3fadd7b0.pdf",
+    "sha256": "15110d6061696a7a869069116997641d5a412de98d998bfafc7eded371b9bc48",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/东华理工大学_2019_15110d60.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "direct_emp_rate": 0.6856,
+    "it_tech_ind_rate": 0.1868,
+    "total_graduates": 4555,
+    "dest_rate": 0.8979,
+    "ba_further_study_rate": 0.1917,
+    "grad_rate": 0.9701,
+    "degree_rate": 0.9905,
+    "ai_major_mentioned": false,
+    "further_study_rate": 0.1917
+  },
+  {
+    "uni_name_cn": "东华理工大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "江西",
+    "cohort_year": 2020,
+    "source_url": "https://www.ecut.edu.cn/_upload/article/files/1e/e5/e80ab66d45fa9e9d98f5a684ff69/cc60b4ef-6dcd-473d-ab8c-e0f7c0b2e1e2.pdf",
+    "sha256": "b57d1abf01c635f3447bdc5288f9e850e48f99acd610aef0a7f891933f056100",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/东华理工大学_2020_b57d1abf.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "total_graduates": 4858,
+    "ba_further_study_rate": 0.2099,
+    "abroad_rate": 0.0137,
+    "employer_satisfaction": 0.9806,
+    "grad_rate": 0.978,
+    "degree_rate": 0.9481,
+    "ai_major_mentioned": true,
+    "dest_rate": 0.8148,
+    "further_study_rate": 0.2099
+  },
+  {
+    "uni_name_cn": "东华理工大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "江西",
     "cohort_year": 2021,
-    "total_graduates": 4721,
-    "dest_rate": null,
-    "further_study_rate": null,
-    "ba_further_study_rate": null,
+    "total_graduates": 4785,
+    "dest_rate": 0.9323,
+    "further_study_rate": 0.2317,
+    "ba_further_study_rate": 0.2317,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
     "soe_emp_rate": 0.1122,
     "public_sector_rate": 0.4302,
     "home_prov_emp_rate": 0.3343,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/176/pc_jobdetail.json",
-    "sha256": "cc3bb6428ffc294754105e8e6d107d6cbee8fddf53e152bf7cb66d4a140eb82f",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified"
+    "source_url": "https://www.ecut.edu.cn/_upload/article/files/7a/24/5f1bf0e14714a55fb861c8fbf0d4/20e31e8e-aab8-4049-8c1d-eb3bdd3dfb2d.pdf",
+    "sha256": "f8102d132de6061af91c4a09d6c7b050f96a37f060f9e0f5b5172a5f7ed4d0b3",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/东华理工大学_2021_f8102d13.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "employer_satisfaction": 0.9682,
+    "grad_rate": 0.9885,
+    "degree_rate": 0.9653,
+    "ai_major_mentioned": true
   },
   {
     "uni_name_cn": "东华理工大学",
@@ -15913,7 +15955,7 @@
     "province": "山西",
     "cohort_year": 2020,
     "total_graduates": 3780,
-    "dest_rate": null,
+    "dest_rate": 0.92,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -15925,9 +15967,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/shanxi/shanxi%20(6).pdf",
     "sha256": "4b07aa37ec2c394eb9ebbf735c2fcb14537f2ec233fad78f09f616b21158300f",
     "local_archive": "gdrive:1r5RAVcNfbAl_JI9xaojD4uP1bVQTKcHN/2020_山西省_临汾职业技术学院_14602_4b07aa37.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2503.0,
-    "major_match_rate": 0.72
+    "major_match_rate": 0.72,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "临汾职业技术学院",
@@ -17534,7 +17577,7 @@
     "province": "四川",
     "cohort_year": 2020,
     "total_graduates": 393,
-    "dest_rate": null,
+    "dest_rate": 0.7929,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -17546,7 +17589,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/sichuan/sichuan%20(19).pdf",
     "sha256": "83ac442d2f1370cd9a9d7459ab4e79a4238e83287aedde69b2ed7746bb37e083",
     "local_archive": "gdrive:1e4THiv0FRoS2H-5h9a3Ad2jzrRng0a-f/2020_四川省_乐山职业技术学院_14725_83ac442d.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col"
   },
   {
     "uni_name_cn": "乐山职业技术学院",
@@ -19636,7 +19679,7 @@
     "province": "云南",
     "cohort_year": 2022,
     "total_graduates": 1059,
-    "dest_rate": null,
+    "dest_rate": 0.986,
     "further_study_rate": 0.1407,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -19648,10 +19691,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/yunnan/yunnan%20(21).pdf",
     "sha256": "2732838438a65068d5051e64533bedf068354a75f8714c9127c3f376b62e1f29",
     "local_archive": "gdrive:1s_cv6XDjQl6e4qaiQJwvod69EiyJ1n1p/2022_云南省_云南城市建设职业学院_17721_27328384.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2305.8,
     "major_match_rate": 0.5,
-    "employer_satisfaction": 0.925
+    "employer_satisfaction": 0.925,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "云南城市建设职业学院",
@@ -21447,7 +21492,7 @@
     "province": "云南",
     "cohort_year": 2023,
     "total_graduates": 766,
-    "dest_rate": null,
+    "dest_rate": 0.9024,
     "further_study_rate": 0.2676,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -21459,8 +21504,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/yunnan/yunnan%20(41).pdf",
     "sha256": "b1690560eacca01e190686bcefd0c332e1a8453581688a7cea02455048cee7e6",
     "local_archive": "gdrive:1_vf-H6RotsDO2gF0CMaya1ni490Uq1lO/2023_云南省_云南特殊教育职业学院_24730_b1690560.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "monthly_income_rmb": 3750.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "monthly_income_rmb": 3750.0,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "云南现代职业技术学院",
@@ -21468,7 +21515,7 @@
     "province": "云南",
     "cohort_year": 2018,
     "total_graduates": 913,
-    "dest_rate": null,
+    "dest_rate": 0.975,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -21480,7 +21527,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/yunnan/yunnan%20(41).pdf",
     "sha256": "64216609a14b037f4849ac9e30858b567376cd66056d93d682e9c7042f6b110c",
     "local_archive": "gdrive:183yVPcWHPPm30fjgNpeaOyMRDiJzw64u/2018_云南省_云南现代职业技术学院_10089_64216609.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2018,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "云南现代职业技术学院",
@@ -21488,7 +21537,7 @@
     "province": "云南",
     "cohort_year": 2021,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.924,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -21500,7 +21549,8 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/yunnan/yunnan%20(46).pdf",
     "sha256": "a15fc5d4b2dede133b5d92e83107081b9ed312d130ce4c236a6b73852280c54a",
     "local_archive": "gdrive:1uCPFFT2e-zcSF4jf0HjRd9o1t1WzHr5S/2021_云南省_云南现代职业技术学院_16315_a15fc5d4.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "云南现代职业技术学院",
@@ -23357,7 +23407,8 @@
     "ba_further_study_rate": 0.99,
     "major_added_count": 9,
     "ai_major_mentioned": true,
-    "further_study_rate": 0.99
+    "further_study_rate": 0.99,
+    "grad_rate": 0.9962
   },
   {
     "uni_name_cn": "仰恩大学",
@@ -25934,7 +25985,7 @@
     "province": "新疆",
     "cohort_year": 2022,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.889,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -25946,10 +25997,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/xinjiang/xinjiang%20(11).pdf",
     "sha256": "cdc87f62eaa07cc37e3ba92ae18039414cb93f404345447716dc34f1064ba93f",
     "local_archive": "gdrive:1A5-jy6N-QTKonD7Oo_qD-lO50q30mpF4/2022_新疆维吾尔自治区_克孜勒苏职业技术学院_17680_cdc87f62.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3000.0,
     "employer_satisfaction": 1.0,
-    "full_time_students": 3450
+    "full_time_students": 3450,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "克孜勒苏职业技术学院",
@@ -26909,7 +26962,7 @@
     "province": "甘肃",
     "cohort_year": 2021,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.7741,
     "further_study_rate": 0.579,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -26921,7 +26974,8 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/gansu/gansu%20(19).pdf",
     "sha256": "795bb80dc265904f0659bf4b3eac4f3485d63e4ded6c22980219be7d1b42b9f1",
     "local_archive": "gdrive:1dCZx2eioh9iIB0-_WUAN8MKi9_P-GPyu/2021_甘肃省_兰州外语职业学院_15146_795bb80d.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "兰州外语职业学院",
@@ -28429,7 +28483,7 @@
     "province": "内蒙古",
     "cohort_year": 2020,
     "total_graduates": 388,
-    "dest_rate": null,
+    "dest_rate": 0.84,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -28441,9 +28495,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/nmg/nmg%20(32).pdf",
     "sha256": "3b5e7f0444d864b28baab6a30db2777835a6b85d0038a1c8ed2aa6513f2f02a7",
     "local_archive": "gdrive:1RocjcTEJAB2uQfwvXLIDOzc8iQM7MLG0/2020_内蒙古自治区_兴安职业技术学院_14498_3b5e7f04.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2566.9,
-    "major_match_rate": 0.82
+    "major_match_rate": 0.82,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "兴安职业技术学院",
@@ -28451,7 +28507,7 @@
     "province": "内蒙古",
     "cohort_year": 2021,
     "total_graduates": 2014,
-    "dest_rate": null,
+    "dest_rate": 0.8818,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -28463,9 +28519,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/nmg/nmg%20(35).pdf",
     "sha256": "a5568b2e2024862c65a6628e0611abd224321d0bf19e9c494e0863b31431b0ab",
     "local_archive": "gdrive:1fO2SZOBK1NfwtbprGJsCGaHS27KpQOl4/2021_内蒙古自治区_兴安职业技术学院_15912_a5568b2e.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2695.7,
-    "full_time_students": 477
+    "full_time_students": 477,
+    "detected_cohort_year": 2021,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "兴安职业技术学院",
@@ -31089,7 +31147,7 @@
     "province": "内蒙古",
     "cohort_year": 2019,
     "total_graduates": 517,
-    "dest_rate": null,
+    "dest_rate": 0.9517,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -31101,8 +31159,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/nmg/nmg%20(22).pdf",
     "sha256": "1fec38665ed58d3339d94bc20b22e6221fe76afe8df4fc65dcf9426b58e989fc",
     "local_archive": "gdrive:1lMmcmymPpF3NBwp-92gQBdThdAHjry3R/2019_内蒙古自治区_内蒙古科技职业学院_13119_1fec3866.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "full_time_students": 1697
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "full_time_students": 1697,
+    "detected_cohort_year": 2019,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "内蒙古科技职业学院",
@@ -31344,7 +31404,7 @@
     "province": "内蒙古",
     "cohort_year": 2020,
     "total_graduates": 279,
-    "dest_rate": null,
+    "dest_rate": 0.9892,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -31356,8 +31416,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/nmg/nmg%20(22).pdf",
     "sha256": "aa4515ff9a11c5a6ab1442956e3afa6ebf416bc3a9663cd840e341a0d1b7df53",
     "local_archive": "gdrive:1RocjcTEJAB2uQfwvXLIDOzc8iQM7MLG0/2020_内蒙古自治区_内蒙古美术职业学院_14488_aa4515ff.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.87
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.87,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "内蒙古美术职业学院",
@@ -31676,7 +31738,7 @@
     "province": "内蒙古",
     "cohort_year": 2018,
     "total_graduates": 470,
-    "dest_rate": null,
+    "dest_rate": 0.8727,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.8727,
@@ -31688,9 +31750,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/nmg/nmg%20(21).pdf",
     "sha256": "2442cd31db9218892229606310f3acea378317f6dda09da97085e6b5f766eb5f",
     "local_archive": "gdrive:1jUnkqUPzBJz5ob-65C4BidYA4fhi_VyZ/2018_内蒙古自治区_内蒙古警察职业学院_9798_2442cd31.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "major_match_rate": 1.0,
-    "full_time_students": 1370
+    "full_time_students": 1370,
+    "detected_cohort_year": 2018,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "内蒙古警察职业学院",
@@ -31720,7 +31784,7 @@
     "province": "内蒙古",
     "cohort_year": 2020,
     "total_graduates": 2032,
-    "dest_rate": null,
+    "dest_rate": 0.8712,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -31732,8 +31796,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/nmg/nmg%20(20).pdf",
     "sha256": "cc03fc98b24a59b6ead99ff9ac0d5d991c011e97e3a34562596d4b043595707e",
     "local_archive": "gdrive:1RocjcTEJAB2uQfwvXLIDOzc8iQM7MLG0/2020_内蒙古自治区_内蒙古警察职业学院_14486_cc03fc98.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "full_time_students": 1845
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "full_time_students": 1845,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "内蒙古警察职业学院",
@@ -33589,7 +33655,7 @@
     "province": "北京",
     "cohort_year": 2018,
     "total_graduates": 198,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -33601,7 +33667,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/beijing/beijing%20(18).pdf",
     "sha256": "7b68f937e37ee262a184f40f728b8860f00d855c665ad6840ce4731975196098",
     "local_archive": "gdrive:1bmuncSm4_QrsBpxvXESsJALnN6sg5GHp/2018_北京市_北京体育职业学院_8860_7b68f937.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "major_match_rate": 0.79,
     "full_time_students": 594
   },
@@ -33611,7 +33677,7 @@
     "province": "北京",
     "cohort_year": 2019,
     "total_graduates": 190,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -33623,7 +33689,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/beijing/beijing%20(18).pdf",
     "sha256": "3469c9989bc813a1bb2e64e3299153eaaf9f81c01f7e27d53abf5c1d67c8a171",
     "local_archive": "gdrive:1I2V_m8skGQbYIiY7nUPKZJMqZHSSSXKQ/2019_北京市_北京体育职业学院_12308_3469c998.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col",
     "full_time_students": 672
   },
   {
@@ -33632,7 +33698,7 @@
     "province": "北京",
     "cohort_year": 2020,
     "total_graduates": 238,
-    "dest_rate": null,
+    "dest_rate": 0.83,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -33644,8 +33710,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/beijing/beijing%20(18).pdf",
     "sha256": "b0a57618f2e0f086a98169abc47b20c5bf2d8704d414a95612d23203adc61dc3",
     "local_archive": "gdrive:1EQ8NUuPUl0QGZC4ZD-Aga7XZWFDmBu4E/2020_北京市_北京体育职业学院_13679_b0a57618.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "full_time_students": 730
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "full_time_students": 730,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 1,
+    "monthly_income_rmb": 5217.0
   },
   {
     "uni_name_cn": "北京体育职业学院",
@@ -33653,7 +33722,7 @@
     "province": "北京",
     "cohort_year": 2021,
     "total_graduates": 240,
-    "dest_rate": null,
+    "dest_rate": 0.9717,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -33665,8 +33734,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/beijing/beijing%20(19).pdf",
     "sha256": "17df41d76975059043f9dba4032cb68e44afaf11aa8735ab1d4e2261ae698c18",
     "local_archive": "gdrive:1AET33a9dOX3XnNVMV1yEQniVpuDM95v5/2021_北京市_北京体育职业学院_15070_17df41d7.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "full_time_students": 745
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "full_time_students": 745,
+    "detected_cohort_year": 2021,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "北京体育职业学院",
@@ -34663,7 +34734,7 @@
     "province": "北京",
     "cohort_year": 2020,
     "total_graduates": 630,
-    "dest_rate": null,
+    "dest_rate": 0.8778,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -34675,7 +34746,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/beijing/beijing%20(1).pdf",
     "sha256": "0dda425710d37a104ad799393a5dd114f9b008249889ccc7b207854c41fe878a",
     "local_archive": "gdrive:1EQ8NUuPUl0QGZC4ZD-Aga7XZWFDmBu4E/2020_北京市_北京北大方正软件职业技术学院_13662_0dda4257.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 5015.0
   },
   {
     "uni_name_cn": "北京北大方正软件职业技术学院",
@@ -34683,7 +34757,7 @@
     "province": "北京",
     "cohort_year": 2021,
     "total_graduates": 315,
-    "dest_rate": null,
+    "dest_rate": 0.9076,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -34695,7 +34769,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/beijing/beijing%20(1).pdf",
     "sha256": "1d844055db8747e51ab2b98f553c6d8482d31fd065068d206ee76bdcf6607e29",
     "local_archive": "gdrive:1AET33a9dOX3XnNVMV1yEQniVpuDM95v5/2021_北京市_北京北大方正软件职业技术学院_15052_1d844055.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2021,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 5086.0
   },
   {
     "uni_name_cn": "北京北大方正软件职业技术学院",
@@ -43559,7 +43636,7 @@
     "province": "江苏",
     "cohort_year": 2018,
     "total_graduates": 2210,
-    "dest_rate": null,
+    "dest_rate": 0.9903,
     "further_study_rate": 0.2449,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -43571,9 +43648,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/jiangsu/jiangsu%20(42).pdf",
     "sha256": "291863db8529606d056fff84227591cb5ce406ab2d3a4786f081732b8420ec58",
     "local_archive": "gdrive:16eMN10pBHpQsXpLBcgKYHmpBVdy81mbC/2018_江苏省_南京交通职业技术学院_9632_291863db.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3915.0,
-    "major_match_rate": 0.69
+    "major_match_rate": 0.69,
+    "detected_cohort_year": 2018,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "南京交通职业技术学院",
@@ -49017,7 +49096,7 @@
     "province": "江西",
     "cohort_year": 2019,
     "total_graduates": 240,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -49029,7 +49108,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/jiangxi/jiangxi%20(49).pdf",
     "sha256": "eb7aa72d032d85165d0fe24aa032396f538dcf2d722e8db089ff382f6fd47ab2",
     "local_archive": "gdrive:1WHh7lGypgfwp1Kd7igHUylXkHJtWnB5E/2019_江西省_南昌影视传播职业学院_13048_eb7aa72d.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio"
   },
   {
     "uni_name_cn": "南昌影视传播职业学院",
@@ -50889,7 +50968,7 @@
     "province": "河南",
     "cohort_year": 2023,
     "total_graduates": 6190,
-    "dest_rate": null,
+    "dest_rate": 0.9093,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.8269,
@@ -50901,10 +50980,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/henan/henan%20(50).pdf",
     "sha256": "4ef81cfc09d0115f44311b9362267e187572d30fece9067d5246613ff4f349d8",
     "local_archive": "gdrive:1tqUWDv9aazfMcxQc_zdF1Dq3SCaVa9DA/2023_河南省_南阳职业学院_23862_4ef81cfc.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "major_match_rate": 0.3288,
     "employer_satisfaction": 0.9831,
-    "full_time_students": 17422
+    "full_time_students": 17422,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "南阳职业学院",
@@ -50948,7 +51029,7 @@
     "province": "新疆",
     "cohort_year": 2018,
     "total_graduates": 501,
-    "dest_rate": null,
+    "dest_rate": 0.9,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -50960,9 +51041,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/xinjiang/xinjiang%20(22).pdf",
     "sha256": "000416b9715428ee1a01c71b3b616ac470c850f4d05dad0be9ca32f1df1041aa",
     "local_archive": "gdrive:12f8wVUu3Cwkj0j87Hmg0dQSyNxzivCWG/2018_新疆维吾尔自治区_博尔塔拉职业技术学院_11056_000416b9.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 1500.0,
-    "major_match_rate": 0.85
+    "major_match_rate": 0.85,
+    "detected_cohort_year": 2018,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "博尔塔拉职业技术学院",
@@ -55673,7 +55756,7 @@
     "province": "吉林",
     "cohort_year": 2021,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.817,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -55685,7 +55768,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/jilin/jilin%20(11).pdf",
     "sha256": "bd294a741827ebb2a3bf1aae3a4b41f5300202c962730550cee90232f78abc0b",
     "local_archive": "gdrive:1pOBJMNW4PDOJHGeavhdloOEqXhCMZRhc/2021_吉林省_吉林司法警官职业学院_15674_bd294a74.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2021,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "吉林司法警官职业学院",
@@ -57012,7 +57097,7 @@
     "province": "吉林",
     "cohort_year": 2020,
     "total_graduates": 1370,
-    "dest_rate": null,
+    "dest_rate": 0.7319,
     "further_study_rate": 0.0446,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.4397,
@@ -57024,7 +57109,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/jilin/jilin%20(11).pdf",
     "sha256": "6abb90ab03681b9482dcaa4e1ea1793e10f15fa3428bab49969ed1f38dc84fe5",
     "local_archive": "gdrive:1dbH49PbwsEvZSJPsikq3H2mtgOQVsHjC/2020_吉林省_吉林职业技术学院_14269_6abb90ab.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 3000.0
   },
   {
     "uni_name_cn": "吉林职业技术学院",
@@ -57052,7 +57140,7 @@
     "province": "吉林",
     "cohort_year": 2022,
     "total_graduates": 1727,
-    "dest_rate": null,
+    "dest_rate": 0.8037,
     "further_study_rate": 0.2362,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.5113,
@@ -57064,7 +57152,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/jilin/jilin%20(13).pdf",
     "sha256": "a4da4cf5eb50601a2bd86bfeba017db1e4ba8ad74e31a48fc17a460b187cf3f4",
     "local_archive": "gdrive:1qkFpVW4b1L54Ynpg0m53d_lwODPetfZi/2022_吉林省_吉林职业技术学院_17111_a4da4cf5.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "吉林职业技术学院",
@@ -61972,7 +62062,7 @@
     "province": "河北",
     "cohort_year": 2020,
     "total_graduates": 15721,
-    "dest_rate": null,
+    "dest_rate": 0.9531,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -61984,7 +62074,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hebei/hebei%20(53).pdf",
     "sha256": "d1243ae8645298395d269ba9cc11378cf7c5e9dd146941369521bfa878969ff3",
     "local_archive": "gdrive:1Yd_28CcbpSqLzq8c4OOGE5dOuHgUyVls/2020_河北省_唐山科技职业技术学院_13999_d1243ae8.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 4000.0
   },
   {
     "uni_name_cn": "唐山科技职业技术学院",
@@ -62119,7 +62212,7 @@
     "province": "河北",
     "cohort_year": 2020,
     "total_graduates": 198,
-    "dest_rate": null,
+    "dest_rate": 0.981,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -62131,7 +62224,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hebei/hebei%20(55).pdf",
     "sha256": "8c36f21680aa8f0f6b1d82188423b89daa46c797c5fc237b08af426650468362",
     "local_archive": "gdrive:1Yd_28CcbpSqLzq8c4OOGE5dOuHgUyVls/2020_河北省_唐山职业技术学院_14001_8c36f216.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col",
     "monthly_income_rmb": 3627.0,
     "major_match_rate": 0.9506
   },
@@ -62649,7 +62742,7 @@
     "province": "河南",
     "cohort_year": 2020,
     "total_graduates": 4979,
-    "dest_rate": null,
+    "dest_rate": 0.953,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -62661,9 +62754,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/henan/henan%20(53).pdf",
     "sha256": "02759265588538eee546b6e2f365889c264e36a9396281d0f7d56f2bdebd2f3b",
     "local_archive": "gdrive:1hToUhLAwGQ74VOkCvYZU7bmjqA-Kdabr/2020_河南省_商丘职业技术学院_14058_02759265.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3585.1,
-    "major_match_rate": 0.953
+    "major_match_rate": 0.953,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "商丘职业技术学院",
@@ -62934,7 +63029,7 @@
     "province": "陕西",
     "cohort_year": 2022,
     "total_graduates": 2770,
-    "dest_rate": null,
+    "dest_rate": 0.801,
     "further_study_rate": 0.1675,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -62946,9 +63041,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/sxs/sxs%20(21).pdf",
     "sha256": "54c17817ea85d44a0d2ea4b3e7842de95c0d09dfc976912ddd33983a8596deec",
     "local_archive": "gdrive:1a85Gh-P22JNDxNguIVXSQhy7LkrwX0rO/2022_陕西省_商洛职业技术学院_17523_54c17817.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3050.0,
-    "employer_satisfaction": 0.9823
+    "employer_satisfaction": 0.9823,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "商洛职业技术学院",
@@ -64631,7 +64728,7 @@
     "province": "四川",
     "cohort_year": 2020,
     "total_graduates": 3098,
-    "dest_rate": null,
+    "dest_rate": 0.7373,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -64643,7 +64740,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/sichuan/sichuan%20(39).pdf",
     "sha256": "7b0c50e534b95197ff359dc1be3b7d87595f7d363bcdc93ab8993c1ecdac051f",
     "local_archive": "gdrive:1e4THiv0FRoS2H-5h9a3Ad2jzrRng0a-f/2020_四川省_四川华新现代职业学院_14745_7b0c50e5.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col",
     "full_time_students": 9600
   },
   {
@@ -66775,7 +66872,7 @@
     "province": "四川",
     "cohort_year": 2018,
     "total_graduates": 1828,
-    "dest_rate": null,
+    "dest_rate": 0.9475,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -66787,8 +66884,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/sichuan/sichuan%20(29).pdf",
     "sha256": "41944267154e639f5241ede3a794ce2eef35321c3984522edd595b79a3e3c97e",
     "local_archive": "gdrive:13g5f-eD8E8lVn2IGpxKoN6I10isKVsYW/2018_四川省_四川护理职业学院_9992_41944267.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 1.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 1.0,
+    "detected_cohort_year": 2018,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "四川护理职业学院",
@@ -72345,6 +72444,36 @@
     "uni_name_cn": "大连工业大学",
     "uni_tier": "Provincial_Key_Public",
     "province": "辽宁",
+    "cohort_year": 2019,
+    "source_url": "https://gongkai.dlpu.edu.cn/upload/file/201912/2515772726924602659.pdf",
+    "sha256": "07aa00ef61dea5c4a3222df440ae0c44bc1536318876acc812856367120f5f1a",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/大连工业大学_2019_07aa00ef.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "it_tech_ind_rate": 0.1425,
+    "total_graduates": 3403,
+    "dest_rate": 0.9221,
+    "grad_rate": 0.9272,
+    "degree_rate": 0.9979,
+    "ai_major_mentioned": false
+  },
+  {
+    "uni_name_cn": "大连工业大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "辽宁",
+    "cohort_year": 2020,
+    "source_url": "https://gongkai.dlpu.edu.cn/upload/file/202012/2816091146488960112.pdf",
+    "sha256": "e9d6428baf764a657ff7c25de80d9b4012244f1d6beb173ddaf8b6beab5c5ee3",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/大连工业大学_2020_e9d6428b.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "total_graduates": 3464,
+    "dest_rate": 0.7919,
+    "degree_rate": 0.9974,
+    "ai_major_mentioned": false
+  },
+  {
+    "uni_name_cn": "大连工业大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "辽宁",
     "cohort_year": 2021,
     "total_graduates": 3720,
     "ba_graduates": 3192,
@@ -72391,21 +72520,24 @@
     "uni_tier": "Provincial_Key_Public",
     "province": "辽宁",
     "cohort_year": 2023,
-    "total_graduates": 4475,
-    "dest_rate": 0.9222,
-    "further_study_rate": null,
-    "ba_further_study_rate": null,
+    "total_graduates": 3469,
+    "dest_rate": 0.8554,
+    "further_study_rate": 0.2258,
+    "ba_further_study_rate": 0.2258,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
     "soe_emp_rate": 0.0387,
-    "public_sector_rate": 0.0695,
+    "public_sector_rate": 0.0583,
     "home_prov_emp_rate": 0.6741,
-    "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/211/pc_jobdetail.json",
-    "sha256": "7151304f358cee6e28af3797a4c692e084efffcd254275f1c90259b8e6ea774f",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "it_tech_ind_rate": 0.1415,
+    "source_url": "https://gongkai.dlpu.edu.cn/upload/file/202312/1701856649882592.pdf",
+    "sha256": "a89487bfbe578f8b2c4c6155b1234a4bb5ddae07a1bc22d60017e07dd2d90639",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/大连工业大学_2023_a89487bf.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "ai_major_mentioned": false,
+    "grad_rate": 0.9931,
+    "degree_rate": 0.9985,
+    "major_revoked_count": 3
   },
   {
     "uni_name_cn": "大连工业大学",
@@ -73040,21 +73172,24 @@
     "uni_tier": "Provincial_Key_Public",
     "province": "辽宁",
     "cohort_year": 2023,
-    "total_graduates": null,
+    "total_graduates": 4191,
     "dest_rate": 0.8284,
     "further_study_rate": null,
-    "ba_further_study_rate": null,
+    "ba_further_study_rate": 0.1468,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
     "soe_emp_rate": null,
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://xxgk.dlou.edu.cn/_upload/article/files/1e/3d/e824cb864247856470e813fede99/acc0851b-9530-44b4-b3f9-ca616e2d0a4a.pdf",
+    "sha256": "cdf84d48862dbe3e681e242d326888db693a77d279c1be790d070ab7484a4017",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/大连海洋大学_2023_cdf84d48.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
+    "ai_major_mentioned": false,
+    "abroad_rate": 0.0164,
+    "grad_rate": 0.9995,
+    "degree_rate": 0.9926
   },
   {
     "uni_name_cn": "大连海洋大学",
@@ -79467,7 +79602,7 @@
     "province": "天津",
     "cohort_year": 2022,
     "total_graduates": 2902,
-    "dest_rate": null,
+    "dest_rate": 0.993,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -79479,8 +79614,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/tianjing/tianjing%20(20).pdf",
     "sha256": "a6e458ccb874aeeb5eaf8c9962c0350469f0631a3f7ca568641ce755050ebe89",
     "local_archive": "gdrive:1ZFT31QGZQFgnIBKapNVxrQARd5NGZo1p/2022_天津市_天津铁道职业技术学院_17658_a6e458cc.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.9
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.9,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "天津铁道职业技术学院",
@@ -80627,7 +80764,7 @@
     "province": "江苏",
     "cohort_year": 2019,
     "total_graduates": 317,
-    "dest_rate": null,
+    "dest_rate": 0.979,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -80639,10 +80776,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/jiangsu/jiangsu%20(67).pdf",
     "sha256": "d8183b347af3d637ab037fdf50baf938183647d5b387c623f7da31d21c1ae5b5",
     "local_archive": "gdrive:1f9JUoz8DE8LWGlx69MPHHBgLVuLz4jkq/2019_江苏省_太湖创意职业技术学院_12977_d8183b34.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2000.0,
     "major_match_rate": 0.498,
-    "full_time_students": 763
+    "full_time_students": 763,
+    "detected_cohort_year": 2019,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "太湖创意职业技术学院",
@@ -80671,7 +80810,7 @@
     "province": "江苏",
     "cohort_year": 2021,
     "total_graduates": 202,
-    "dest_rate": null,
+    "dest_rate": 0.9802,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -80683,10 +80822,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/jiangsu/jiangsu%20(67).pdf",
     "sha256": "9dd35acb1ba51534ded64af7c9045990c96d01e7c4512c4cccd65557f7b5321c",
     "local_archive": "gdrive:1h_jCzIRk7YRl6kHsCDh4BUPOTowT9y80/2021_江苏省_太湖创意职业技术学院_15756_9dd35acb.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3000.0,
     "major_match_rate": 0.8911,
-    "full_time_students": 1345
+    "full_time_students": 1345,
+    "detected_cohort_year": 2021,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "太湖创意职业技术学院",
@@ -80917,7 +81058,7 @@
     "province": "山东",
     "cohort_year": 2020,
     "total_graduates": 4941,
-    "dest_rate": null,
+    "dest_rate": 0.9197,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -80929,8 +81070,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/shandong/shandong%20(66).pdf",
     "sha256": "7c854b190d871e91f146c1b7c62f7b3f8a457cbf6a6eb0290486d0b37e36e647",
     "local_archive": "gdrive:1aqlLJ-UmrmUJOaF7PsGjdnqGGuazgbcX/2020_山东省_威海职业学院_14584_7c854b19.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.9333
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.9333,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 2962.79
   },
   {
     "uni_name_cn": "威海职业学院",
@@ -85781,7 +85925,7 @@
     "province": "安徽",
     "cohort_year": 2021,
     "total_graduates": 1110,
-    "dest_rate": null,
+    "dest_rate": 0.9,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -85793,7 +85937,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/anhui/anhui%20(9).pdf",
     "sha256": "341aafa478c05e73a2c2514a11f771806954ec1efa145fc9106bc6ed2b3c47ff",
     "local_archive": "gdrive:1ePHMiWVbvfmMqbEJRfJDpki7NGCZyRz6/2021_安徽省_安徽公安职业学院_14985_341aafa4.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2021,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "安徽公安职业学院",
@@ -94124,7 +94270,7 @@
     "province": "江西",
     "cohort_year": 2022,
     "total_graduates": 2871,
-    "dest_rate": null,
+    "dest_rate": 0.9494,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -94136,7 +94282,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/jiangxi/jiangxi%20(58).pdf",
     "sha256": "b1ba45f8ab62f7c8583a7971cd7c4f0813566d0d0ba5451e4700861379468584",
     "local_archive": "gdrive:1ai_6fDICzfWNg6004IUeK5ozRqx7Alc5/2022_江西省_宜春幼儿师范高等专科学校_17271_b1ba45f8.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "宜春幼儿师范高等专科学校",
@@ -99928,7 +100076,7 @@
     "province": "山东",
     "cohort_year": 2022,
     "total_graduates": 4289,
-    "dest_rate": null,
+    "dest_rate": 0.9647,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -99940,9 +100088,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/shandong/shandong%20(34).pdf",
     "sha256": "8f1158e9481d3481bfc7f3414b269d456356a88b0a27322b934580d2f108a8f7",
     "local_archive": "gdrive:1Jo2x3CYyNlabRqUaDUzCn5FTlUlv3WMC/2022_山东省_山东服装职业学院_17403_8f1158e9.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2022.0,
-    "employer_satisfaction": 0.9802
+    "employer_satisfaction": 0.9802,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "山东服装职业学院",
@@ -104251,7 +104401,7 @@
     "province": "山西",
     "cohort_year": 2020,
     "total_graduates": 1901,
-    "dest_rate": null,
+    "dest_rate": 0.784,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -104263,8 +104413,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/shanxi/shanxi%20(14).pdf",
     "sha256": "028a227deaf3b9a66ef4dc7795e444652b8dc172d33daa8bd79528cd7b464d5b",
     "local_archive": "gdrive:1r5RAVcNfbAl_JI9xaojD4uP1bVQTKcHN/2020_山西省_山西华澳商贸职业学院_14610_028a227d.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "monthly_income_rmb": 4900.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "monthly_income_rmb": 4900.0,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "山西华澳商贸职业学院",
@@ -104967,8 +105119,24 @@
     "uni_name_cn": "山西工商学院",
     "uni_tier": "Regional_Applied_Private",
     "province": "山西",
+    "cohort_year": 2023,
+    "source_url": "https://www.sxtbu.edu.cn/news/updoc/山西工商学院2022—2023学年本科教学质量报告.pdf",
+    "sha256": "5bd91bf7fe4e8ab0e897b67b3f860a0ce47d21cc6ef8ee3530194f9953af6305",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/山西工商学院_2023_5bd91bf7.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
+    "total_graduates": 5181,
+    "employer_satisfaction": 0.9964,
+    "grad_rate": 0.9927,
+    "degree_rate": 0.9992,
+    "ai_major_mentioned": true,
+    "dest_rate": 0.9522
+  },
+  {
+    "uni_name_cn": "山西工商学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "山西",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 5316,
     "dest_rate": 0.9664,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -104978,11 +105146,13 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://www.sxtbu.edu.cn//message/updoc/山西工商学院2023—2024学年本科教学质量报告.pdf",
+    "sha256": "1da76f7b5607005f1edf8b9735a8d4129cb614a49d859f62826ec25264559966",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/山西工商学院_2024_1da76f7b.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
+    "ai_major_mentioned": true,
+    "employer_satisfaction": 0.9805,
+    "grad_rate": 0.9951
   },
   {
     "uni_name_cn": "山西工学院",
@@ -106394,7 +106564,7 @@
     "uni_tier": "Regional_Applied_Public",
     "province": "山西",
     "cohort_year": 2022,
-    "total_graduates": null,
+    "total_graduates": 1225,
     "dest_rate": 0.5331,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -106404,11 +106574,14 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://jwb.sxist.edu.cn/__local/6/0D/A7/F4D70AA5E9682B160E5AF0C975B_9ECF9922_F7A0B1.pdf",
+    "sha256": "19b0eac2a74581ad9db81a022ccb731c691cd9eecf3998dbe5343a63ce1b363a",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/山西科技学院_2022_19b0eac2.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
+    "ai_major_mentioned": false,
+    "grad_rate": 0.9861,
+    "degree_rate": 0.9812,
+    "major_added_count": 4
   },
   {
     "uni_name_cn": "山西科技学院",
@@ -109430,7 +109603,7 @@
     "province": "四川",
     "cohort_year": 2023,
     "total_graduates": 3224,
-    "dest_rate": null,
+    "dest_rate": 0.9122,
     "further_study_rate": 0.148,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.4405,
@@ -109442,8 +109615,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/sichuan/sichuan%20(2).pdf",
     "sha256": "e5974dd030780383decd1b6bf02ed0b7d1a638c3fb50903539b7598a9fcf2dd7",
     "local_archive": "gdrive:109g8qjlPVV2iCSKnXwvAgmGLhJ_B-wqt/2023_四川省_巴中职业技术学院_24550_e5974dd0.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "monthly_income_rmb": 3171.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "monthly_income_rmb": 3171.0,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "巴中职业技术学院",
@@ -111048,7 +111223,7 @@
     "province": "甘肃",
     "cohort_year": 2023,
     "total_graduates": 1348,
-    "dest_rate": null,
+    "dest_rate": 0.8763,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.8359,
@@ -111060,8 +111235,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/gansu/gansu%20(24).pdf",
     "sha256": "5149df0b5c2a1e4c6c720cfe7bc4a36ababba3451695be1467a2595358014af8",
     "local_archive": "gdrive:1aaZNPp7SnRkE47sDwHB__Cq1hZCiHlpx/2023_甘肃省_平凉职业技术学院_23553_5149df0b.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.9635
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.9635,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "平凉职业技术学院",
@@ -111632,7 +111809,7 @@
     "province": "广东",
     "cohort_year": 2021,
     "total_graduates": 1259,
-    "dest_rate": null,
+    "dest_rate": 0.9207,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -111644,7 +111821,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/guangdong/guangdong%20(42).pdf",
     "sha256": "45e9e0b809eb4116e54f07b22dc67089ea99b1f50fef7ee3defc3c813de78552",
     "local_archive": "gdrive:1kiYvSNJ137xeitgp0bbxi8vWww-YP8Pu/2021_广东省_广东亚视演艺职业学院_15196_45e9e0b8.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio"
   },
   {
     "uni_name_cn": "广东亚视演艺职业学院",
@@ -114010,7 +114187,7 @@
     "province": "广东",
     "cohort_year": 2022,
     "total_graduates": 6862,
-    "dest_rate": null,
+    "dest_rate": 0.975,
     "further_study_rate": 0.1682,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -114022,9 +114199,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/guangdong/guangdong%20(7).pdf",
     "sha256": "cbaf038f04b0a61e1d3969a7e0300f8743244cde0ebfbcbbcbb4b31ae72db848",
     "local_archive": "gdrive:1229Do0YKG1EBiunPtid-ghjo4p8rcnX0/2022_广东省_广东工程职业技术学院_16596_cbaf038f.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3932.7,
-    "employer_satisfaction": 0.9681
+    "employer_satisfaction": 0.9681,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "广东工程职业技术学院",
@@ -116701,7 +116880,7 @@
     "province": "广东",
     "cohort_year": 2019,
     "total_graduates": 365,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -116713,7 +116892,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/guangdong/guangdong%20(4).pdf",
     "sha256": "7d08ced3c4041795a5ee22032448855c99957f7863bf981983ace33bf534fa06",
     "local_archive": "gdrive:1haKC9cKDZ0qr3MVLkCQN85T42XmqLNi0/2019_广东省_广东碧桂园职业学院_12396_7d08ced3.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 5105.6,
     "major_match_rate": 0.9024,
     "full_time_students": 1237
@@ -116724,7 +116903,7 @@
     "province": "广东",
     "cohort_year": 2020,
     "total_graduates": 408,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -116736,7 +116915,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/guangdong/guangdong%20(4).pdf",
     "sha256": "9402b07fec99614ab19028e148025aa058ca0c4e5026d7bf4abe297f5300e0d5",
     "local_archive": "gdrive:1XGDH30SmDSC5GIkyua9GB0eYHpuME9bl/2020_广东省_广东碧桂园职业学院_13767_9402b07f.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 5502.0,
     "major_match_rate": 0.9397,
     "full_time_students": 1537
@@ -119116,7 +119295,7 @@
     "province": "四川",
     "cohort_year": 2022,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.963,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -119128,9 +119307,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/sichuan/sichuan%20(17).pdf",
     "sha256": "8609ff52c5d0e7b2be73f901d60d3718938bc4e2875fc7c3c1593adbaea08614",
     "local_archive": "gdrive:1gOJmANvoc-zQXcdHTnnjEq5ZTRLBEPRn/2022_四川省_广元中核职业技术学院_17580_8609ff52.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 6500.0,
-    "employer_satisfaction": 0.84
+    "employer_satisfaction": 0.84,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "广元中核职业技术学院",
@@ -119772,7 +119953,7 @@
     "province": "广东",
     "cohort_year": 2022,
     "total_graduates": 695,
-    "dest_rate": null,
+    "dest_rate": 0.9707,
     "further_study_rate": 0.1626,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -119784,10 +119965,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/guangdong/guangdong%20(61).pdf",
     "sha256": "bf187fca9cb2fca399b809284b2ccbdf53c568f57669a6390274612a0f355028",
     "local_archive": "gdrive:1229Do0YKG1EBiunPtid-ghjo4p8rcnX0/2022_广东省_广州体育职业技术学院_16650_bf187fca.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3818.0,
     "major_match_rate": 0.7835,
-    "employer_satisfaction": 0.53
+    "employer_satisfaction": 0.53,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "广州体育职业技术学院",
@@ -121370,7 +121553,7 @@
     "province": "广东",
     "cohort_year": 2022,
     "total_graduates": 3432,
-    "dest_rate": null,
+    "dest_rate": 0.9628,
     "further_study_rate": 0.1929,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -121382,10 +121565,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/guangdong/guangdong%20(46).pdf",
     "sha256": "cb113d3d60bd36993f6b4a9588427b88b39710508015f79677e8c6cbbafbf03b",
     "local_archive": "gdrive:1229Do0YKG1EBiunPtid-ghjo4p8rcnX0/2022_广东省_广州城市职业学院_16635_cb113d3d.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 4130.0,
     "major_match_rate": 0.807,
-    "employer_satisfaction": 0.9898
+    "employer_satisfaction": 0.9898,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "广州城市职业学院",
@@ -125078,7 +125263,7 @@
     "province": "广西",
     "cohort_year": 2022,
     "total_graduates": 5020,
-    "dest_rate": null,
+    "dest_rate": 0.8827,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -125090,7 +125275,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/guangxi/guangxi%20(12).pdf",
     "sha256": "0357e8e9c39424d85a0f9d1690542bbde2543c02bd5ff99ff94c475a6b8de09a",
     "local_archive": "gdrive:1aYugWdXuoSh7k9cVk9rXuDs-AVjHbEAV/2022_广西壮族自治区_广西国际商务职业技术学院_16689_0357e8e9.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "广西国际商务职业技术学院",
@@ -127707,7 +127894,7 @@
     "province": "广西",
     "cohort_year": 2020,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.956,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -127719,7 +127906,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/guangxi/guangxi%20(6).pdf",
     "sha256": "a0f7c7858e67c70f56e8c2e29307905a81c2766ebae345567adf5eb00c122aa2",
     "local_archive": "gdrive:1ZXmlZQL6k1QhOuIg6aviJZ0RZB63gugo/2020_广西壮族自治区_广西电力职业技术学院_13857_a0f7c785.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col",
     "monthly_income_rmb": 4050.0,
     "major_match_rate": 0.68
   },
@@ -128242,8 +128429,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "广西",
     "cohort_year": 2020,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 4817,
+    "dest_rate": 0.92,
     "further_study_rate": 0.44,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -128255,10 +128442,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/guangxi/guangxi%20(31).pdf",
     "sha256": "2ba78f9c92305469ff9e8c41106989e786317d0b1aa3833b12801bf0596d3130",
     "local_archive": "gdrive:1ZXmlZQL6k1QhOuIg6aviJZ0RZB63gugo/2020_广西壮族自治区_广西职业技术学院_13882_2ba78f9c.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3690.0,
     "major_match_rate": 0.61,
-    "full_time_students": 16707
+    "full_time_students": 16707,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "广西职业技术学院",
@@ -133643,7 +133832,7 @@
     "province": "广东",
     "cohort_year": 2023,
     "total_graduates": 4334,
-    "dest_rate": null,
+    "dest_rate": 0.965,
     "further_study_rate": 0.0378,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -133655,9 +133844,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/guangdong/guangdong%20(70).pdf",
     "sha256": "7b21b62c207635790c708ec735efcbea55d0eb7c0f62423bc200269c288c6c85",
     "local_archive": "gdrive:1i1DniYfZ73TL7gWuV0YgAOw1MXX3uDap/2023_广东省_惠州卫生职业技术学院_23625_7b21b62c.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3788.0,
-    "employer_satisfaction": 1.0
+    "employer_satisfaction": 1.0,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "惠州卫生职业技术学院",
@@ -133949,7 +134140,7 @@
     "province": "广东",
     "cohort_year": 2022,
     "total_graduates": 3289,
-    "dest_rate": null,
+    "dest_rate": 0.9719,
     "further_study_rate": 0.0812,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -133961,9 +134152,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/guangdong/guangdong%20(68).pdf",
     "sha256": "05eb07adfc3346dd1f8077908e7d126af11cfff19d5402235b556b5dfa5d03dc",
     "local_archive": "gdrive:1229Do0YKG1EBiunPtid-ghjo4p8rcnX0/2022_广东省_惠州工程职业学院_16657_05eb07ad.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3700.0,
-    "employer_satisfaction": 0.9805
+    "employer_satisfaction": 0.9805,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "惠州工程职业学院",
@@ -134130,7 +134323,7 @@
     "province": "广东",
     "cohort_year": 2023,
     "total_graduates": 3217,
-    "dest_rate": null,
+    "dest_rate": 0.8273,
     "further_study_rate": 0.0224,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.8273,
@@ -134142,9 +134335,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/guangdong/guangdong%20(69).pdf",
     "sha256": "86fcb9083f7306a7c10705efd808a15ed82065ad3e9b3dd2b2b4e5ecf2a44998",
     "local_archive": "gdrive:1i1DniYfZ73TL7gWuV0YgAOw1MXX3uDap/2023_广东省_惠州经济职业技术学院_23624_86fcb908.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3236.0,
-    "major_match_rate": 0.6682
+    "major_match_rate": 0.6682,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "惠州经济职业技术学院",
@@ -134272,7 +134467,7 @@
     "soe_emp_rate": 0.0205,
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
-    "it_tech_ind_rate": null,
+    "it_tech_ind_rate": 0.2551,
     "source_url": "https://img.nsu.edu.cn/WSG/Files/5/55494B49D53404599537F9807DF70B1D.pdf",
     "sha256": "da8e755f5f25bf7c2f9f273399bbbd2211bfce2aa78496c4ba4b715639c6433b",
     "local_archive": "data/undergrad_quality/raw_pdfs/regular/成都东软学院/成都东软学院_2025_265bfb49.pdf",
@@ -136038,7 +136233,7 @@
     "uni_tier": "Regional_Applied_Private",
     "province": "四川",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 4829,
     "dest_rate": 0.8946,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -136048,11 +136243,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://jxpg.gingkoc.edu.cn/Upload/2025-08-19/1755574427160287.pdf",
+    "sha256": "cfbf5947c6a953b924596a7991b6869f76bb2dfaf66be5170b78af2ab0db6de7",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/成都银杏酒店管理学院_2024_cfbf5947.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "ai_major_mentioned": true,
+    "grad_rate": 0.9729
   },
   {
     "uni_name_cn": "成都锦城学院",
@@ -136714,6 +136910,25 @@
     "local_archive": "gdrive:1PKdewJSqt-0BD_0F09YVlx9Mgfh5z3ka/2023_江苏省_扬州市职业大学_24191_1c56db0f.pdf",
     "extraction_method": "tech_net_cn_official_pdf",
     "monthly_income_rmb": 4420.0
+  },
+  {
+    "uni_name_cn": "扬州市职业大学",
+    "uni_tier": "Vocational_College_Public",
+    "province": "江苏",
+    "cohort_year": 2024,
+    "source_url": "https://bgs.yzpc.edu.cn/_upload/article/files/ca/dc/82a892b64d31bdd3634a04ca4f59/ab78bcf4-e695-47b3-b261-9ba9395b3415.pdf",
+    "sha256": "14261e1f740971438e1face90300d2f6e73babfbcefb4481b4b36c4c840e82b2",
+    "local_archive": "data/campaign_i/i1_voc_pdfs/扬州市职业大学_2024_14261e1f.pdf",
+    "extraction_method": "vocational_campaign_i1_pdf",
+    "direct_emp_rate": 0.7145,
+    "home_prov_emp_rate": 0.8911,
+    "further_study_rate": 0.2531,
+    "detected_cohort_year": 2024,
+    "has_scorecard": 1,
+    "total_graduates": 4610,
+    "full_time_students": 15695,
+    "dest_rate": 0.9725,
+    "ba_further_study_rate": 0.2531
   },
   {
     "uni_name_cn": "扬州市职业大学",
@@ -139163,9 +139378,9 @@
     "uni_tier": "Vocational_College_Public",
     "province": "新疆",
     "cohort_year": 2022,
-    "total_graduates": null,
-    "dest_rate": null,
-    "further_study_rate": null,
+    "total_graduates": 2022,
+    "dest_rate": 0.823,
+    "further_study_rate": 0.49,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -139176,8 +139391,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/xinjiang/xinjiang%20(24).pdf",
     "sha256": "c446519a2802825fe57d3e7f82802090b7eedd11ff1e5e26f53d8ff767731ca8",
     "local_archive": "gdrive:1A5-jy6N-QTKonD7Oo_qD-lO50q30mpF4/2022_新疆维吾尔自治区_新疆体育职业技术学院_17693_c446519a.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "monthly_income_rmb": 2500.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "monthly_income_rmb": 2500.0,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "新疆体育职业技术学院",
@@ -140639,7 +140856,7 @@
     "province": "新疆",
     "cohort_year": 2021,
     "total_graduates": 528,
-    "dest_rate": null,
+    "dest_rate": 0.84,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -140651,8 +140868,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/xinjiang/xinjiang%20(18).pdf",
     "sha256": "e9bf7d26f490922e5710ed1d7c72d5de4f9a7909f300b94edd755c11c71c721c",
     "local_archive": "gdrive:1biCk7LrYj6tOaIBW5QDNEzqUCfNdebrz/2021_新疆维吾尔自治区_新疆科技职业技术学院_16256_e9bf7d26.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.79
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.79,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "新疆科技职业技术学院",
@@ -140895,7 +141113,7 @@
     "province": "新疆",
     "cohort_year": 2018,
     "total_graduates": 509,
-    "dest_rate": null,
+    "dest_rate": 0.9704,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -140907,7 +141125,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/xinjiang/xinjiang%20(11).pdf",
     "sha256": "56b6fb6f1e45af0620e642487dfd207e3eab950f950b13cdb8d7ef2804acce8b",
     "local_archive": "gdrive:12f8wVUu3Cwkj0j87Hmg0dQSyNxzivCWG/2018_新疆维吾尔自治区_新疆能源职业技术学院_10038_56b6fb6f.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2018,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 4000.0
   },
   {
     "uni_name_cn": "新疆能源职业技术学院",
@@ -141347,7 +141568,7 @@
     "province": "新疆",
     "cohort_year": 2019,
     "total_graduates": 3998,
-    "dest_rate": null,
+    "dest_rate": 0.9542,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -141359,7 +141580,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/xinjiang/xinjiang%20(16).pdf",
     "sha256": "8c39a00e63b1df519530716ed8dd653aee0caa3a4bbbf41fbb62d7633bcf400e",
     "local_archive": "gdrive:1eZOd4gZrZbSMeMn3p64eKncVJOHfKLs_/2019_新疆维吾尔自治区_新疆轻工职业技术学院_13447_8c39a00e.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2019,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 3218.0
   },
   {
     "uni_name_cn": "新疆轻工职业技术学院",
@@ -143895,42 +144119,42 @@
     "uni_tier": "Provincial_Key_Public",
     "province": "云南",
     "cohort_year": 2022,
-    "total_graduates": null,
+    "total_graduates": 8210,
     "dest_rate": 0.853,
     "further_study_rate": null,
-    "ba_further_study_rate": null,
+    "ba_further_study_rate": 0.7,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
-    "soe_emp_rate": null,
-    "public_sector_rate": null,
-    "home_prov_emp_rate": null,
+    "soe_emp_rate": 0.286,
+    "public_sector_rate": 0.023,
+    "home_prov_emp_rate": 0.746,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://xxgk.kmust.edu.cn/__local/C/D9/ED/AA11C045257E2014BC68F27BA7B_2DFEA688_C55238.pdf",
+    "sha256": "39e19e7cb3a55f3610b5c7f1ba6eb51a38b6a619d8e5c29b6ca8320704ee61ac",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/昆明理工大学_2022_39e19e7c.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
+    "ai_major_mentioned": true
   },
   {
     "uni_name_cn": "昆明理工大学",
     "uni_tier": "Provincial_Key_Public",
     "province": "云南",
     "cohort_year": 2023,
-    "total_graduates": null,
+    "total_graduates": 8101,
     "dest_rate": 0.8256,
     "further_study_rate": null,
-    "ba_further_study_rate": null,
+    "ba_further_study_rate": 0.89,
     "direct_emp_rate": null,
-    "flexible_emp_rate": null,
-    "soe_emp_rate": null,
-    "public_sector_rate": null,
-    "home_prov_emp_rate": null,
-    "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "flexible_emp_rate": 0.0115,
+    "soe_emp_rate": 0.2407,
+    "public_sector_rate": 0.0269,
+    "home_prov_emp_rate": 0.6582,
+    "it_tech_ind_rate": 0.0965,
+    "source_url": "https://xxgk.kust.edu.cn/__local/4/3D/16/954878E92F654E14C61F1419D77_A3C09953_8B30CF.pdf",
+    "sha256": "a2108b596f29bbd9a55506c49fe20cb467301497879913c3a6c63da49ef58887",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/昆明理工大学_2023_a2108b59.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
+    "ai_major_mentioned": true
   },
   {
     "uni_name_cn": "昆明理工大学",
@@ -144060,7 +144284,7 @@
     "province": "云南",
     "cohort_year": 2018,
     "total_graduates": 581,
-    "dest_rate": null,
+    "dest_rate": 0.931,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -144072,8 +144296,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/yunnan/yunnan%20(12).pdf",
     "sha256": "cdf80bca88f7e8d7f0af18ea98597c51f32d7769521043aeb1c306b99bb27877",
     "local_archive": "gdrive:183yVPcWHPPm30fjgNpeaOyMRDiJzw64u/2018_云南省_昆明艺术职业学院_10060_cdf80bca.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "full_time_students": 3860
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "full_time_students": 3860,
+    "detected_cohort_year": 2018,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "昆明艺术职业学院",
@@ -144081,7 +144307,7 @@
     "province": "云南",
     "cohort_year": 2019,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.9372,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -144093,8 +144319,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/yunnan/yunnan%20(12).pdf",
     "sha256": "fdb9212e0b7f09d12fb51be6eb5b7008a1e2373d7967f306978aaf489786041c",
     "local_archive": "gdrive:13SorGhMGbwmAEukzkPCuSqB4x2EoGrI_/2019_云南省_昆明艺术职业学院_13468_fdb9212e.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "full_time_students": 3638
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "full_time_students": 3638,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "昆明艺术职业学院",
@@ -144102,7 +144329,7 @@
     "province": "云南",
     "cohort_year": 2020,
     "total_graduates": 823,
-    "dest_rate": null,
+    "dest_rate": 0.987,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -144114,7 +144341,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/yunnan/yunnan%20(11).pdf",
     "sha256": "837b624b31287cebf65df6b298283178f396a15d78e7a8fa768acabaa5b2b73c",
     "local_archive": "gdrive:11TxsmNLsMIlGV3xSEvzIFfFdcL0fllyC/2020_云南省_昆明艺术职业学院_14851_837b624b.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2019,
+    "has_scorecard": 0,
+    "full_time_students": 3638,
+    "monthly_income_rmb": 3250.0
   },
   {
     "uni_name_cn": "昆明艺术职业学院",
@@ -144357,7 +144588,7 @@
     "uni_tier": "Regional_Applied_Public",
     "province": "新疆",
     "cohort_year": 2023,
-    "total_graduates": null,
+    "total_graduates": 6227,
     "dest_rate": 0.9109,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -144367,11 +144598,13 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://www.cjc.edu.cn/__local/9/B2/B1/2F2ECB5974EA36479742726BA6B_ED427ABD_2E02DEE.pdf",
+    "sha256": "6cb2f5093adea0c5ea97434bcd77723a28e08a457de01a7d9612987a30171e2f",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/昌吉学院_2023_6cb2f509.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
+    "ai_major_mentioned": true,
+    "employer_satisfaction": 0.9766,
+    "grad_rate": 0.9785
   },
   {
     "uni_name_cn": "昌吉学院",
@@ -144574,7 +144807,7 @@
     "province": "江苏",
     "cohort_year": 2019,
     "total_graduates": 477,
-    "dest_rate": null,
+    "dest_rate": 0.7841,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -144586,9 +144819,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/jiangsu/jiangsu%20(38).pdf",
     "sha256": "525db5023eb516aecd78c3ffb803fa1086ad73bf82ff8207a16d16f0e5136e58",
     "local_archive": "gdrive:1f9JUoz8DE8LWGlx69MPHHBgLVuLz4jkq/2019_江苏省_明达职业技术学院_12948_525db502.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2517.2,
-    "major_match_rate": 0.2128
+    "major_match_rate": 0.2128,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "明达职业技术学院",
@@ -144824,7 +145058,7 @@
     "province": "云南",
     "cohort_year": 2022,
     "total_graduates": 1674,
-    "dest_rate": null,
+    "dest_rate": 0.9068,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -144836,8 +145070,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/yunnan/yunnan%20(49).pdf",
     "sha256": "b0bb293cb87ad04ba73dce50f99a375b66c41a6ff5e149dc7a529eee6a703a54",
     "local_archive": "gdrive:1s_cv6XDjQl6e4qaiQJwvod69EiyJ1n1p/2022_云南省_昭通卫生职业学院_17749_b0bb293c.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.12
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.12,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "昭通卫生职业学院",
@@ -149833,7 +150069,7 @@
     "province": "广西",
     "cohort_year": 2023,
     "total_graduates": 2706,
-    "dest_rate": null,
+    "dest_rate": 0.7251,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -149845,7 +150081,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/guangxi/guangxi%20(39).pdf",
     "sha256": "46adeaf3cb8059216906d88a16d7c8d3ac90ccdf5ba55d790e20073b634f9b56",
     "local_archive": "gdrive:13vHkNicQ9vNB_fr4giWUu-FP7IJAxFho/2023_广西壮族自治区_桂林生命与健康职业技术学院_23682_46adeaf3.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2023,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "桂林电子科技大学",
@@ -150320,7 +150558,7 @@
     "province": "广西",
     "cohort_year": 2020,
     "total_graduates": 2107,
-    "dest_rate": null,
+    "dest_rate": 0.8458,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -150332,7 +150570,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/guangxi/guangxi%20(42).pdf",
     "sha256": "80aab4f835e4e3c429f4ab8119715e6b406ae42b73d8da3b49180066113f648b",
     "local_archive": "gdrive:1ZXmlZQL6k1QhOuIg6aviJZ0RZB63gugo/2020_广西壮族自治区_梧州职业学院_13893_80aab4f8.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col",
     "full_time_students": 10384
   },
   {
@@ -153282,7 +153520,7 @@
     "province": "湖北",
     "cohort_year": 2020,
     "total_graduates": 5517,
-    "dest_rate": null,
+    "dest_rate": 0.9389,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -153294,7 +153532,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hubei/hubei%20(33).pdf",
     "sha256": "fc449875e5ab22759eccb56401db78424899ce81fdfdd784e6250984cdffb8e4",
     "local_archive": "gdrive:1jd-gy8m7agqWfxm8bQWm0xhJRmvuLCOt/2020_湖北省_武汉城市职业学院_14163_fc449875.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col",
     "monthly_income_rmb": 3435.3,
     "major_match_rate": 0.4185
   },
@@ -154805,7 +155043,7 @@
     "province": "湖北",
     "cohort_year": 2022,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.8054,
     "further_study_rate": 0.0841,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -154817,8 +155055,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/hubei/hubei%20(45).pdf",
     "sha256": "9d73b0c5a6d9bfd4966fa1e82629d75ea72d956a8d6f13a46564be48f76c225a",
     "local_archive": "gdrive:1VUjW_oWDdZdLvA13ZnXKuleR7hjzqatw/2022_湖北省_武汉民政职业学院_17012_9d73b0c5.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.7041
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.7041,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "武汉民政职业学院",
@@ -155858,18 +156098,20 @@
     "total_graduates": null,
     "dest_rate": 0.908,
     "further_study_rate": null,
-    "ba_further_study_rate": null,
+    "ba_further_study_rate": 0.021,
     "direct_emp_rate": null,
-    "flexible_emp_rate": null,
+    "flexible_emp_rate": 0.347,
     "soe_emp_rate": null,
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://jwc.whcibe.com/virtual_attach_file.vsb?afc=6U49_aoRUDUlMRUFNUPol7DnmA2nml9ZM8-YUz9YUNMRMmN0gihFp2hmCIa0n1yPMYyinkhVLzAkMlVkL7nVL7CYo77DLNUsnlUZL4WkM7MFnmMVoRf7MlMFL4lanzCsgjfNQmOeo4xsqtiFqj6mgDTJQty0LzGiMSyYMmLigtA8pUAcc&oid=1700135684&tid=1055&nid=2635&e=.pdf",
+    "sha256": "921484c9af47ab2ad6e483bf93fe664761684101fb0bb6bca1515cb9a61f8982",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/武汉纺织大学外经贸学院_2023_921484c9.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
+    "ai_major_mentioned": false,
+    "grad_rate": 0.9857,
+    "degree_rate": 0.9744
   },
   {
     "uni_name_cn": "武汉纺织大学外经贸学院",
@@ -157857,7 +158099,7 @@
     "province": "贵州",
     "cohort_year": 2018,
     "total_graduates": 10886,
-    "dest_rate": null,
+    "dest_rate": 0.9436,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -157869,7 +158111,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/guizhou/guizhou%20(4).pdf",
     "sha256": "2f396c03d8eed8bfce35e3ba2302b48e12b13a00334586fb2191e3a8765e4d14",
     "local_archive": "gdrive:1y6xbezm7rXIBOzO7xJ32LKv5u8UvIpqj/2018_贵州省_毕节职业技术学院_9271_2f396c03.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2018,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "毕节职业技术学院",
@@ -158087,7 +158331,7 @@
     "province": "四川",
     "cohort_year": 2018,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.9585,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.939,
@@ -158099,7 +158343,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/sichuan/sichuan%20(17).pdf",
     "sha256": "dd56dbad348c4e02f0e916ca485693021e6a5114b43e1815f4ef21b7170144fb",
     "local_archive": "gdrive:13g5f-eD8E8lVn2IGpxKoN6I10isKVsYW/2018_四川省_民办四川天一学院_9980_dd56dbad.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2018,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "民办四川天一学院",
@@ -159750,7 +159996,7 @@
     "uni_tier": "Provincial_Key_Public",
     "province": "湖北",
     "cohort_year": 2022,
-    "total_graduates": null,
+    "total_graduates": 4762,
     "dest_rate": 0.8771,
     "further_study_rate": 0.1736,
     "ba_further_study_rate": 0.1736,
@@ -159759,13 +160005,16 @@
     "soe_emp_rate": null,
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
-    "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
+    "it_tech_ind_rate": 0.1411,
+    "source_url": "https://jdxxgk.jhun.edu.cn/_upload/article/files/61/51/e8a4fdf0441cb2a6ac31821b4c63/404a6e56-a54d-4283-bd46-d31d774e0fcd.pdf",
+    "sha256": "92d1c6b2089272d02de07c64588f62ecd05a92e72e0f49097799c0c814874eaf",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/江汉大学_2022_92d1c6b2.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
     "abroad_rate": 0.0198,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": true,
+    "grad_rate": 0.9654,
+    "degree_rate": 0.997,
+    "major_revoked_count": 2
   },
   {
     "uni_name_cn": "江汉大学",
@@ -161078,8 +161327,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "江苏",
     "cohort_year": 2020,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 1508,
+    "dest_rate": 0.8476,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -161091,8 +161340,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/jiangsu/jiangsu%20(14).pdf",
     "sha256": "4ae4aadac690307911a7b2c3ca7c74dd3549efa05348a4e1fbe3b1066f4f240a",
     "local_archive": "gdrive:1dE5uqDW03U3P9xdzCW17By27aUgqg1M3/2020_江苏省_江苏城乡建设职业学院_14296_4ae4aada.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "full_time_students": 8472
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "full_time_students": 8472,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 3934.79
   },
   {
     "uni_name_cn": "江苏城乡建设职业学院",
@@ -162899,7 +163151,7 @@
     "province": "江苏",
     "cohort_year": 2022,
     "total_graduates": 4271,
-    "dest_rate": null,
+    "dest_rate": 0.9808,
     "further_study_rate": 0.135,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -162911,11 +163163,13 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/jiangsu/jiangsu%20(15).pdf",
     "sha256": "58c2e82493bc1fb694556d37a6dca35249b3766e9c78b4074d2ebbd78c5e39b2",
     "local_archive": "gdrive:1GyOWJ0hzVPYB40HR2cP54C5nU_njfJAA/2022_江苏省_江苏电子信息职业学院_17139_58c2e824.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 4529.0,
     "major_match_rate": 0.9553,
     "employer_satisfaction": 0.9917,
-    "full_time_students": 15548
+    "full_time_students": 15548,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "江苏电子信息职业学院",
@@ -163830,7 +164084,7 @@
     "province": "江苏",
     "cohort_year": 2018,
     "total_graduates": 651,
-    "dest_rate": null,
+    "dest_rate": 0.9599,
     "further_study_rate": 0.2354,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -163842,7 +164096,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/jiangsu/jiangsu%20(13).pdf",
     "sha256": "7f242a7f440c8e6d1b966bb2b1b42a1def80fb4cb861172c7751cbd6c9c72386",
     "local_archive": "gdrive:16eMN10pBHpQsXpLBcgKYHmpBVdy81mbC/2018_江苏省_江苏财经职业技术学院_9603_7f242a7f.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 2017.0,
     "full_time_students": 7619
   },
@@ -163852,7 +164106,7 @@
     "province": "江苏",
     "cohort_year": 2019,
     "total_graduates": 576,
-    "dest_rate": null,
+    "dest_rate": 0.9419,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -163864,7 +164118,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/jiangsu/jiangsu%20(13).pdf",
     "sha256": "5bac7e5037bc91e5a0bf23bd64002ddd78516419a7f3bd0f675d5aa560f305a1",
     "local_archive": "gdrive:1f9JUoz8DE8LWGlx69MPHHBgLVuLz4jkq/2019_江苏省_江苏财经职业技术学院_12923_5bac7e50.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 2018.0,
     "major_match_rate": 0.14,
     "full_time_students": 7834
@@ -166868,8 +167122,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "江西",
     "cohort_year": 2020,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 3251,
+    "dest_rate": 0.8153,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -166881,7 +167135,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/jiangxi/jiangxi%20(28).pdf",
     "sha256": "c6f00a925b93a52b76a6ab74bd1deecfdcc3bdfd823dab3a724a478919f49aca",
     "local_archive": "gdrive:1ydssaIERYBEiv7wNYtPZsxJNGDg_fEu6/2020_江西省_江西师范高等专科学院_14399_c6f00a92.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 2221.58
   },
   {
     "uni_name_cn": "江西师范高等专科学校",
@@ -167189,7 +167446,7 @@
     "province": "江西",
     "cohort_year": 2022,
     "total_graduates": 4952,
-    "dest_rate": null,
+    "dest_rate": 0.9324,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -167201,9 +167458,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/jiangxi/jiangxi%20(45).pdf",
     "sha256": "b3704a6ad06342e08e3e0c4c97231ba4f75ecc932bf4250c33060be37b058187",
     "local_archive": "gdrive:1ai_6fDICzfWNg6004IUeK5ozRqx7Alc5/2022_江西省_江西应用技术职业学院_17258_b3704a6a.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 4957.0,
-    "major_match_rate": 0.8839
+    "major_match_rate": 0.8839,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "江西应用技术职业学院",
@@ -167248,6 +167507,22 @@
     "local_archive": "",
     "extraction_method": "gaokao_cn_eol_verified",
     "ai_major_mentioned": false
+  },
+  {
+    "uni_name_cn": "江西应用科技学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "江西",
+    "cohort_year": 2023,
+    "source_url": "https://www.jxuas.edu.cn/__local/2/C3/91/439014802AF3BA4511A683C6D1F_A89EE027_15AB65C.pdf",
+    "sha256": "aebe6ad6696bfbc166f468fea037174dd20d239c7a8313035ee1945442326161",
+    "local_archive": "data/campaign_h/h2_ug_pdfs/江西应用科技学院_2023_aebe6ad6.pdf",
+    "extraction_method": "undergrad_campaign_h_mineru_vlm",
+    "total_graduates": 3710,
+    "ba_further_study_rate": 0.0237,
+    "abroad_rate": 0.21,
+    "grad_rate": 0.9776,
+    "ai_major_mentioned": true,
+    "dest_rate": 0.8065
   },
   {
     "uni_name_cn": "江西应用科技学院",
@@ -168618,7 +168893,7 @@
     "province": "江西",
     "cohort_year": 2018,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.9605,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -168630,7 +168905,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/jiangxi/jiangxi%20(35).pdf",
     "sha256": "312ef04e3e7498e9c045c01d5817f6bd1c07aa86b4f9af7e9b90c329534f9da1",
     "local_archive": "gdrive:1-FTtX37lwwDIqKrTdEOLV3N4Ip4DJdxd/2018_江西省_江西现代职业技术学院_9714_312ef04e.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col",
     "major_match_rate": 0.85
   },
   {
@@ -168639,7 +168914,7 @@
     "province": "江西",
     "cohort_year": 2019,
     "total_graduates": 4868,
-    "dest_rate": null,
+    "dest_rate": 0.9705,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -168651,7 +168926,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/jiangxi/jiangxi%20(36).pdf",
     "sha256": "4f48923f5fea9548a1d690bd22aa36f9c2264d655a1c882453835d282741c2f8",
     "local_archive": "gdrive:1WHh7lGypgfwp1Kd7igHUylXkHJtWnB5E/2019_江西省_江西现代职业技术学院_13035_4f48923f.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col",
     "monthly_income_rmb": 4333.8,
     "major_match_rate": 0.85
   },
@@ -168661,7 +168936,7 @@
     "province": "江西",
     "cohort_year": 2020,
     "total_graduates": 4868,
-    "dest_rate": null,
+    "dest_rate": 0.8204,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -168673,7 +168948,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/jiangxi/jiangxi%20(35).pdf",
     "sha256": "c5b39c9de173e9a73c341da77b9ef73a09bc2aa22db0065da6ebb8d8b09d2c67",
     "local_archive": "gdrive:1ydssaIERYBEiv7wNYtPZsxJNGDg_fEu6/2020_江西省_江西现代职业技术学院_14406_c5b39c9d.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col"
   },
   {
     "uni_name_cn": "江西现代职业技术学院",
@@ -170689,7 +170964,7 @@
     "province": "江苏",
     "cohort_year": 2020,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.9089,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -170701,7 +170976,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/jiangsu/jiangsu%20(32).pdf",
     "sha256": "18617d5443d7e75c718b917d1a3f84107b5ae41032f48d336612b6a0658f40fe",
     "local_archive": "gdrive:1dE5uqDW03U3P9xdzCW17By27aUgqg1M3/2020_江苏省_江阴职业技术学院_14314_18617d54.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col",
     "monthly_income_rmb": 5533.0
   },
   {
@@ -173506,10 +173781,10 @@
     "province": "河北",
     "cohort_year": 2022,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.9155,
     "further_study_rate": null,
     "ba_further_study_rate": null,
-    "direct_emp_rate": null,
+    "direct_emp_rate": 0.9155,
     "flexible_emp_rate": null,
     "soe_emp_rate": null,
     "public_sector_rate": null,
@@ -173518,8 +173793,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/hebei/hebei%20(21).pdf",
     "sha256": "630a4eef4baaca59aaaccd306c85ea652a247840a6f54e0a9264ddea88b7e113",
     "local_archive": "gdrive:1-8VoM5q3J9WQN_6L0U08iSdWAw91y43t/2022_河北省_河北交通职业技术学院_16804_630a4eef.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "employer_satisfaction": 0.9853
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "employer_satisfaction": 0.9853,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0,
+    "major_match_rate": 0.9155
   },
   {
     "uni_name_cn": "河北交通职业技术学院",
@@ -173721,7 +173999,7 @@
     "province": "河北",
     "cohort_year": 2020,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.894,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -173733,8 +174011,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hebei/hebei%20(16).pdf",
     "sha256": "60b36be0034510a168f7ea7c3a2128297bdaf130582a5f025c857c85f37ebddc",
     "local_archive": "gdrive:1Yd_28CcbpSqLzq8c4OOGE5dOuHgUyVls/2020_河北省_河北公安警察职业学院_13962_60b36be0.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.894
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.894,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "河北公安警察职业学院",
@@ -174037,7 +174316,7 @@
     "province": "河北",
     "cohort_year": 2022,
     "total_graduates": 2157,
-    "dest_rate": null,
+    "dest_rate": 0.9161,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -174049,7 +174328,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/hebei/hebei%20(23).pdf",
     "sha256": "3842ba06a8d6b85d00224a05337bfc0637325624bbcf897fd68093d64ccbc8cd",
     "local_archive": "gdrive:1-8VoM5q3J9WQN_6L0U08iSdWAw91y43t/2022_河北省_河北劳动关系职业学院_16806_3842ba06.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "河北劳动关系职业学院",
@@ -178757,7 +179038,7 @@
     "province": "河南",
     "cohort_year": 2021,
     "total_graduates": 2367,
-    "dest_rate": null,
+    "dest_rate": 0.8945,
     "further_study_rate": 0.289,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.3718,
@@ -178769,7 +179050,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/henan/henan%20(24).pdf",
     "sha256": "cbe0f8f4db7c7774c8fd19bea6484a247855fb975ea20618d6857101863568bc",
     "local_archive": "gdrive:10NtqonUIc0LKzV4EnySduAyln8bddBd6/2021_河南省_河南信息统计职业学院_15428_cbe0f8f4.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2021,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "河南信息统计职业学院",
@@ -183447,7 +183730,7 @@
     "province": "河南",
     "cohort_year": 2019,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.8874,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -183459,7 +183742,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/henan/henan%20(27).pdf",
     "sha256": "ded15754b96ff83b06fd19a01618207928b764aecfdeaa61dbd56ade096ee7c9",
     "local_archive": "gdrive:1b6DB6kYuPrYACG3_38m7_27dvNIR6PxY/2019_河南省_河南质量工程职业学院_12658_ded15754.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2019,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "河南质量工程职业学院",
@@ -185357,7 +185642,7 @@
     "province": "福建",
     "cohort_year": 2020,
     "total_graduates": 1638,
-    "dest_rate": null,
+    "dest_rate": 0.9414,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -185369,7 +185654,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/fujian/fujian%20(34).pdf",
     "sha256": "13361b0c878767b48b51be12c59146d9555d672c6a31c1df18586a6e9921d12c",
     "local_archive": "gdrive:1Qn4lDVGveFzLIV1gX5TGsfWd6Cr6lv-N/2020_福建省_泉州职业技术大学_13720_13361b0c.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "泉州职业技术大学",
@@ -185484,7 +185771,7 @@
     "province": "福建",
     "cohort_year": 2018,
     "total_graduates": 1356,
-    "dest_rate": null,
+    "dest_rate": 0.992,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -185496,9 +185783,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/fujian/fujian%20(33).pdf",
     "sha256": "5f16235c53d039d15ce42a431656f8736f2f0c7644c3db6eed0e71b5339e8919",
     "local_archive": "gdrive:1iZzGsUcdn6okC4mwPZLcVm3RPaEWEor1/2018_福建省_泉州轻工职业学院_9104_5f16235c.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3667.0,
-    "major_match_rate": 0.8567
+    "major_match_rate": 0.8567,
+    "detected_cohort_year": 2018,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "泉州轻工职业学院",
@@ -185506,7 +185795,7 @@
     "province": "福建",
     "cohort_year": 2019,
     "total_graduates": 1405,
-    "dest_rate": null,
+    "dest_rate": 0.9644,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -185518,9 +185807,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/fujian/fujian%20(31).pdf",
     "sha256": "f7a28badd18ad97dedc18db5fc591a5e9697b150755d5f753dc8b9ff6f860b1e",
     "local_archive": "gdrive:1aKGfT7Zlw8vjE4rJFDk58qQkxl1TIv8b/2019_福建省_泉州轻工职业学院_12346_f7a28bad.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3394.8,
-    "major_match_rate": 0.8261
+    "major_match_rate": 0.8261,
+    "detected_cohort_year": 2019,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "泉州轻工职业学院",
@@ -186284,7 +186575,7 @@
     "province": "江苏",
     "cohort_year": 2023,
     "total_graduates": 3579,
-    "dest_rate": null,
+    "dest_rate": 0.9656,
     "further_study_rate": 0.1439,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -186296,10 +186587,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/jiangsu/jiangsu%20(71).pdf",
     "sha256": "4587c7f8786250b76d5d23aa738fd02be4a19f8e049099f7c6a11f20c45990a7",
     "local_archive": "gdrive:1PKdewJSqt-0BD_0F09YVlx9Mgfh5z3ka/2023_江苏省_泰州职业技术学院_24177_4587c7f8.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 4369.8,
     "major_match_rate": 0.9088,
-    "full_time_students": 10883
+    "full_time_students": 10883,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "泰州职业技术学院",
@@ -187988,8 +188281,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "山东",
     "cohort_year": 2020,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 4601,
+    "dest_rate": 0.976,
     "further_study_rate": 0.1215,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -188001,7 +188294,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/shandong/shandong%20(13).pdf",
     "sha256": "5b27ac8411fb379df1075c39b4346a08334d93aa604bba1053a45088e535bd80",
     "local_archive": "gdrive:1aqlLJ-UmrmUJOaF7PsGjdnqGGuazgbcX/2020_山东省_济宁职业技术学院_14531_5b27ac84.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 3415.0
   },
   {
     "uni_name_cn": "济宁职业技术学院",
@@ -192867,7 +193163,7 @@
     "province": "浙江",
     "cohort_year": 2018,
     "total_graduates": 2411,
-    "dest_rate": null,
+    "dest_rate": 0.9821,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -192879,7 +193175,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/zhejiang/zhejiang%20(21).pdf",
     "sha256": "f6c34ae5078d436904475f2cd4281a49b5fc3e6de819ef8a42e77ed344d05edc",
     "local_archive": "gdrive:1joOo_YsBtLGv9sjM5U8Rj9iPyDs5pEJt/2018_浙江省_浙江纺织服装职业技术学院_10112_f6c34ae5.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2018,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 4196.16
   },
   {
     "uni_name_cn": "浙江纺织服装职业技术学院",
@@ -193418,7 +193717,7 @@
     "province": "浙江",
     "cohort_year": 2023,
     "total_graduates": 2977,
-    "dest_rate": null,
+    "dest_rate": 0.9758,
     "further_study_rate": 0.0877,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -193430,8 +193729,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/zhejiang/zhejiang%20(48).pdf",
     "sha256": "5f2f984998bff241b79095f44b7712ed331e7aec6d245a57b1f93d341ba6db29",
     "local_archive": "gdrive:161Cpxi7swwPFOL9YRcWJvUllev0C0hI8/2023_浙江省_浙江育英职业技术学院_24786_5f2f9849.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "monthly_income_rmb": 4806.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "monthly_income_rmb": 4806.0,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "浙江育英职业技术学院",
@@ -197450,16 +197751,18 @@
     "dest_rate": 0.9662,
     "further_study_rate": null,
     "ba_further_study_rate": 0.0804,
-    "direct_emp_rate": null,
+    "direct_emp_rate": 0.8548,
     "flexible_emp_rate": null,
     "soe_emp_rate": null,
     "public_sector_rate": null,
     "home_prov_emp_rate": 0.7651,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/1808/pc_jobdetail.json",
-    "sha256": "8d85d546bf5d475233bc0bf91f05b123a6d409a4c3e31eafe9ca5dc4b82e4fc5",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified"
+    "source_url": "https://jyzd.hnuu.edu.cn/upload/20250226/1740540494671005377.pdf",
+    "sha256": "f2e458a69e7d0096c7ddd5e95e33d7c915e1abf715e9b321b315e0fbb2b86eb8",
+    "local_archive": "data/campaign_i/i1_voc_pdfs/淮南联合大学_2024_f2e458a6.pdf",
+    "extraction_method": "vocational_campaign_i1_pdf",
+    "detected_cohort_year": 2024,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "淮南联合大学",
@@ -198334,7 +198637,7 @@
     "province": "广东",
     "cohort_year": 2022,
     "total_graduates": 3779,
-    "dest_rate": null,
+    "dest_rate": 0.9759,
     "further_study_rate": 0.1389,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.8423,
@@ -198346,9 +198649,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/guangdong/guangdong%20(75).pdf",
     "sha256": "240c6391aacdb4e3ba94b09b4e557c5ffbb631cf1836a4d000524612ff402470",
     "local_archive": "gdrive:1229Do0YKG1EBiunPtid-ghjo4p8rcnX0/2022_广东省_清远职业技术学院_16664_240c6391.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 4305.0,
-    "employer_satisfaction": 0.965
+    "employer_satisfaction": 0.965,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "清远职业技术学院",
@@ -205021,7 +205326,7 @@
     "province": "湖北",
     "cohort_year": 2020,
     "total_graduates": 1449,
-    "dest_rate": null,
+    "dest_rate": 0.8592,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -205033,8 +205338,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hubei/hubei%20(3).pdf",
     "sha256": "63a960d4a1efa84b91a094e8dc7ab36df1221ed1118de49b2d469a8938b51f09",
     "local_archive": "gdrive:1jd-gy8m7agqWfxm8bQWm0xhJRmvuLCOt/2020_湖北省_湖北财税职业学院_14133_63a960d4.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "monthly_income_rmb": 3200.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "monthly_income_rmb": 3200.0,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "湖北财税职业学院",
@@ -205606,7 +205913,7 @@
     "province": "湖南",
     "cohort_year": 2023,
     "total_graduates": 3616,
-    "dest_rate": null,
+    "dest_rate": 0.9212,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -205618,9 +205925,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/hunan/hunan%20(31).pdf",
     "sha256": "9b3ff35531e078ef7701e66fe7607d2895f02a08e134146e31637074258fdfaf",
     "local_archive": "gdrive:1fJtDC-Ylg8cxRXLUugJCvCFTRlfmvEZN/2023_湖南省_湖南三一工业职业技术学院_24035_9b3ff355.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 6510.0,
-    "major_match_rate": 0.7814
+    "major_match_rate": 0.7814,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "湖南三一工业职业技术学院",
@@ -208203,7 +208512,7 @@
     "province": "湖南",
     "cohort_year": 2018,
     "total_graduates": 2014,
-    "dest_rate": null,
+    "dest_rate": 0.9402,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -208215,7 +208524,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/hunan/hunan%20(40).pdf",
     "sha256": "94113796e4eda79b9a2fe5afe62f4d52d4ad21803ed839da04998b7f4500fbb1",
     "local_archive": "gdrive:1fZ2M6HUwf3G1-qxZ73lsh3AOXol3TJo5/2018_湖南省_湖南外国语职业学院_9535_94113796.pdf",
-    "extraction_method": "tech_net_cn_official_ocr"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "has_scorecard": 1,
+    "monthly_income_rmb": 4072.0
   },
   {
     "uni_name_cn": "湖南外国语职业学院",
@@ -208830,7 +209141,7 @@
     "province": "湖南",
     "cohort_year": 2020,
     "total_graduates": 2127,
-    "dest_rate": null,
+    "dest_rate": 0.725,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -208842,7 +209153,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hunan/hunan%20(4).pdf",
     "sha256": "a352dd2a9be0779c13419aac0f350dda76843249ad1203af8096288b5a068e20",
     "local_archive": "gdrive:10kMCp_ioDGbgUOF57ekff2aouM0UWqZz/2020_湖南省_湖南安全技术职业学院_14191_a352dd2a.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 3573.0
   },
   {
     "uni_name_cn": "湖南安全技术职业学院",
@@ -209639,7 +209953,7 @@
     "province": "湖南",
     "cohort_year": 2018,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.93,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -209651,7 +209965,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/hunan/hunan%20(13).pdf",
     "sha256": "5dcd7b9f7f28987359d42a37322a99b7667fac8503882b5b70edf05b67cf6062",
     "local_archive": "gdrive:1fZ2M6HUwf3G1-qxZ73lsh3AOXol3TJo5/2018_湖南省_湖南工程职业技术学院_9508_5dcd7b9f.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2018,
+    "has_scorecard": 1,
+    "major_match_rate": 0.74,
+    "monthly_income_rmb": 3727.0
   },
   {
     "uni_name_cn": "湖南工程职业技术学院",
@@ -210794,8 +211112,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "湖南",
     "cohort_year": 2018,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 1958,
+    "dest_rate": 0.9,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -210807,7 +211125,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/hunan/hunan%20(35).pdf",
     "sha256": "c00e23d595d89afee916d09cd6da18e1cb5bcfca093a0d224f2af7c677222f28",
     "local_archive": "gdrive:1fZ2M6HUwf3G1-qxZ73lsh3AOXol3TJo5/2018_湖南省_湖南水利水电职业技术学院_9530_c00e23d5.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2018,
+    "has_scorecard": 1,
+    "major_match_rate": 0.8
   },
   {
     "uni_name_cn": "湖南水利水电职业技术学院",
@@ -211245,7 +211566,7 @@
     "province": "湖南",
     "cohort_year": 2020,
     "total_graduates": 258,
-    "dest_rate": null,
+    "dest_rate": 0.7105,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -211257,7 +211578,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hunan/hunan%20(43).pdf",
     "sha256": "c51191c92ced96668b9403f68e19da5fa248e92ce26430e0d8e4d31447a2b418",
     "local_archive": "gdrive:10kMCp_ioDGbgUOF57ekff2aouM0UWqZz/2020_湖南省_湖南现代物流职业技术学院_14230_c51191c9.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "major_match_rate": 0.4381
   },
   {
@@ -213951,7 +214272,7 @@
     "province": "湖南",
     "cohort_year": 2022,
     "total_graduates": 2321,
-    "dest_rate": null,
+    "dest_rate": 0.9174,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -213963,9 +214284,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/hunan/hunan%20(35).pdf",
     "sha256": "22ba2dc1532ca86ff1fd38c0b4513af6485e687aa6bdad4b9141f37b9835999a",
     "local_archive": "gdrive:1YQWgr2oW6ylDz0v1UrekQtNVnvhsSJYF/2022_湖南省_湖南食品药品职业学院_17061_22ba2dc1.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3502.5,
-    "major_match_rate": 0.7772
+    "major_match_rate": 0.7772,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "湖南食品药品职业学院",
@@ -216638,7 +216961,7 @@
     "province": "福建",
     "cohort_year": 2018,
     "total_graduates": 2802,
-    "dest_rate": null,
+    "dest_rate": 0.9849,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -216650,10 +216973,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/fujian/fujian%20(50).pdf",
     "sha256": "4291da4609efed186349d8fcf3e30bc5578c858fbbb4dc921d4cd3818921665c",
     "local_archive": "gdrive:1iZzGsUcdn6okC4mwPZLcVm3RPaEWEor1/2018_福建省_漳州卫生职业学院_9121_4291da46.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3581.0,
     "major_match_rate": 0.91,
-    "full_time_students": 7854
+    "full_time_students": 7854,
+    "detected_cohort_year": 2018,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "漳州卫生职业学院",
@@ -216966,7 +217291,7 @@
     "province": "福建",
     "cohort_year": 2019,
     "total_graduates": 1475,
-    "dest_rate": null,
+    "dest_rate": 0.9953,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -216978,9 +217303,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/fujian/fujian%20(48).pdf",
     "sha256": "b6e631f082d29acb3aa859b1d4d97d7c3243badbac56602260326442e3e5acdb",
     "local_archive": "gdrive:1aKGfT7Zlw8vjE4rJFDk58qQkxl1TIv8b/2019_福建省_漳州理工职业学院_12363_b6e631f0.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2834.3,
-    "major_match_rate": 0.7989
+    "major_match_rate": 0.7989,
+    "detected_cohort_year": 2019,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "漳州理工职业学院",
@@ -217200,8 +217527,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "福建",
     "cohort_year": 2018,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 4211,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -217213,7 +217540,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/fujian/fujian%20(51).pdf",
     "sha256": "f8f6fcbfe45e379d6865d7f6e6c4ff7634fbfdc933051a126559247b197d329d",
     "local_archive": "gdrive:1iZzGsUcdn6okC4mwPZLcVm3RPaEWEor1/2018_福建省_漳州职业技术学院_9122_f8f6fcbf.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 4500.0,
     "major_match_rate": 0.7925
   },
@@ -217223,7 +217550,7 @@
     "province": "福建",
     "cohort_year": 2019,
     "total_graduates": 4124,
-    "dest_rate": null,
+    "dest_rate": 0.9825,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -217235,7 +217562,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/fujian/fujian%20(50).pdf",
     "sha256": "f61b6f5466982f3ccd33ef9b4daac19213383694fef0b5f44f8dcaac541ab4ea",
     "local_archive": "gdrive:1aKGfT7Zlw8vjE4rJFDk58qQkxl1TIv8b/2019_福建省_漳州职业技术学院_12365_f61b6f54.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 4537.0,
     "major_match_rate": 0.7942
   },
@@ -218246,7 +218573,7 @@
     "province": "山东",
     "cohort_year": 2020,
     "total_graduates": 6345,
-    "dest_rate": null,
+    "dest_rate": 0.9853,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -218258,7 +218585,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/shandong/shandong%20(70).pdf",
     "sha256": "1c3f146eef7794f1dfdb43f236d8bc66fb07cd6ef4ae0e9d48bef2a9d61e6c77",
     "local_archive": "gdrive:1aqlLJ-UmrmUJOaF7PsGjdnqGGuazgbcX/2020_山东省_潍坊职业学院_14588_1c3f146e.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 4230.0,
     "employer_satisfaction": 1.0
   },
@@ -222123,7 +222450,7 @@
     "province": "甘肃",
     "cohort_year": 2022,
     "total_graduates": 2022,
-    "dest_rate": null,
+    "dest_rate": 0.983,
     "further_study_rate": 0.1295,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -222135,9 +222462,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/gansu/gansu%20(11).pdf",
     "sha256": "1159ae051bc65b773c4f0893cb9e12fad861215ec1b05315f23a8203ce4602e1",
     "local_archive": "gdrive:1op0P7T3RCwaMV1EZAO2yCMHFgm2izmNT/2022_甘肃省_甘肃农业职业技术学院_16575_1159ae05.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2022.0,
-    "employer_satisfaction": 0.9579
+    "employer_satisfaction": 0.9579,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "甘肃农业职业技术学院",
@@ -222760,7 +223088,7 @@
     "province": "甘肃",
     "cohort_year": 2020,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.8667,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.6365,
@@ -222772,7 +223100,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/gansu/gansu%20(7).pdf",
     "sha256": "ee69a14accbaef9d4d8aaac1e73dcf33418784b99629d56d27554f3834a475a2",
     "local_archive": "gdrive:1GlhiG3PKsZJfSTJU9Lq0Tr-kevR1fARD/2020_甘肃省_甘肃机电职业技术学院_13743_ee69a14a.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col",
     "monthly_income_rmb": 4072.5,
     "major_match_rate": 0.4433
   },
@@ -223287,7 +223615,7 @@
     "province": "甘肃",
     "cohort_year": 2021,
     "total_graduates": 800,
-    "dest_rate": null,
+    "dest_rate": 0.8825,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -223299,7 +223627,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/gansu/gansu%20(5).pdf",
     "sha256": "51566f193b28dcbcf51b4f79c57b4e17fe89ad89d6b757bd262d12736c04bef7",
     "local_archive": "gdrive:1dCZx2eioh9iIB0-_WUAN8MKi9_P-GPyu/2021_甘肃省_甘肃钢铁职业技术学院_15132_51566f19.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2021,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "甘肃钢铁职业技术学院",
@@ -223792,21 +224122,23 @@
     "province": "吉林",
     "cohort_year": 2022,
     "total_graduates": 2570,
-    "dest_rate": null,
+    "dest_rate": 0.9875,
     "further_study_rate": 0.2864,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": 0.5173,
     "soe_emp_rate": null,
     "public_sector_rate": null,
-    "home_prov_emp_rate": null,
+    "home_prov_emp_rate": 0.7478,
     "it_tech_ind_rate": null,
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/jilin/jilin%20(1).pdf",
     "sha256": "89931025975f212304eb53881d1ca80d46453bebebd5b272f0b6b1ef315735a4",
     "local_archive": "gdrive:1qkFpVW4b1L54Ynpg0m53d_lwODPetfZi/2022_吉林省_白城医学高等专科学校_17099_89931025.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3660.0,
-    "full_time_students": 8819
+    "full_time_students": 8819,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "白城医学高等专科学校",
@@ -224891,19 +225223,22 @@
     "province": "安徽",
     "cohort_year": 2020,
     "total_graduates": 1973,
-    "dest_rate": null,
+    "dest_rate": 0.8728,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.2702,
     "flexible_emp_rate": 0.4176,
     "soe_emp_rate": null,
     "public_sector_rate": null,
-    "home_prov_emp_rate": null,
+    "home_prov_emp_rate": 0.7103,
     "it_tech_ind_rate": null,
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/anhui/anhui%20(69).pdf",
     "sha256": "0f9ba148adba70bed7257d6988d39635b1a1d27b2c3ce27bf97a890078a50aa6",
     "local_archive": "gdrive:19qQvqASWTVwo-9ffdy4xlPoqsCwdfY8C/2020_安徽省_皖西卫生职业学院_13657_0f9ba148.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 3099.42
   },
   {
     "uni_name_cn": "皖西卫生职业学院",
@@ -225410,7 +225745,7 @@
     "province": "湖南",
     "cohort_year": 2022,
     "total_graduates": 2708,
-    "dest_rate": null,
+    "dest_rate": 0.9375,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -225422,10 +225757,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/hunan/hunan%20(61).pdf",
     "sha256": "703c170c3ba6fd02de36785c24f16e37e755b2914d4be52e44edaa7541836703",
     "local_archive": "gdrive:1YQWgr2oW6ylDz0v1UrekQtNVnvhsSJYF/2022_湖南省_益阳职业技术学院_17087_703c170c.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 4024.1,
     "major_match_rate": 0.8915,
-    "full_time_students": 9842
+    "full_time_students": 9842,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "益阳职业技术学院",
@@ -227765,7 +228102,7 @@
     "province": "河北",
     "cohort_year": 2020,
     "total_graduates": 520,
-    "dest_rate": null,
+    "dest_rate": 0.942,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -227777,7 +228114,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hebei/hebei%20(40).pdf",
     "sha256": "51416c304cc75f357575ea3b514d40689a572c7b9416a2199a53f6be1d64e4cb",
     "local_archive": "gdrive:1Yd_28CcbpSqLzq8c4OOGE5dOuHgUyVls/2020_河北省_石家庄经济职业学院_13986_51416c30.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col"
   },
   {
     "uni_name_cn": "石家庄经济职业学院",
@@ -227955,8 +228292,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "河北",
     "cohort_year": 2022,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 131,
+    "dest_rate": 0.9755,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -227968,8 +228305,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/hebei/hebei%20(53).pdf",
     "sha256": "a40f4a69fda203875d0f1f0946d51fa9ae06009f8a8564da244ae5cd91bd2213",
     "local_archive": "gdrive:1-8VoM5q3J9WQN_6L0U08iSdWAw91y43t/2022_河北省_石家庄职业技术学院_16836_a40f4a69.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "employer_satisfaction": 0.9453
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "employer_satisfaction": 0.9453,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "石家庄职业技术学院",
@@ -228339,8 +228678,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "河北",
     "cohort_year": 2020,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 3196,
+    "dest_rate": 0.7311,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -228352,10 +228691,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hebei/hebei%20(46).pdf",
     "sha256": "330da82a3313234fc5c3b3014fb96797b718fa4d450e6c924785ef9c02f4c55a",
     "local_archive": "gdrive:1Yd_28CcbpSqLzq8c4OOGE5dOuHgUyVls/2020_河北省_石家庄铁路职业技术学院_13992_330da82a.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 6929.0,
     "employer_satisfaction": 1.0,
-    "full_time_students": 13193
+    "full_time_students": 13193,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "石家庄铁路职业技术学院",
@@ -228685,7 +229026,7 @@
     "province": "新疆",
     "cohort_year": 2023,
     "total_graduates": 1203,
-    "dest_rate": null,
+    "dest_rate": 0.9817,
     "further_study_rate": 0.091,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -228697,7 +229038,9 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/xjbt/xjbt%20(1).pdf",
     "sha256": "70510e69b42d5eb2674f964ee67d6154142b7ad910d0f6caec51c9064fc7b3b9",
     "local_archive": "gdrive:1hYg2gGRCkoGuezPx9hyN99ev67OUNmX3/2023_新疆生产建设兵团_石河子工程职业技术学院_24654_70510e69.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "石河子工程职业技术学院",
@@ -229565,7 +229908,7 @@
     "province": "福建",
     "cohort_year": 2018,
     "total_graduates": 3006,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -229577,7 +229920,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/fujian/fujian%20(19).pdf",
     "sha256": "c91201a4978998ade5bbafaf79b1f2230e05f92167ffb0519d351f0faade3073",
     "local_archive": "gdrive:1iZzGsUcdn6okC4mwPZLcVm3RPaEWEor1/2018_福建省_福州职业技术学院_9090_c91201a4.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 3635.9
   },
   {
@@ -229763,7 +230106,7 @@
     "province": "福建",
     "cohort_year": 2020,
     "total_graduates": 560,
-    "dest_rate": null,
+    "dest_rate": 0.8357,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -229775,8 +230118,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/fujian/fujian%20(17).pdf",
     "sha256": "e62b94a495298f1d92757b82c9a981bb728deee3b239edaa3e0e02b040991561",
     "local_archive": "gdrive:1Qn4lDVGveFzLIV1gX5TGsfWd6Cr6lv-N/2020_福建省_福州英华职业学院_13703_e62b94a4.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "full_time_students": 2222
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "full_time_students": 2222,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "福州英华职业学院",
@@ -230905,7 +231250,8 @@
     "employer_satisfaction": 0.9965,
     "grad_rate": 0.9822,
     "degree_rate": 0.9812,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "public_sector_rate": 0.632
   },
   {
     "uni_name_cn": "福建医科大学",
@@ -232172,7 +232518,7 @@
     "province": "福建",
     "cohort_year": 2018,
     "total_graduates": 711,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -232184,7 +232530,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/fujian/fujian%20(2).pdf",
     "sha256": "8f488bfccf9756e01f7714730abcbb96abe8b649fa3d32a392defa36804420a8",
     "local_archive": "gdrive:1iZzGsUcdn6okC4mwPZLcVm3RPaEWEor1/2018_福建省_福建电力职业技术学院_9073_8f488bfc.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 3502.4,
     "major_match_rate": 0.7046
   },
@@ -232194,7 +232540,7 @@
     "province": "福建",
     "cohort_year": 2019,
     "total_graduates": 524,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": 0.0821,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.9122,
@@ -232206,7 +232552,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/fujian/fujian%20(2).pdf",
     "sha256": "5c7a32efb2e83c7d6f4123445eaceefe16634c7d30d41142650942cc4cdd3284",
     "local_archive": "gdrive:1aKGfT7Zlw8vjE4rJFDk58qQkxl1TIv8b/2019_福建省_福建电力职业技术学院_12317_5c7a32ef.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 3975.3,
     "major_match_rate": 0.687
   },
@@ -232259,7 +232605,7 @@
     "province": "福建",
     "cohort_year": 2022,
     "total_graduates": 687,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": 0.1994,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.702,
@@ -232271,7 +232617,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/fujian/fujian%20(2).pdf",
     "sha256": "53ef74f70f1108590483d91de2712711a0a467b71eafa8f411ae644ac260cd0b",
     "local_archive": "gdrive:1F0tX3Fj16Bho8sTY_VJDQnqqwpX_7XoH/2022_福建省_福建电力职业技术学院_16516_53ef74f7.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col",
     "monthly_income_rmb": 4767.7,
     "employer_satisfaction": 1.0
   },
@@ -232785,7 +233131,7 @@
     "province": "内蒙古",
     "cohort_year": 2019,
     "total_graduates": 261,
-    "dest_rate": null,
+    "dest_rate": 0.8314,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -232797,7 +233143,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/nmg/nmg%20(11).pdf",
     "sha256": "068778462ce1c565d5164b910dccdd5246ded4208a344b0df3cb757741b7325c",
     "local_archive": "gdrive:1lMmcmymPpF3NBwp-92gQBdThdAHjry3R/2019_内蒙古自治区_科尔沁艺术职业学院_13108_06877846.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "major_match_rate": 0.8203
   },
   {
@@ -234432,6 +234778,37 @@
     "uni_name_cn": "肇庆学院",
     "uni_tier": "Regional_Applied_Public",
     "province": "广东",
+    "cohort_year": 2019,
+    "source_url": "https://jxpg.zqu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1293647659&wbfileid=8E53389E5C9774F4DA0A962DA8CF95CA",
+    "sha256": "1e896b1a54d703f5cb85d8255ac9125082b799d76f9744b57c08bd8221734789",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/肇庆学院_2019_1e896b1a.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "dest_rate": 0.9764,
+    "grad_rate": 0.9993,
+    "ai_major_mentioned": false
+  },
+  {
+    "uni_name_cn": "肇庆学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "广东",
+    "cohort_year": 2021,
+    "source_url": "https://jxpg.zqu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1293647659&wbfileid=211DDF7D3F52F5221FB2B070B4622237",
+    "sha256": "9adbb008240b7fe0e8872f29c6807eb80fef8b0ea7a6e8e198c93403af8a144e",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/肇庆学院_2021_9adbb008.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "total_graduates": 5416,
+    "dest_rate": 0.9033,
+    "ba_further_study_rate": 0.0451,
+    "abroad_rate": 0.39,
+    "grad_rate": 0.9985,
+    "degree_rate": 0.9998,
+    "ai_major_mentioned": true,
+    "further_study_rate": 0.0451
+  },
+  {
+    "uni_name_cn": "肇庆学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "广东",
     "cohort_year": 2022,
     "total_graduates": 6314,
     "dest_rate": 0.8263,
@@ -234456,8 +234833,8 @@
     "uni_tier": "Regional_Applied_Public",
     "province": "广东",
     "cohort_year": 2023,
-    "total_graduates": 5954,
-    "dest_rate": null,
+    "total_graduates": 5950,
+    "dest_rate": 0.8666,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -234466,11 +234843,13 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": 0.079,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/961/pc_jobdetail.json",
-    "sha256": "d7817c521848dbca6c5ac0d8698f175992337177dc0e11b812d11390833fc038",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "source_url": "https://jxpg.zqu.edu.cn/system/_content/download.jsp?urltype=news.DownloadAttachUrl&owner=1293647659&wbfileid=9D6A92EA609257F6B1F7EE3A60A0E1EE",
+    "sha256": "1e48f3dfb6270783fb138aebd32c43bdeb5af6023639ffd6dee47a567424b1d2",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/肇庆学院_2023_1e48f3df.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "ai_major_mentioned": false,
+    "abroad_rate": 0.0107,
+    "degree_rate": 0.9897
   },
   {
     "uni_name_cn": "肇庆学院",
@@ -236695,8 +237074,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "江苏",
     "cohort_year": 2019,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 3369,
+    "dest_rate": 0.9403,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -236708,7 +237087,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/jiangsu/jiangsu%20(60).pdf",
     "sha256": "aae12841e202427864a9333ba9ffff4f817baa558a8b642f4e370b75addc9410",
     "local_archive": "gdrive:1f9JUoz8DE8LWGlx69MPHHBgLVuLz4jkq/2019_江苏省_苏州经贸职业技术学院_12970_aae12841.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio"
   },
   {
     "uni_name_cn": "苏州经贸职业技术学院",
@@ -236716,7 +237095,7 @@
     "province": "江苏",
     "cohort_year": 2020,
     "total_graduates": 3395,
-    "dest_rate": null,
+    "dest_rate": 0.9403,
     "further_study_rate": 0.396,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -236728,7 +237107,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/jiangsu/jiangsu%20(60).pdf",
     "sha256": "cc1b0dd047ffb60ae1f8830b8569e8cfe16a723305cc7dd9d6fa1ffbe1d89069",
     "local_archive": "gdrive:1dE5uqDW03U3P9xdzCW17By27aUgqg1M3/2020_江苏省_苏州经贸职业技术学院_14342_cc1b0dd0.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2019,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 4530.0
   },
   {
     "uni_name_cn": "苏州经贸职业技术学院",
@@ -237838,7 +238220,7 @@
     "province": "山东",
     "cohort_year": 2023,
     "total_graduates": 3984,
-    "dest_rate": null,
+    "dest_rate": 0.8459,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -237850,9 +238232,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/shandong/shandong%20(14).pdf",
     "sha256": "d0d96832b586645d89ab8c810b67ce273f89c6e5badaa65739ef1aee726e9dd3",
     "local_archive": "gdrive:17J1NqT5TmAynjDnt061VUFFEc6JzsoQY/2023_山东省_莱芜职业技术学院_24368_d0d96832.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 5634.0,
-    "employer_satisfaction": 0.992
+    "employer_satisfaction": 0.992,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "莱芜职业技术学院",
@@ -240147,7 +240531,7 @@
     "province": "湖北",
     "cohort_year": 2020,
     "total_graduates": 5249,
-    "dest_rate": null,
+    "dest_rate": 0.9171,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -240159,8 +240543,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hubei/hubei%20(54).pdf",
     "sha256": "4b92c883378859dec1765c4f5d252288f64de853fc17eab49daed97dbd7043c7",
     "local_archive": "gdrive:1jd-gy8m7agqWfxm8bQWm0xhJRmvuLCOt/2020_湖北省_襄阳职业技术学院_14184_4b92c883.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.7736
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.7736,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 4368.0
   },
   {
     "uni_name_cn": "襄阳职业技术学院",
@@ -247113,8 +247499,8 @@
     "uni_tier": "Regional_Applied_Public",
     "province": "河南",
     "cohort_year": 2018,
-    "total_graduates": null,
-    "dest_rate": 0.8241,
+    "total_graduates": 5193,
+    "dest_rate": 0.8882,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -247123,19 +247509,21 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://jxpg.xcu.edu.cn/virtual_attach_file.vsb?afc=hMmr32UNL4nlVkMBmTfUl7PLllZo7lG4LNnVolrfnl-ZnmU0gihFp2hmCIa0MSyboShRMkhVUzTfLRv4UmnRUN-aM4vbLzLDnlCaLNUsLlnFLNl8MlVVMRAFLzliMNl8gjfNQmOeo4x/_dfjgDTJQty0Lz-aM1yPLmLZgtA8pUfcc&oid=1487855358&tid=1206&nid=1238&e=.pdf",
+    "sha256": "5ae13ccbb336306a77c6c40ab3b112694e727fc980400a494754e100f13aa110",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/许昌学院_2018_5ae13ccb.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "ai_major_mentioned": false,
+    "grad_rate": 0.9803,
+    "degree_rate": 0.9723
   },
   {
     "uni_name_cn": "许昌学院",
     "uni_tier": "Regional_Applied_Public",
     "province": "河南",
     "cohort_year": 2019,
-    "total_graduates": null,
-    "dest_rate": 0.8284,
+    "total_graduates": 5552,
+    "dest_rate": 0.8749,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -247144,11 +247532,14 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://jxpg.xcu.edu.cn/virtual_attach_file.vsb?afc=hL473anm-aL4nkLBmLDol7iLz98nRWG2M8VRolU8MR67M4L0gihFp2hmCIa0USh7L1hfMSh2MzlYL4NPU4CDLlnfLzMfUzCPUmL8UNUYLlQFLR74o7WVUmAFnm9aLm7Jv2nto4OeoDXZv2v0qIbtpYyPLmGDg47YL4NJqdfnx&oid=1487855358&tid=1206&nid=1239&e=.pdf",
+    "sha256": "7cf3aa266b26408aab847572a107fb0eb660f20ac65c22abeac619e8da118f91",
+    "local_archive": "data/campaign_i/i1_ug_pdfs/许昌学院_2019_7cf3aa26.pdf",
+    "extraction_method": "undergrad_campaign_i1_pdf",
+    "ai_major_mentioned": false,
+    "grad_rate": 0.989,
+    "degree_rate": 0.9931,
+    "major_added_count": 1
   },
   {
     "uni_name_cn": "许昌学院",
@@ -249686,7 +250077,7 @@
     "province": "贵州",
     "cohort_year": 2020,
     "total_graduates": 186,
-    "dest_rate": null,
+    "dest_rate": 0.8939,
     "further_study_rate": 0.0192,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -249698,7 +250089,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/guizhou/guizhou%20(20).pdf",
     "sha256": "f257a92e279e4e09f461b2088ec18fe1f6b419ad1d0920327bbb742d672b237f",
     "local_archive": "gdrive:1a95XfeBl6Tg5dbMjQIq6xRZnyeF6OUVX/2020_贵州省_贵州建设职业技术学院_13913_f257a92e.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col",
     "full_time_students": 11090
   },
   {
@@ -250192,7 +250583,7 @@
     "province": "贵州",
     "cohort_year": 2020,
     "total_graduates": 2233,
-    "dest_rate": null,
+    "dest_rate": 0.9489,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -250204,10 +250595,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/guizhou/guizhou%20(28).pdf",
     "sha256": "f1322504a254c8aa0f03e7df3c40468ac20270c99de0d9438c8f657cbe8b35de",
     "local_archive": "gdrive:1a95XfeBl6Tg5dbMjQIq6xRZnyeF6OUVX/2020_贵州省_贵州水利水电职业技术学院_13921_f1322504.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3492.7,
     "major_match_rate": 0.6804,
-    "full_time_students": 10127
+    "full_time_students": 10127,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "贵州水利水电职业技术学院",
@@ -250585,7 +250978,7 @@
     "province": "贵州",
     "cohort_year": 2020,
     "total_graduates": 565,
-    "dest_rate": null,
+    "dest_rate": 0.9016,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -250597,8 +250990,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/guizhou/guizhou%20(11).pdf",
     "sha256": "2a5e11843423836eebed18180fccc16f78db71d984fdd1aa0969a024eec3233e",
     "local_archive": "gdrive:1a95XfeBl6Tg5dbMjQIq6xRZnyeF6OUVX/2020_贵州省_贵州电子商务职业技术学院_13904_2a5e1184.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.78
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.78,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "贵州电子商务职业技术学院",
@@ -252028,7 +252423,7 @@
     "province": "贵州",
     "cohort_year": 2019,
     "total_graduates": 1041,
-    "dest_rate": null,
+    "dest_rate": 0.9828,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -252040,7 +252435,8 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/guizhou/guizhou%20(28).pdf",
     "sha256": "db0390aed00a91bc4494dfcc1c5479a0fd3b8606f2b7df7df5cf075e72ac9bbe",
     "local_archive": "gdrive:1idy75v-8sqkquscXexNGEiAbEdfPIDDV/2019_贵州省_贵州食品工程职业学院_12544_db0390ae.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "贵州食品工程职业学院",
@@ -252091,7 +252487,7 @@
     "province": "贵州",
     "cohort_year": 2022,
     "total_graduates": 1076,
-    "dest_rate": null,
+    "dest_rate": 0.8242,
     "further_study_rate": 0.0613,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -252103,10 +252499,12 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/guizhou/guizhou%20(29).pdf",
     "sha256": "ada66a91594b486f3b2215abd74c2fa270729ef61dcd497e5df4757cea2eccd2",
     "local_archive": "gdrive:1dBoA1AsANEfbnwtNa7B8krVt7Hgkv44F/2022_贵州省_贵州食品工程职业学院_16753_ada66a91.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3000.0,
     "employer_satisfaction": 0.9445,
-    "full_time_students": 9116
+    "full_time_students": 9116,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "贵州食品工程职业学院",
@@ -255780,7 +256178,7 @@
     "province": "辽宁",
     "cohort_year": 2022,
     "total_graduates": 3643,
-    "dest_rate": null,
+    "dest_rate": 0.8639,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -255792,8 +256190,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/liaoning/liaoning%20(16).pdf",
     "sha256": "8e87d0b9c0b161d69a8832f99e95cc1ff7f6e45d06e4950b382e4d6ec79b5e14",
     "local_archive": "gdrive:1Evw7UyARyixF022kGSqdHQZhm0cQ98Xo/2022_辽宁省_辽宁广告职业学院_17289_8e87d0b9.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "full_time_students": 6294
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "full_time_students": 6294,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "辽宁广告职业学院",
@@ -258112,7 +258512,7 @@
     "province": "辽宁",
     "cohort_year": 2018,
     "total_graduates": 1260,
-    "dest_rate": null,
+    "dest_rate": 0.9421,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -258124,7 +258524,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/liaoning/liaoning%20(17).pdf",
     "sha256": "71c5cfe540b8a996dbc1677d98068acb6df870b710711075cf9494c6ac49180b",
     "local_archive": "gdrive:1HIG4QXEV0TG_gVQGndum3dusdbOF8QNh/2018_辽宁省_辽宁轨道交通职业学院_9749_71c5cfe5.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2017,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 3000.0
   },
   {
     "uni_name_cn": "辽宁轨道交通职业学院",
@@ -258132,7 +258535,7 @@
     "province": "辽宁",
     "cohort_year": 2019,
     "total_graduates": 1231,
-    "dest_rate": null,
+    "dest_rate": 0.9334,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -258144,7 +258547,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/liaoning/liaoning%20(17).pdf",
     "sha256": "b34c793592a64e5a6d2a5b6ce5cb2facd9ffe3bee0a1dd24b787331d1d551f83",
     "local_archive": "gdrive:1uwDelf9c_wKxZNU_54QPc06eSG50TxW7/2019_辽宁省_辽宁轨道交通职业学院_13071_b34c7935.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2019,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 2500.0
   },
   {
     "uni_name_cn": "辽宁轨道交通职业学院",
@@ -258152,7 +258558,7 @@
     "province": "辽宁",
     "cohort_year": 2020,
     "total_graduates": 1253,
-    "dest_rate": null,
+    "dest_rate": 0.9537,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -258164,7 +258570,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/liaoning/liaoning%20(16).pdf",
     "sha256": "44c6b235bde29cd9dc7edc470a06f602d5db51acb555a88e885af9c7ec4d6b60",
     "local_archive": "gdrive:1ZNvLvglxMHRRXvq51M6mSbsVwvIki4Es/2020_辽宁省_辽宁轨道交通职业学院_14441_44c6b235.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 2500.0
   },
   {
     "uni_name_cn": "辽宁轨道交通职业学院",
@@ -258349,7 +258758,7 @@
     "province": "辽宁",
     "cohort_year": 2021,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.9434,
     "further_study_rate": 0.1635,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -258361,7 +258770,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/liaoning/liaoning%20(27).pdf",
     "sha256": "e8353c55ea0b849e59ca64c1306fc07a8061d41aab4d7227a45bc5bdc21b83e9",
     "local_archive": "gdrive:1CGnwalNH3gqRFVjC75hoRREVW2Se1Z6O/2021_辽宁省_辽宁轻工职业学院_15859_e8353c55.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_2col",
     "full_time_students": 9192
   },
   {
@@ -266023,7 +266432,7 @@
     "province": "重庆",
     "cohort_year": 2020,
     "total_graduates": 150,
-    "dest_rate": null,
+    "dest_rate": 0.9212,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -266035,8 +266444,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/chongqing/chongqing%20(30).pdf",
     "sha256": "c38b32486165551aeb57651a8d78d50a0793e97f1799262d7fe8f11d61b4a077",
     "local_archive": "gdrive:172-q22WTcxjnyYu2_vn6BxwBYNPs2cno/2020_重庆市_重庆三峡医药高等专科学校_14964_c38b3248.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "major_match_rate": 0.847
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "major_match_rate": 0.847,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 2829.32
   },
   {
     "uni_name_cn": "重庆三峡医药高等专科学校",
@@ -267300,7 +267712,7 @@
     "province": "重庆",
     "cohort_year": 2020,
     "total_graduates": 4543,
-    "dest_rate": null,
+    "dest_rate": 0.9359,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -267312,7 +267724,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/chongqing/chongqing%20(36).pdf",
     "sha256": "8fc39b613a2822c540e2e78ebb3d76753eacacf5618a1995228cded33f472393",
     "local_archive": "gdrive:172-q22WTcxjnyYu2_vn6BxwBYNPs2cno/2020_重庆市_重庆医药高等专科学校_14970_8fc39b61.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col",
     "full_time_students": 14125
   },
   {
@@ -268934,7 +269346,7 @@
     "province": "重庆",
     "cohort_year": 2023,
     "total_graduates": 6129,
-    "dest_rate": null,
+    "dest_rate": 0.9697,
     "further_study_rate": 0.3486,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -268946,9 +269358,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/chongqing/chongqing%20(10).pdf",
     "sha256": "8eed1bb8758f1d8153e37165fcb196b77cfe338479d528f9085662eec873ab1f",
     "local_archive": "gdrive:18vxqKVPWTijg2v7bYhhWzg5XpfaRtGuG/2023_重庆市_重庆工程职业技术学院_24798_8eed1bb8.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 4325.0,
-    "major_match_rate": 0.8756
+    "major_match_rate": 0.8756,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "重庆工贸职业技术学院",
@@ -272673,7 +273087,7 @@
     "province": "重庆",
     "cohort_year": 2023,
     "total_graduates": 2023,
-    "dest_rate": null,
+    "dest_rate": 0.9133,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -272685,8 +273099,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/chongqing/chongqing%20(43).pdf",
     "sha256": "52f89ff5dc168c60c39bbec71d5056041097bace954761f61acc2fd4200176e0",
     "local_archive": "gdrive:18vxqKVPWTijg2v7bYhhWzg5XpfaRtGuG/2023_重庆市_重庆资源与环境保护职业学院_24831_52f89ff5.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "monthly_income_rmb": 2023.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "monthly_income_rmb": 2023.0,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "重庆资源与环境保护职业学院",
@@ -274521,7 +274937,7 @@
     "province": "陕西",
     "cohort_year": 2020,
     "total_graduates": 672,
-    "dest_rate": null,
+    "dest_rate": 0.7455,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -274533,7 +274949,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/sxs/sxs%20(22).pdf",
     "sha256": "bb4c667977e72a3550912e8531a9cba14f3f4c0bccb5119d3e99f2646034193e",
     "local_archive": "gdrive:1ZwW8F6iqJeUoRqJfs7oZta6NDDjvsZS4/2020_陕西省_铜川职业技术学院_14669_bb4c6679.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col"
   },
   {
     "uni_name_cn": "铜川职业技术学院",
@@ -275452,7 +275868,7 @@
     "province": "辽宁",
     "cohort_year": 2020,
     "total_graduates": 2299,
-    "dest_rate": null,
+    "dest_rate": 0.7279,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -275464,8 +275880,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/liaoning/liaoning%20(12).pdf",
     "sha256": "5aead3c0ff330b724aa072a7050add3395851e72a00c06c73bd69ce2522e83b2",
     "local_archive": "gdrive:1ZNvLvglxMHRRXvq51M6mSbsVwvIki4Es/2020_辽宁省_锦州师范高等专科学校_14437_5aead3c0.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "monthly_income_rmb": 2283.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "monthly_income_rmb": 2283.0,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "锦州师范高等专科学校",
@@ -276333,7 +276751,7 @@
     "province": "吉林",
     "cohort_year": 2021,
     "total_graduates": 494,
-    "dest_rate": null,
+    "dest_rate": 0.83,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.3077,
@@ -276345,9 +276763,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/jilin/jilin%20(20).pdf",
     "sha256": "de1f0a5fc710a761a47f1d1d0ad581119c6658fe5056b354ae120dda6343f894",
     "local_archive": "gdrive:1pOBJMNW4PDOJHGeavhdloOEqXhCMZRhc/2021_吉林省_长春健康职业学院_15683_de1f0a5f.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3200.7,
-    "major_match_rate": 0.7224
+    "major_match_rate": 0.7224,
+    "detected_cohort_year": 2021,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "长春健康职业学院",
@@ -281224,7 +281644,7 @@
     "province": "福建",
     "cohort_year": 2018,
     "total_graduates": 1239,
-    "dest_rate": null,
+    "dest_rate": 0.9794,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -281236,9 +281656,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/fujian/fujian%20(23).pdf",
     "sha256": "9e9496ce93f1ca14ae2e3f190381156fb2186b3a4070868f2bb13a155cf2cb01",
     "local_archive": "gdrive:1iZzGsUcdn6okC4mwPZLcVm3RPaEWEor1/2018_福建省_闽江师范高等专科学校_9094_9e9496ce.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 3768.5,
-    "full_time_students": 5406
+    "full_time_students": 5406,
+    "detected_cohort_year": 2018,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "闽江师范高等专科学校",
@@ -282962,7 +283384,7 @@
     "province": "新疆",
     "cohort_year": 2023,
     "total_graduates": 520,
-    "dest_rate": null,
+    "dest_rate": 0.8923,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -282974,9 +283396,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023_new/xx/xinjiang/xinjiang%20(2).pdf",
     "sha256": "f779045d2681b0b1cb3d6bb17404812fede26b898c480783b83c31a0ff73dc0c",
     "local_archive": "gdrive:1X4v_X0y0I4m3dHUzvGhvGDyyUA5sHU7A/2023_新疆维吾尔自治区_阿勒泰职业技术学院_24660_f779045d.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 2500.0,
-    "major_match_rate": 0.5
+    "major_match_rate": 0.5,
+    "detected_cohort_year": 2023,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "阿坝师范学院",
@@ -284309,7 +284733,7 @@
     "province": "陕西",
     "cohort_year": 2020,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 0.57,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -284321,7 +284745,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/sxs/sxs%20(13).pdf",
     "sha256": "38c20dfeff74bb3d05d27f4e9cf92bfff4cfa2d1dbda344ac65dbb2ab596dc7a",
     "local_archive": "gdrive:1ZwW8F6iqJeUoRqJfs7oZta6NDDjvsZS4/2020_陕西省_陕西旅游烹饪职业学院_14660_38c20dfe.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col"
   },
   {
     "uni_name_cn": "陕西旅游烹饪职业学院",
@@ -288241,7 +288665,7 @@
     "province": "山东",
     "cohort_year": 2020,
     "total_graduates": 3797,
-    "dest_rate": null,
+    "dest_rate": 0.98,
     "further_study_rate": 0.25,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -288253,8 +288677,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/shandong/shandong%20(23).pdf",
     "sha256": "be883e931de4239141321639f5759605e99041dabeb9a7f0278f2479fb30fe20",
     "local_archive": "gdrive:1aqlLJ-UmrmUJOaF7PsGjdnqGGuazgbcX/2020_山东省_青岛职业技术学院_14541_be883e93.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
-    "monthly_income_rmb": 4228.0
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "monthly_income_rmb": 4228.0,
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0
   },
   {
     "uni_name_cn": "青岛职业技术学院",
@@ -291054,7 +291480,7 @@
     "province": "安徽",
     "cohort_year": 2022,
     "total_graduates": 3034,
-    "dest_rate": null,
+    "dest_rate": 0.732,
     "further_study_rate": 0.3441,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -291066,11 +291492,13 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/anhui/anhui%20(62).pdf",
     "sha256": "cd6bab1114034092148636ca293494e1a06e4f1ce029901b34448c6b9a8463a0",
     "local_archive": "gdrive:1twfh2rJyZ52LbiUFG-GW9o5iPzCb2ZZe/2022_安徽省_马鞍山师范高等专科学校_16479_cd6bab11.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "monthly_income_rmb": 4292.0,
     "major_match_rate": 0.732,
     "employer_satisfaction": 0.9802,
-    "full_time_students": 10845
+    "full_time_students": 10845,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "马鞍山师范高等专科学校",
@@ -291816,7 +292244,7 @@
     "province": "河南",
     "cohort_year": 2020,
     "total_graduates": 1019,
-    "dest_rate": null,
+    "dest_rate": 0.9078,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -291828,7 +292256,10 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/henan/henan%20(29).pdf",
     "sha256": "b1cd0d908f5a06626402170e64dad6de53cbb35f454dd3eb9fdc274e7969d7d8",
     "local_archive": "gdrive:1hToUhLAwGQ74VOkCvYZU7bmjqA-Kdabr/2020_河南省_鹤壁汽车工程职业学院_14034_b1cd0d90.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
+    "detected_cohort_year": 2020,
+    "has_scorecard": 0,
+    "monthly_income_rmb": 2630.0
   },
   {
     "uni_name_cn": "鹤壁汽车工程职业学院",
@@ -293578,7 +294009,7 @@
     "province": "福建",
     "cohort_year": 2019,
     "total_graduates": 320,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -293590,7 +294021,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2020/xx/fujian/fujian%20(19).pdf",
     "sha256": "2e4f4e781ef6c56695c207d1131a31a65bd9f5863bf987316d771a653b3031bd",
     "local_archive": "gdrive:1aKGfT7Zlw8vjE4rJFDk58qQkxl1TIv8b/2019_福建省_黎明职业大学_12334_2e4f4e78.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 3867.0,
     "major_match_rate": 0.9007
   },
@@ -293837,7 +294268,7 @@
     "province": "黑龙江",
     "cohort_year": 2022,
     "total_graduates": 2674,
-    "dest_rate": null,
+    "dest_rate": 0.9114,
     "further_study_rate": 0.1148,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -293849,9 +294280,11 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2023/xx/hlj/hlj%20(27).pdf",
     "sha256": "55f57da3969b316296f0ac6b020f4ab9c9b9d297b31ff1452f0a9d16943fb461",
     "local_archive": "gdrive:1cpQMrIhQfg7Z02IHSDJ81VPkHIHIONE7/2022_黑龙江省_黑龙江三江美术职业学院_16955_55f57da3.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_local",
     "major_match_rate": 0.7954,
-    "employer_satisfaction": 0.98
+    "employer_satisfaction": 0.98,
+    "detected_cohort_year": 2022,
+    "has_scorecard": 1
   },
   {
     "uni_name_cn": "黑龙江三江美术职业学院",
@@ -294227,8 +294660,8 @@
     "uni_tier": "Vocational_College_Public",
     "province": "黑龙江",
     "cohort_year": 2018,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 493,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -294240,7 +294673,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2019/xx/hlj/hlj%20(14).pdf",
     "sha256": "654a0bb2f10415ecca51fe26090315a65e0d953f9dffb7eaa3e514702c95485a",
     "local_archive": "gdrive:1qZpm-ztpDoBal8pZjCHQtL_PiYXk85qj/2018_黑龙江省_黑龙江公安警官职业学院_9409_654a0bb2.pdf",
-    "extraction_method": "tech_net_cn_official_pdf",
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio",
     "monthly_income_rmb": 3300.0
   },
   {
@@ -294270,7 +294703,7 @@
     "province": "黑龙江",
     "cohort_year": 2020,
     "total_graduates": null,
-    "dest_rate": null,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -294282,15 +294715,15 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2021/xx/hlj/hlj%20(15).pdf",
     "sha256": "c14186668637735d03ee1eba11637d0b9dd6670093b4c85721b0cab89ecd163f",
     "local_archive": "gdrive:1ie8Usu7hdEvz0l8-moIQ08lPxDg-Qqof/2020_黑龙江省_黑龙江公安警官职业学院_14104_c1418666.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_1col"
   },
   {
     "uni_name_cn": "黑龙江公安警官职业学院",
     "uni_tier": "Vocational_College_Public",
     "province": "黑龙江",
     "cohort_year": 2021,
-    "total_graduates": null,
-    "dest_rate": null,
+    "total_graduates": 350,
+    "dest_rate": 1.0,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -294302,7 +294735,7 @@
     "source_url": "https://www.tech.net.cn/upfiles/zlbg2022/xx/hlj/hlj%20(15).pdf",
     "sha256": "4435775649e7a584621ce4e8d0ac268e5b2ec44b44e91ec996a17a856cc5f698",
     "local_archive": "gdrive:1R7RolHxt_3XzW8cL3sxYyrpDLmv_mF6H/2021_黑龙江省_黑龙江公安警官职业学院_15508_44357756.pdf",
-    "extraction_method": "tech_net_cn_official_pdf"
+    "extraction_method": "tech_net_cn_official_pdf_i2_ok_ratio"
   },
   {
     "uni_name_cn": "黑龙江公安警官职业学院",

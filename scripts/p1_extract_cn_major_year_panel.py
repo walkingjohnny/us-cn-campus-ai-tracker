@@ -366,18 +366,59 @@ def _parse_single_pdf(args: tuple[str, str, int]) -> list[dict[str, Any]]:
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--incremental", action="store_true", help="Keep existing P1 parquet rows and only scan newly added Campaign A/E/F/G/H/I PDFs")
+    args = ap.parse_args()
+
     reg = json.loads(REGISTRY_JSON.read_text(encoding="utf-8"))
     reg_map = {r["uni_name_cn"]: r for r in reg}
-    # Sort longest names first to avoid substring collisions
     reg_names_sorted = sorted(reg_map.keys(), key=len, reverse=True)
     reg_name_set = set(reg_map.keys())
 
-    # Gather all 1,631 local official PDFs
-    pdf_files = sorted(
-        glob.glob(str(ROOT / "data/cn_uni_archive/*.pdf"))
-        + glob.glob(str(ROOT / "data/eol_emp_reports/pdfs/*.pdf"))
-        + glob.glob(str(ROOT / "data/undergrad_quality/raw_pdfs/**/*.pdf"), recursive=True)
+    existing_rows: list[dict[str, Any]] = []
+    seen_sha: set[str] = set()
+    if args.incremental and OUT_PQ.exists():
+        old_df = pd.read_parquet(OUT_PQ)
+        existing_rows = old_df.to_dict(orient="records")
+        # Also record sha256_16 of all previously scanned original PDFs so we never re-parse them
+        orig_pdfs = (
+            glob.glob(str(ROOT / "data/cn_uni_archive/*.pdf"))
+            + glob.glob(str(ROOT / "data/eol_emp_reports/pdfs/*.pdf"))
+            + glob.glob(str(ROOT / "data/undergrad_quality/raw_pdfs/**/*.pdf"), recursive=True)
+        )
+        for op in orig_pdfs:
+            try:
+                seen_sha.add(hashlib.sha256(Path(op).read_bytes()).hexdigest()[:16])
+            except Exception:
+                pass
+        for r in existing_rows:
+            if r.get("sha256_16"):
+                seen_sha.add(str(r["sha256_16"]))
+        print(f"[P1 Incremental] Loaded {len(existing_rows)} existing verified rows; skipping {len(seen_sha)} already-scanned PDFs.", flush=True)
+
+    # Gather ALL local official PDFs across original + Campaign A/E/F/G/H/I archives
+    raw_pdf_files = sorted(
+        ([] if args.incremental else glob.glob(str(ROOT / "data/cn_uni_archive/*.pdf")))
+        + ([] if args.incremental else glob.glob(str(ROOT / "data/eol_emp_reports/pdfs/*.pdf")))
+        + ([] if args.incremental else glob.glob(str(ROOT / "data/undergrad_quality/raw_pdfs/**/*.pdf"), recursive=True))
+        + glob.glob(str(ROOT / "data/undergrad_quality/campaign_a_pdfs/**/*.pdf"), recursive=True)
+        + glob.glob(str(ROOT / "data/undergrad_quality/campaign_f/**/*.pdf"), recursive=True)
+        + glob.glob(str(ROOT / "data/vocational_2024_2025/**/*.pdf"), recursive=True)
+        + glob.glob(str(ROOT / "data/campaign_e_pdfs/**/*.pdf"), recursive=True)
+        + glob.glob(str(ROOT / "data/campaign_g/**/*.pdf"), recursive=True)
+        + glob.glob(str(ROOT / "data/campaign_h/**/*.pdf"), recursive=True)
+        + glob.glob(str(ROOT / "data/campaign_i/**/*.pdf"), recursive=True)
     )
+    pdf_files: list[str] = []
+    for p in raw_pdf_files:
+        try:
+            h = hashlib.sha256(Path(p).read_bytes()).hexdigest()[:16]
+        except Exception:
+            continue
+        if h not in seen_sha:
+            seen_sha.add(h)
+            pdf_files.append(p)
 
     jobs: list[tuple[str, str, int]] = []
     for p in pdf_files:
@@ -396,15 +437,25 @@ def main() -> int:
         if uni:
             jobs.append((p, uni, yr))
 
-    print(f"[P1] Scanning {len(jobs)} matched official PDFs across {os.cpu_count()} cores...")
+    print(f"[P1] Scanning {len(jobs)} new unique matched official PDFs across {os.cpu_count()} cores...", flush=True)
 
-    all_rows: list[dict[str, Any]] = []
-    with concurrent.futures.ProcessPoolExecutor(max_workers=min(16, os.cpu_count() or 8)) as ex:
-        for res in ex.map(_parse_single_pdf, jobs, chunksize=8):
-            if res:
-                all_rows.extend(res)
+    new_rows: list[dict[str, Any]] = []
+    done = 0
+    with concurrent.futures.ProcessPoolExecutor(max_workers=min(8, os.cpu_count() or 2)) as ex:
+        futs = [ex.submit(_parse_single_pdf, j) for j in jobs]
+        for fut in concurrent.futures.as_completed(futs):
+            done += 1
+            try:
+                res = fut.result()
+                if res:
+                    new_rows.extend(res)
+            except Exception:
+                pass
+            if done % 100 == 0 or done == len(jobs):
+                print(f"  [P1 {done}/{len(jobs)}] new_major_rows={len(new_rows)}", flush=True)
 
-    print(f"[P1] Raw extracted major-level rows: {len(all_rows)}")
+    print(f"[P1] Newly extracted raw major-level rows: {len(new_rows)} (existing={len(existing_rows)})", flush=True)
+    all_rows = existing_rows + new_rows
     if not all_rows:
         print("ERROR: Zero rows extracted!")
         return 1
@@ -416,13 +467,17 @@ def main() -> int:
     # Deduplicate on (uni_name_cn, cohort_year, degree_level, major_name_cn), preferring rows with graduates & further_study_rate
     dedup: dict[tuple[str, int, str, str], dict[str, Any]] = {}
     for r in all_rows:
-        key = (r["uni_name_cn"], int(r["cohort_year"]), r["degree_level"], r["major_name_cn"])
+        key = (str(r["uni_name_cn"]), int(r["cohort_year"]), str(r["degree_level"]), str(r["major_name_cn"]))
         cur = dedup.get(key)
-        score_new = (r["major_graduates"] is not None) + (r["major_further_study_rate"] is not None)
+        mg = r.get("major_graduates")
+        mf = r.get("major_further_study_rate")
+        score_new = int(mg is not None and not pd.isna(mg)) + int(mf is not None and not pd.isna(mf))
         if cur is None:
             dedup[key] = r
         else:
-            score_cur = (cur["major_graduates"] is not None) + (cur["major_further_study_rate"] is not None)
+            cmg = cur.get("major_graduates")
+            cmf = cur.get("major_further_study_rate")
+            score_cur = int(cmg is not None and not pd.isna(cmg)) + int(cmf is not None and not pd.isna(cmf))
             if score_new > score_cur:
                 dedup[key] = r
 
@@ -484,9 +539,9 @@ def main() -> int:
     }
     OUT_SUMMARY.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print("\n=== P1 CHINA SCHOOL × MAJOR × YEAR PANEL COMPLETE ===")
+    print("\n=== P1 CHINA SCHOOL × MAJOR × YEAR PANEL COMPLETE ===", flush=True)
     for k, v in summary.items():
-        print(f"  {k}: {v}")
+        print(f"  {k}: {v}", flush=True)
     return 0
 
 
