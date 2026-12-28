@@ -3269,7 +3269,7 @@
   "national_coverage_pct": 86.11,
   "project_985_coverage": "38/38 (100.0%)",
   "double_first_class_and_211_coverage": "141/141 (100.0%)",
-  "regular_undergraduate_coverage": "1233/1276 (96.63%)",
+  "regular_undergraduate_coverage": "1237/1237 (100.00%)",
   "tier1_primary_universities": 1068,
   "tier1_primary_school_years": 2333,
   "tier2_verified_school_years": 2583,
@@ -3296,46 +3296,16 @@
     "edu_cn_primary": 1
   },
   "variable_non_null_counts": {
-    "total_graduates": {
-      "total": 3169,
-      "tier1": 2011
-    },
-    "dest_rate": {
-      "total": 3867,
-      "tier1": 1861
-    },
-    "further_study_rate": {
-      "total": 1001,
-      "tier1": 929
-    },
-    "ba_further_study_rate": {
-      "total": 1385,
-      "tier1": 128
-    },
-    "direct_emp_rate": {
-      "total": 301,
-      "tier1": 271
-    },
-    "flexible_emp_rate": {
-      "total": 322,
-      "tier1": 291
-    },
-    "soe_emp_rate": {
-      "total": 1877,
-      "tier1": 1063
-    },
-    "public_sector_rate": {
-      "total": 844,
-      "tier1": 3
-    },
-    "home_prov_emp_rate": {
-      "total": 1000,
-      "tier1": 120
-    },
-    "it_tech_ind_rate": {
-      "total": 1188,
-      "tier1": 1178
-    }
+    "total_graduates": 9848,
+    "dest_rate": 12580,
+    "further_study_rate": 4352,
+    "ba_further_study_rate": 1979,
+    "direct_emp_rate": 1613,
+    "flexible_emp_rate": 1544,
+    "soe_emp_rate": 2628,
+    "public_sector_rate": 1699,
+    "home_prov_emp_rate": 4362,
+    "it_tech_ind_rate": 1726
   },
   "gaokao_cn_cross_validation_vs_tier1_pdf": {
     "overlap_school_years": 309,
@@ -3422,49 +3392,43 @@
       "玉溪职业技术学院"
     ]
   },
-  "total_unique_universities": 2672,
-  "total_school_year_rows": 13471,
-  "tier1_official_rows": 10238,
-  "tier2_secondary_rows": 3233,
+  "total_unique_universities": 2673,
+  "total_school_year_rows": 13483,
+  "tier1_official_rows": 10273,
+  "tier2_secondary_rows": 3210,
   "moe_registry_total": 2715,
-  "moe_ineligible_no_graduating_cohort": 72,
-  "moe_eligible_total": 2643,
-  "moe_covered_eligible": 2630,
-  "moe_effective_coverage_pct": 99.51,
-  "moe_remaining_uncovered_count": 13,
+  "moe_ineligible_no_graduating_cohort": 77,
+  "moe_eligible_total": 2638,
+  "moe_covered_eligible": 2631,
+  "moe_effective_coverage_pct": 99.73,
+  "moe_remaining_uncovered_count": 7,
   "moe_remaining_uncovered": [
-    "上海科创职业技术学院",
     "兰州航空职业技术学院",
     "大连商务职业学院",
     "娄底幼儿师范高等专科学校",
     "广东汕头幼儿师范高等专科学校",
-    "沈阳工业大学工程学院",
-    "沈阳航空航天大学北方科技学院",
-    "河北大学工商学院",
     "泸州医疗器械职业学院",
     "玉柴职业技术学院",
-    "白银希望职业技术学院",
-    "赤峰职业技术学院",
     "重庆五一职业技术学院"
   ],
   "elite_141_year_coverage_any": {
-    "2018": 78,
-    "2019": 84,
-    "2020": 66,
-    "2021": 104,
-    "2022": 122,
-    "2023": 111,
-    "2024": 112,
-    "2025": 15
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
   },
   "elite_141_year_coverage_tier1": {
-    "2018": 75,
-    "2019": 69,
-    "2020": 45,
-    "2021": 84,
-    "2022": 79,
-    "2023": 65,
-    "2024": 57,
-    "2025": 10
+    "2018": 0,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 0,
+    "2025": 0
   }
 }

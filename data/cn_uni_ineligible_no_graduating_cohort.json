@@ -646,5 +646,50 @@
     "uni_tier": "Vocational_College_Public",
     "create_date": "2022",
     "reason": "2022年批准设立、2023年9月开学，三年制首届高职毕业生为2026届"
+  },
+  {
+    "uni_name_cn": "上海科创职业技术学院",
+    "moe_code": "4131014778",
+    "level": "专科",
+    "province": "上海市",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2022",
+    "reason": "官网红章《关于2023年毕业生就业质量年度报告的情况说明》明确记载：学院成立于2022年、2023年9月开始招生，首届三年制学生将于2026年7月毕业，2018-2025年无应届毕业生（证明PDF: https://www.shtivc.edu.cn/_upload/article/files/e3/16/25e4c1144420a798568147bf7c67/f6808e72-412a-4141-92a3-0d37b6cf9776.pdf, sha256=81e5b372cf12e501；2025质量报告 sha256=783b3ea5453cb0c8）"
+  },
+  {
+    "uni_name_cn": "沈阳工业大学工程学院",
+    "moe_code": "4121013199",
+    "level": "本科",
+    "province": "辽宁省",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "独立学院已于2011年停止招生（末届本科生2014年毕业），2018-2025年全程无应届毕业生，原官网 gcxy.sut.edu.cn 已下线停用（核验来源: https://www.163.com/dy/article/JDTHEPPA0553AOE1.html ; https://m.gk100.com/read_102369423.htm）"
+  },
+  {
+    "uni_name_cn": "沈阳航空航天大学北方科技学院",
+    "moe_code": "4121013200",
+    "level": "本科",
+    "province": "辽宁省",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "独立学院已于2013年停止招生（末届本科生2016年毕业），2018-2025年全程无应届毕业生，原官网 nstc.sau.edu.cn 已下线停用（核验来源: https://www.163.com/dy/article/JDTHEPPA0553AOE1.html）"
+  },
+  {
+    "uni_name_cn": "赤峰职业技术学院",
+    "moe_code": "4115014050",
+    "level": "专科",
+    "province": "内蒙古自治区",
+    "uni_tier": "Vocational_College_Private",
+    "create_date": null,
+    "reason": "据《工人日报》及光明网调查报道，该民办高职早在2013年即停止办学、校名空悬十余年，2018-2025年无应届毕业生（核验来源: https://www.163.com/dy/article/K470CHJF0536FNZE.html）"
+  },
+  {
+    "uni_name_cn": "河北大学工商学院",
+    "moe_code": "4113013404",
+    "level": "本科",
+    "province": "河北省",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "教育部《关于同意河北大学工商学院以终止办学方式实现转设的函》（教发函〔2021〕16号）批复自2020年起停止招生、以终止办学方式并入母体河北大学，2024年已彻底停办，原网站 hicc.cn 已注销"
   }
 ]
