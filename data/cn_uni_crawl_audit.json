@@ -3422,16 +3422,16 @@
       "玉溪职业技术学院"
     ]
   },
-  "total_unique_universities": 2669,
-  "total_school_year_rows": 11966,
-  "tier1_official_rows": 9385,
-  "tier2_secondary_rows": 2581,
+  "total_unique_universities": 2671,
+  "total_school_year_rows": 13383,
+  "tier1_official_rows": 10080,
+  "tier2_secondary_rows": 3303,
   "moe_registry_total": 2715,
   "moe_ineligible_no_graduating_cohort": 72,
   "moe_eligible_total": 2643,
-  "moe_covered_eligible": 2629,
-  "moe_effective_coverage_pct": 99.47,
-  "moe_remaining_uncovered_count": 14,
+  "moe_covered_eligible": 2630,
+  "moe_effective_coverage_pct": 99.51,
+  "moe_remaining_uncovered_count": 13,
   "moe_remaining_uncovered": [
     "上海科创职业技术学院",
     "兰州航空职业技术学院",
@@ -3445,8 +3445,7 @@
     "玉柴职业技术学院",
     "白银希望职业技术学院",
     "赤峰职业技术学院",
-    "重庆五一职业技术学院",
-    "陇东学院"
+    "重庆五一职业技术学院"
   ],
   "elite_141_year_coverage_any": {
     "2018": 78,

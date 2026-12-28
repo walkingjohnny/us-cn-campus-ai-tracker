@@ -54,9 +54,12 @@ from urllib.parse import urljoin, urlparse
 
 import pandas as pd
 import requests
+import socket
+import urllib3.util.connection as urllib3_cn
 from bs4 import BeautifulSoup
 
 requests.packages.urllib3.disable_warnings()  # type: ignore[attr-defined]
+urllib3_cn.allowed_gai_family = lambda: socket.AF_INET
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "data" / "undergrad_quality"
@@ -393,7 +396,7 @@ def parse_dxsbb_sections(text: str) -> list[dict[str, Any]]:
     return rows
 
 
-def stage_discover(tier: str, workers_dxsbb: int = 8, workers_edu: int = 30) -> None:
+def stage_discover(tier: str, workers_dxsbb: int = 10, workers_edu: int = 40) -> None:
     targets = load_targets(tier)
     print(f"[Discover] Tier={tier} | Targets={len(targets)}", flush=True)
 
@@ -424,7 +427,7 @@ def stage_discover(tier: str, workers_dxsbb: int = 8, workers_edu: int = 30) -> 
         s.headers.update(HEADERS)
         for attempt in range(2):
             try:
-                r = s.get(url, timeout=(4, 8))
+                r = s.get(url, timeout=(3.5, 7))
                 if r.status_code == 200 and len(r.content) > 2500:
                     r.encoding = r.apparent_encoding or "utf-8"
                     soup = BeautifulSoup(r.text, "html.parser")
@@ -445,7 +448,7 @@ def stage_discover(tier: str, workers_dxsbb: int = 8, workers_edu: int = 30) -> 
                         "sections": sections,
                     }
             except Exception:
-                time.sleep(0.3 * (attempt + 1))
+                time.sleep(0.25 * (attempt + 1))
         return nm, {"uni_name_cn": nm, "dxsbb_url": url, "error": "fetch_failed", "cited_urls": [], "sections": []}
 
     if need_dxsbb:
@@ -456,12 +459,12 @@ def stage_discover(tier: str, workers_dxsbb: int = 8, workers_edu: int = 30) -> 
                 nm, payload = fut.result()
                 dxsbb_cache[nm] = payload
                 done += 1
-                if done % 20 == 0 or done == len(need_dxsbb):
+                if done % 50 == 0 or done == len(need_dxsbb):
                     DXSBB_PARSED_JSON.write_text(json.dumps(dxsbb_cache, ensure_ascii=False, indent=2), encoding="utf-8")
                     ok_sec = sum(1 for v in dxsbb_cache.values() if v.get("sections"))
                     print(f"  [dxsbb] {done}/{len(need_dxsbb)} fetched | unis_with_sections={ok_sec}", flush=True)
 
-    # Step 1B: Direct .edu.cn multi-year quality report portal discovery (strict 12s budget/uni)
+    # Step 1B: Direct .edu.cn multi-year quality report portal discovery (strict 8s budget/uni)
     disc_cache: dict[str, Any] = {}
     if DISCOVERED_URLS_JSON.exists():
         disc_cache = json.loads(DISCOVERED_URLS_JSON.read_text(encoding="utf-8"))
@@ -479,7 +482,6 @@ def stage_discover(tier: str, workers_dxsbb: int = 8, workers_edu: int = 30) -> 
         found_reports: dict[str, dict[str, Any]] = {}
         list_seeds: list[str] = []
 
-        # 1. Seed directly from dxsbb cited official URLs!
         drec = dxsbb_cache.get(nm, {})
         for sec in drec.get("sections", []):
             yr = sec.get("cohort_year")
@@ -503,20 +505,19 @@ def stage_discover(tier: str, workers_dxsbb: int = 8, workers_edu: int = 30) -> 
             list_seeds.extend([
                 f"https://xxgk.{dom}/",
                 f"http://xxgk.{dom}/",
-                f"https://gk.{dom}/",
                 f"https://jwc.{dom}/",
             ])
-        list_seeds = list(dict.fromkeys(list_seeds))[:6]
+        list_seeds = list(dict.fromkeys(list_seeds))[:4]
 
         visited: set[str] = set()
         queue_lvl2: list[str] = []
 
         def _scan_page(page_url: str, depth: int) -> None:
-            if page_url in visited or len(visited) >= 8 or (time.monotonic() - t0) > 12.0:
+            if page_url in visited or len(visited) >= 6 or (time.monotonic() - t0) > 8.0:
                 return
             visited.add(page_url)
             try:
-                r = s.get(page_url, timeout=(2.5, 4.5), verify=False)
+                r = s.get(page_url, timeout=(2.0, 3.8), verify=False)
                 if r.status_code != 200:
                     return
                 ct = (r.headers.get("Content-Type") or "").lower()
@@ -559,14 +560,14 @@ def stage_discover(tier: str, workers_dxsbb: int = 8, workers_edu: int = 30) -> 
                 return
 
         for seed in list_seeds:
-            if (time.monotonic() - t0) > 12.0:
+            if (time.monotonic() - t0) > 8.0:
                 break
             _scan_page(seed, depth=0)
             yrs_now = {v["cohort_year"] for v in found_reports.values() if v.get("cohort_year")}
-            if len(yrs_now) >= 6 and (2025 in yrs_now or 2024 in yrs_now):
+            if len(yrs_now) >= 5 and (2025 in yrs_now or 2024 in yrs_now):
                 break
-        for q2 in queue_lvl2[:4]:
-            if (time.monotonic() - t0) > 12.0:
+        for q2 in queue_lvl2[:3]:
+            if (time.monotonic() - t0) > 8.0:
                 break
             _scan_page(q2, depth=1)
 
@@ -587,7 +588,7 @@ def stage_discover(tier: str, workers_dxsbb: int = 8, workers_edu: int = 30) -> 
                 nm, payload = fut.result()
                 disc_cache[nm] = payload
                 done += 1
-                if done % 20 == 0 or done == len(target_objs):
+                if done % 50 == 0 or done == len(target_objs):
                     DISCOVERED_URLS_JSON.write_text(json.dumps(disc_cache, ensure_ascii=False, indent=2), encoding="utf-8")
                     tot_r = sum(len(v["reports"]) for v in disc_cache.values())
                     print(f"  [edu-crawl] {done}/{len(target_objs)} unis | total discovered report URLs={tot_r}", flush=True)
@@ -925,7 +926,15 @@ def stage_mineru_submit(tier: str, batch_size: int = 40, max_batches: int = 12) 
                 rec_copy["pdf_url"] = pdf_url
                 queue.append(rec_copy)
 
-    print(f"[MinerU Submit] Tier={tier} | Queue={len(queue)} PDFs | batch_size={batch_size}")
+    # Prioritize post-ChatGPT cohorts (2025->2022) and PDFs missing dest_rate completely
+    def _prio(r: dict[str, Any]) -> tuple[int, int, int]:
+        has_dr = 1 if (r.get("metrics") or {}).get("dest_rate") is not None else 0
+        yr = int(r.get("cohort_year") or 0)
+        ok_flag = 0 if r.get("status") == "ok" else 1
+        return (has_dr, -yr, ok_flag)
+
+    queue.sort(key=_prio)
+    print(f"[MinerU Submit] Tier={tier} | Queue={len(queue)} PDFs | batch_size={batch_size} (sorted by missing dest_rate & 2025->2018)", flush=True)
     if not queue:
         return
 
@@ -990,30 +999,39 @@ def stage_mineru_submit(tier: str, batch_size: int = 40, max_batches: int = 12) 
 
 
 def stage_mineru_harvest(wait_seconds: int = 120) -> None:
-    """Polls and harvests all completed MinerU v4 batches, saving parsed metrics to JSONL."""
+    """Polls and incrementally harvests all completed MinerU v4 items, saving parsed metrics to JSONL."""
     api_key = os.environ.get("MINERU_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("MINERU_API_KEY is not set in environment!")
     if not MINERU_PENDING_JSON.exists():
-        print("[MinerU Harvest] No pending batches file.")
+        print("[MinerU Harvest] No pending batches file.", flush=True)
         return
     pending = json.loads(MINERU_PENDING_JSON.read_text(encoding="utf-8"))
     if not pending:
-        print("[MinerU Harvest] 0 pending batches.")
+        print("[MinerU Harvest] 0 pending batches.", flush=True)
         return
+
+    harvested_ids: set[str] = set()
+    if MINERU_RESULTS_JSONL.exists():
+        for ln in MINERU_RESULTS_JSONL.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                if r.get("data_id"):
+                    harvested_ids.add(r["data_id"])
 
     headers = {"Authorization": f"Bearer {api_key}"}
     deadline = time.time() + wait_seconds
 
     while pending:
         still_open = False
+        new_any = False
         for bid in list(pending.keys()):
             binfo = pending[bid]
             meta_by_id = {it["data_id"]: it for it in binfo["items"]}
             r = requests.get(MINERU_V4_BATCH_GET.format(batch_id=bid), headers=headers, timeout=30)
             js = r.json()
             if r.status_code != 200 or js.get("code") != 0:
-                print(f"  [MinerU Harvest] batch {bid} query err: {js}")
+                print(f"  [MinerU Harvest] batch {bid} query err: {js}", flush=True)
                 still_open = True
                 continue
             extract_list = js.get("data", {}).get("extract_result", [])
@@ -1021,52 +1039,62 @@ def stage_mineru_harvest(wait_seconds: int = 120) -> None:
             for er in extract_list:
                 states[er.get("state", "unknown")] += 1
             in_prog = sum(v for k, v in states.items() if k not in ("done", "failed"))
-            print(f"  [MinerU Harvest] batch {bid}: {dict(states)}")
-            if in_prog > 0:
-                still_open = True
-                continue
 
-            # All items finished (done or failed) -> download full.md concurrently
-            def _fetch_md(er: dict[str, Any]) -> dict[str, Any]:
-                did = er.get("data_id", "")
-                meta = meta_by_id.get(did, {})
-                out = dict(meta)
-                out["mineru_state"] = er.get("state")
-                out["mineru_err"] = er.get("err_msg")
-                zurl = er.get("full_zip_url")
-                if er.get("state") == "done" and zurl:
-                    try:
-                        zr = requests.get(zurl, timeout=45)
-                        zf = zipfile.ZipFile(io.BytesIO(zr.content))
-                        md_name = next((n for n in zf.namelist() if n.endswith("full.md")), None)
-                        md_txt = zf.read(md_name).decode("utf-8", "ignore") if md_name else ""
-                        clean = mineru_md_to_clean_lines(md_txt)
-                        yr = meta.get("cohort_year") or infer_cohort_year(clean[:2500], meta.get("pdf_url", ""))
-                        out["cohort_year"] = yr
-                        out["text_len"] = len(clean)
-                        out["metrics"] = extract_undergrad_metrics(clean, cohort_year=yr)
-                    except Exception as e:
-                        out["mineru_err"] = str(e)[:80]
+            ready = [
+                er for er in extract_list
+                if er.get("state") in ("done", "failed") and er.get("data_id") not in harvested_ids
+            ]
+            print(f"  [MinerU Harvest] batch {bid}: {dict(states)} | new_ready={len(ready)}", flush=True)
+
+            if ready:
+                def _fetch_md(er: dict[str, Any]) -> dict[str, Any]:
+                    did = er.get("data_id", "")
+                    meta = meta_by_id.get(did, {})
+                    out = dict(meta)
+                    out["mineru_state"] = er.get("state")
+                    out["mineru_err"] = er.get("err_msg")
+                    zurl = er.get("full_zip_url")
+                    if er.get("state") == "done" and zurl:
+                        try:
+                            zr = requests.get(zurl, timeout=45)
+                            zf = zipfile.ZipFile(io.BytesIO(zr.content))
+                            md_name = next((n for n in zf.namelist() if n.endswith("full.md")), None)
+                            md_txt = zf.read(md_name).decode("utf-8", "ignore") if md_name else ""
+                            clean = mineru_md_to_clean_lines(md_txt)
+                            yr = meta.get("cohort_year") or infer_cohort_year(clean[:2500], meta.get("pdf_url", ""))
+                            out["cohort_year"] = yr
+                            out["text_len"] = len(clean)
+                            out["metrics"] = extract_undergrad_metrics(clean, cohort_year=yr)
+                        except Exception as e:
+                            out["mineru_err"] = str(e)[:80]
+                            out["metrics"] = {}
+                    else:
                         out["metrics"] = {}
-                else:
-                    out["metrics"] = {}
-                return out
+                    return out
 
-            with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
-                harvested = list(ex.map(_fetch_md, extract_list))
+                with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+                    harvested = list(ex.map(_fetch_md, ready))
 
-            with MINERU_RESULTS_JSONL.open("a", encoding="utf-8") as fh:
-                for hrec in harvested:
-                    fh.write(json.dumps(hrec, ensure_ascii=False) + "\n")
-            del pending[bid]
-            MINERU_PENDING_JSON.write_text(json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8")
-            ok_cnt = sum(1 for x in harvested if x.get("mineru_state") == "done")
-            dest_cnt = sum(1 for x in harvested if (x.get("metrics") or {}).get("dest_rate") is not None)
-            print(f"  [MinerU Harvest] CLOSED batch {bid}: done={ok_cnt}/{len(harvested)} | dest_rate_extracted={dest_cnt}")
+                with MINERU_RESULTS_JSONL.open("a", encoding="utf-8") as fh:
+                    for hrec in harvested:
+                        fh.write(json.dumps(hrec, ensure_ascii=False) + "\n")
+                        if hrec.get("data_id"):
+                            harvested_ids.add(hrec["data_id"])
+                new_any = True
+                ok_cnt = sum(1 for x in harvested if x.get("mineru_state") == "done")
+                dest_cnt = sum(1 for x in harvested if (x.get("metrics") or {}).get("dest_rate") is not None)
+                print(f"    -> Harvested {len(harvested)} items (done={ok_cnt}, dest_rate={dest_cnt})", flush=True)
+
+            if in_prog == 0:
+                del pending[bid]
+                MINERU_PENDING_JSON.write_text(json.dumps(pending, ensure_ascii=False, indent=2), encoding="utf-8")
+                print(f"  [MinerU Harvest] CLOSED batch {bid}", flush=True)
+            else:
+                still_open = True
 
         if not pending or not still_open or time.time() >= deadline:
             break
-        time.sleep(15)
+        time.sleep(15 if new_any else 20)
 
 
 def stage_export(tier: str) -> None:
@@ -1256,8 +1284,14 @@ def stage_archive_gdrive(tier: str) -> None:
 
     for zp in bundles:
         cmd = ["gdrive", "mutate", "upload", str(zp), "--parent", GDRIVE_UNDERGRAD_FOLDER_ID]
-        print(f"  [GDrive] Uploading {zp.name}...")
-        subprocess.run(cmd, check=True)
+        print(f"  [GDrive] Uploading {zp.name}...", flush=True)
+        for att in range(3):
+            res = subprocess.run(cmd)
+            if res.returncode == 0:
+                break
+            time.sleep(8)
+        else:
+            raise RuntimeError(f"Failed to upload {zp.name} after 3 attempts")
 
 
 def main() -> int:
