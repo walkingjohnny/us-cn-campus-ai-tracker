@@ -96,6 +96,13 @@ def main() -> int:
 
     # Build tech_name -> canonical MOE uni_name_cn alias map from tech_net_cn_missing_matches.json + exact norm matches
     alias_to_moe: dict[str, str] = {norm_name(r["uni_name_cn"]): r["uni_name_cn"] for r in reg}
+    # Verified 1-char official typo aliases on tech.net.cn ("专科学院" vs "专科学校")
+    for tech_alias, moe_canon in [
+        ("江西师范高等专科学院", "江西师范高等专科学校"),
+        ("盐城幼儿师范高等专科学院", "盐城幼儿师范高等专科学校"),
+    ]:
+        if moe_canon in moe_names:
+            alias_to_moe[norm_name(tech_alias)] = moe_canon
     if TECH_MATCHES_JSON.exists():
         mm = json.loads(TECH_MATCHES_JSON.read_text(encoding="utf-8"))
         for moe_u, items in mm.items():

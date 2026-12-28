@@ -6,21 +6,20 @@
   "unique_schools_with_pdf": 1699,
   "total_pdf_gb": 63.6,
   "non_null_metrics_school": {
-    "total_graduates": 11296,
-    "full_time_students": 4115,
+    "total_graduates": 11537,
+    "full_time_students": 4116,
     "dest_rate": 13716,
-    "home_prov_emp_rate": 2028,
-    "major_match_rate": 8215,
-    "monthly_income_rmb": 10047,
-    "employer_satisfaction": 1362,
-    "further_study_rate": 2286,
+    "home_prov_emp_rate": 2731,
+    "major_match_rate": 8213,
+    "monthly_income_rmb": 10734,
+    "employer_satisfaction": 1829,
+    "further_study_rate": 2916,
     "soe_emp_rate": 759,
     "it_tech_ind_rate": 230
   },
   "extraction_modes_ok": {
-    "pdftotext": 14516,
-    "pdftotext+mineru_vlm": 930,
-    "mineru_vlm_ocr": 181,
+    "pdftotext": 13706,
+    "pdftotext+mineru_vlm": 1921,
     "scanned_deferred": 10,
     "rapidocr_front_back": 1
   },
@@ -138,8 +137,8 @@
       "ok_pdfs": 1457,
       "school_ok": 1425,
       "dest_rate_parsed": 1350,
-      "graduates_parsed": 1142,
-      "income_parsed": 778,
+      "graduates_parsed": 1290,
+      "income_parsed": 1189,
       "pdf_gb": 10.79
     },
     "2023": {
@@ -147,8 +146,8 @@
       "ok_pdfs": 1481,
       "school_ok": 1450,
       "dest_rate_parsed": 1418,
-      "graduates_parsed": 1282,
-      "income_parsed": 1015,
+      "graduates_parsed": 1375,
+      "income_parsed": 1291,
       "pdf_gb": 13.6
     }
   }

@@ -520,5 +520,131 @@
     "uni_tier": "Vocational_College_Public",
     "create_date": null,
     "reason": "教育部编码 4165014827 属2023-2025年新设高校，尚未产生首届完整毕业生"
+  },
+  {
+    "uni_name_cn": "新疆农业大学科学技术学院",
+    "moe_code": "4165013559",
+    "level": "本科",
+    "province": "新疆维吾尔自治区",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "2021年正式终止办学（独立学院撤并），2018-2025有效面板外不适用常规披露"
+  },
+  {
+    "uni_name_cn": "西安电子科技大学长安学院",
+    "moe_code": "4161013685",
+    "level": "本科",
+    "province": "陕西省",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "已停止办学（界面新闻2026-07-08证实陕西已停办独立学院）"
+  },
+  {
+    "uni_name_cn": "长安大学兴华学院",
+    "moe_code": "4161014034",
+    "level": "本科",
+    "province": "陕西省",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "已停止办学（界面新闻2026-07-08证实陕西已停办独立学院）"
+  },
+  {
+    "uni_name_cn": "天津师范大学津沽学院",
+    "moe_code": "4112013896",
+    "level": "本科",
+    "province": "天津市",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "2018年起停招8年（2026年底拟转设落地宝坻区重建），无常规年度质量报告"
+  },
+  {
+    "uni_name_cn": "同济大学浙江学院",
+    "moe_code": "4133014206",
+    "level": "本科",
+    "province": "浙江省",
+    "uni_tier": "Regional_Applied_Private",
+    "create_date": null,
+    "reason": "2021年起停止招生（艾思科蓝2025-08-05证实处于停招/关停状态）"
+  },
+  {
+    "uni_name_cn": "青岛飞洋职业技术学院",
+    "moe_code": "4137013005",
+    "level": "专科",
+    "province": "山东省",
+    "uni_tier": "Vocational_College_Private",
+    "create_date": null,
+    "reason": "2014年起因办学问题被责令停止招生整改至今未恢复普通高职招生"
+  },
+  {
+    "uni_name_cn": "辽宁税务高等专科学校",
+    "moe_code": "4121011735",
+    "level": "专科",
+    "province": "辽宁省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "2000年起停止普通高等教育招生，现仅承担税务系统干部培训"
+  },
+  {
+    "uni_name_cn": "沈阳航空职业技术学院",
+    "moe_code": "4121012590",
+    "level": "专科",
+    "province": "辽宁省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": null,
+    "reason": "已长期停止普通专科招生（掌上高考/高考100网标注停招）"
+  },
+  {
+    "uni_name_cn": "秦皇岛工业职业技术学院",
+    "moe_code": "4113014788",
+    "level": "专科",
+    "province": "河北省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2023",
+    "reason": "2023年新设，本校2024年度官方质量报告计分卡明确显示毕业生初次就业人数为0人，首届专科毕业为2026届"
+  },
+  {
+    "uni_name_cn": "周口理工职业学院",
+    "moe_code": "4141014792",
+    "level": "专科",
+    "province": "河南省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2023",
+    "reason": "2023年经河南省政府批准成立并首招，三年制首届毕业生为2026届，2018-2025无届次"
+  },
+  {
+    "uni_name_cn": "保山职业学院",
+    "moe_code": "4153014783",
+    "level": "专科",
+    "province": "云南省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2023",
+    "reason": "2023年新设首招，保山市政府2026-02-09预算说明证实2026年为首届523名毕业生"
+  },
+  {
+    "uni_name_cn": "玉溪职业技术学院",
+    "moe_code": "4153014782",
+    "level": "专科",
+    "province": "云南省",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2022",
+    "reason": "2022年批准设立、2023年首次招生，三年制首届高职毕业生为2026届"
+  },
+  {
+    "uni_name_cn": "上海闵行职业技术学院",
+    "moe_code": "4131014779",
+    "level": "专科",
+    "province": "上海市",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2022",
+    "reason": "2022年筹设、2023年首招，解放日报2026-11-05证实2026年为首届354名毕业生（毕业去向落实率97.5%）"
+  },
+  {
+    "uni_name_cn": "上海现代化工职业学院",
+    "moe_code": "4131014780",
+    "level": "专科",
+    "province": "上海市",
+    "uni_tier": "Vocational_College_Public",
+    "create_date": "2022",
+    "reason": "2022年批准设立、2023年9月开学，三年制首届高职毕业生为2026届"
   }
 ]

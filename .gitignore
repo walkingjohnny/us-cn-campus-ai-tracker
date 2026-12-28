@@ -11,6 +11,12 @@ data/ncss_discovered_wechat_queue.json
 data/tech_net_cn/shards/
 data/tech_net_cn/yearly/
 data/tech_net_cn/state/mineru_refined_results.jsonl
+data/undergrad_quality/raw_pdfs/
+data/undergrad_quality/gdrive_zips/
+data/undergrad_quality/campaign_a_pdfs/
+data/undergrad_quality/state/fetched_reports.jsonl
+data/undergrad_quality/state/mineru_results.jsonl
+data/undergrad_quality/campaign_a_dxsbb_raw.json
 
 # Python & OS
 __pycache__/
