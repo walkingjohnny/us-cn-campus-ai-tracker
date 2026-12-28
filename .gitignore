@@ -21,6 +21,7 @@ data/undergrad_quality/campaign_a_dxsbb_raw.json
 data/vocational_2024_2025/raw_pdfs/
 data/vocational_2024_2025/gdrive_zips/
 data/vocational_2024_2025/state/
+data/eol_emp_reports/pdfs/
 
 # Python & OS
 __pycache__/
