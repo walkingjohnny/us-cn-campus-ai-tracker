@@ -1127,10 +1127,10 @@ def stage_export(tier: str) -> None:
                 continue
             rec = json.loads(ln)
             nm = rec.get("uni_name_cn")
-            if nm not in t_map or rec.get("status") != "ok":
+            pdf_url = rec.get("pdf_url") or (rec.get("url") if str(rec.get("url", "")).lower().endswith(".pdf") else None)
+            if nm not in t_map or (rec.get("status") != "ok" and (not pdf_url or pdf_url not in mineru_by_pdf)):
                 continue
             yr = rec.get("cohort_year")
-            pdf_url = rec.get("pdf_url")
             m = dict(rec.get("metrics") or {})
             mode = rec.get("extraction_mode") or "edu_pdf_pdftotext"
             if pdf_url and pdf_url in mineru_by_pdf:

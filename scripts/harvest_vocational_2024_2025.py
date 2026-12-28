@@ -101,21 +101,18 @@ def load_vocational_registry() -> list[dict[str, Any]]:
 def infer_voc_year(text: str, url: str = "") -> int | None:
     """Identifies 2024 or 2025 annual quality report year (excludes 2023/earlier & unrelated notices)."""
     t = text or ""
-    # Explicit 2025 / 2024 annual quality report
-    if re.search(r"2025\s*(?:年度|年)?[^\n]{0,12}(?:质量|年报)|质量(?:年度)?报告[（(]?\s*2025", t):
+    if re.search(r"2025\s*(?:年度|年|学年)?[^\n]{0,16}(?:质量|年报)|质量(?:年度)?报告[（(【\[]?\s*2025|2025\s*届", t):
         return 2025
-    if re.search(r"2024\s*(?:年度|年)?[^\n]{0,12}(?:质量|年报)|质量(?:年度)?报告[（(]?\s*2024", t):
+    if re.search(r"2024\s*(?:年度|年|学年)?[^\n]{0,16}(?:质量|年报)|质量(?:年度)?报告[（(【\[]?\s*2024|2024\s*届", t):
         return 2024
-    # Academic year fallback: 2024-2025 -> 2025, 2023-2024 -> 2024
     if re.search(r"2024\s*[-—–~～至]\s*2025", t):
         return 2025
     if re.search(r"2023\s*[-—–~～至]\s*2024", t):
         return 2024
-    # URL year hint ONLY if text clearly says 质量年度报告 / 质量报告
     if re.search(r"质量(?:年度)?报告|质量年报", t):
-        if "2025" in t or "2026" in url:
+        if "2025" in t or "2025" in url:
             return 2025
-        if "2024" in t or "/2025/" in url:
+        if "2024" in t or "2024" in url:
             return 2024
     return None
 
@@ -123,9 +120,13 @@ def infer_voc_year(text: str, url: str = "") -> int | None:
 def is_voc_quality_report_title(txt: str) -> bool:
     if not txt:
         return False
-    if re.search(r"信息公开|财务|预算|决算|采购|招标|招聘|职称|通知|编制工作|工作方案|企业年报|典型案例|服务贡献", txt):
+    if re.search(
+        r"编制工作|编制部署|工作方案|报送工作|企业年报|企业质量|参与高等职业|典型案例|服务贡献|财务|预算|决算|采购|招标|招聘|职称|资产|"
+        r"信息公开年度报告|信息公开工作报告|信息公开工作年度报告|法治工作|安全工作|党建|中职|中等职业",
+        txt,
+    ):
         return False
-    return bool(re.search(r"(?:高等职业教育|职业教育|教育)?质量(?:年度)?报告|质量年报|毕业生就业质量", txt))
+    return bool(re.search(r"(?:高等职业教育|职业教育|人才培养|教育教学|高职)?质量(?:年度)?报告|质量年报|毕业生就业质量", txt))
 
 
 def harvest_beijing_hub(voc_reg: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
@@ -345,6 +346,253 @@ def stage_discover(workers: int = 45, retry_empty: bool = False) -> None:
                 print(f"  [voc-discover] {done}/{len(todo)} | total_urls={tot} | 2024_unis={c24} | 2025_unis={c25}", flush=True)
 
 
+def stage_discover_v3(workers: int = 55) -> None:
+    """
+    Deep v3 discovery for all 1,439 MOE vocational colleges missing either 2024 or 2025:
+      1. Seeds from 849 cover-verified 2020-2023 official report URLs mined from local
+         `tech.net.cn` fulltext shards (`mined_2022_2023_official_urls.json`).
+      2. Derives exact CMS sibling list pages:
+         - Sudy Webplus `/c(\d+)a\d+/page.htm` -> `/{col}/list.htm`
+         - Hanweb Jcms `/art/.../art_(\d+)_\d+` -> `/col/col{col}/index.html`
+         - Boda `/info/(\d+)/\d+.htm` & generic articles -> opens 2023 article page to grab breadcrumb list URL!
+         - Direct year-named PDFs (`2023zlnb.pdf` -> tries `2024`/`2025` siblings).
+      3. Fixes truncated anchor text (`a.get("title")`), expanded nav columns (`人才培养`,
+         `专题专栏`, `通知公告`, `年度报告`, `质量报告`, `诊改`, `督导`, `信息公开`),
+         and uses real mined live hosts before falling back to registry domains.
+    """
+    vocs = load_vocational_registry()
+    disc: dict[str, Any] = json.loads(DISCOVERED_JSON.read_text(encoding="utf-8")) if DISCOVERED_JSON.exists() else {}
+    mined_path = STATE_DIR / "mined_2022_2023_official_urls.json"
+    mined_map: dict[str, list[str]] = json.loads(mined_path.read_text(encoding="utf-8")) if mined_path.exists() else {}
+
+    todo = []
+    for u in vocs:
+        nm = u["uni_name_cn"]
+        cur = disc.get(nm, {})
+        if cur.get("edu_crawled_v3"):
+            continue
+        yrs = {r.get("cohort_year") for r in cur.get("reports", [])}
+        if 2024 in yrs and 2025 in yrs:
+            continue
+        todo.append(u)
+
+    print(f"[Campaign C Discover-v3] Targets={len(todo)} (mined_2023_urls={len(mined_map)})", flush=True)
+
+    def _base_dom(host: str) -> str:
+        h = (host or "").lower().strip()
+        if not h:
+            return ""
+        parts = h.split(".")
+        if h.endswith((".edu.cn", ".com.cn", ".org.cn", ".net.cn", ".gov.cn")) and len(parts) >= 3:
+            return ".".join(parts[-3:])
+        return ".".join(parts[-2:]) if len(parts) >= 2 else h
+
+    def _crawl_v3(u: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+        t0 = time.monotonic()
+        nm = u["uni_name_cn"]
+        reg_dom = (u.get("root_domain") or "").strip().lower()
+        off_url = (u.get("official_url") or "").strip()
+        mined_urls = mined_map.get(nm, [])
+
+        s = requests.Session()
+        s.headers.update(HEADERS)
+
+        found: dict[str, dict[str, Any]] = {}
+        for old in (disc.get(nm, {}).get("reports") or []):
+            found[old["url"]] = old
+
+        # Allowed organization base domains (from both mined live URLs and registry)
+        allowed_bases: set[str] = set()
+        if reg_dom:
+            allowed_bases.add(_base_dom(reg_dom))
+        mined_hosts: list[str] = []
+        priority_seeds: list[str] = []
+        home_seeds: list[str] = []
+
+        for mu in mined_urls[:4]:
+            p = urlparse(mu)
+            h = (p.hostname or "").lower()
+            if not h:
+                continue
+            allowed_bases.add(_base_dom(h))
+            if h not in mined_hosts:
+                mined_hosts.append(h)
+            origin = f"{p.scheme}://{p.netloc}"
+            # Rule 1: Sudy Webplus exact list page!
+            ms = re.search(r"/c(\d+)a\d+/page\.htm", mu, re.I)
+            if ms:
+                priority_seeds.append(f"{origin}/{ms.group(1)}/list.htm")
+            # Rule 2: Hanweb Jcms exact list page!
+            mh = re.search(r"/art/\d+/\d+/\d+/art_(\d+)_\d+", mu, re.I)
+            if mh:
+                priority_seeds.append(f"{origin}/col/col{mh.group(1)}/index.html")
+            # Rule 3: Parent directory of mined report URL (unless root)
+            if p.path and p.path != "/" and not p.path.lower().endswith(".pdf"):
+                priority_seeds.append(mu)
+                parent = mu.rsplit("/", 1)[0] + "/"
+                if parent != origin + "/":
+                    priority_seeds.append(parent)
+            elif p.path.lower().endswith(".pdf"):
+                # Rule 4: Try year substitution 2023->2024/2025 on direct year-named PDFs
+                for ny in (2025, 2024):
+                    if "2023" in mu:
+                        priority_seeds.append(mu.replace("2023", str(ny)))
+                home_seeds.append(origin + "/")
+            home_seeds.append(origin + "/")
+            bd = _base_dom(h)
+            if bd and not h.startswith("www."):
+                home_seeds.append(f"https://www.{bd}/")
+                home_seeds.append(f"http://www.{bd}/")
+            if bd and not h.startswith("xxgk."):
+                home_seeds.append(f"https://xxgk.{bd}/")
+                home_seeds.append(f"http://xxgk.{bd}/")
+
+        if off_url:
+            home_seeds.append(off_url)
+        if reg_dom:
+            bd = _base_dom(reg_dom)
+            home_seeds.extend([f"https://www.{bd}/", f"http://www.{bd}/", f"https://xxgk.{bd}/", f"http://xxgk.{bd}/"])
+
+        priority_seeds = list(dict.fromkeys(priority_seeds))[:6]
+        home_seeds = list(dict.fromkeys(home_seeds))[:6]
+
+        def _same_org(url: str) -> bool:
+            h = (urlparse(url).hostname or "").lower()
+            return (not allowed_bases) or any(b and b in h for b in allowed_bases)
+
+        visited: set[str] = set()
+        q1: list[str] = []
+        q2: list[str] = []
+        cap_s = 15.0
+
+        def _have_both() -> bool:
+            yrs = {v.get("cohort_year") for v in found.values()}
+            return (2024 in yrs) and (2025 in yrs)
+
+        def _scan(page_url: str, depth: int) -> bool:
+            if page_url in visited or len(visited) >= 18 or (time.monotonic() - t0) > cap_s:
+                return False
+            visited.add(page_url)
+            try:
+                r = s.get(page_url, timeout=(2.5, 4.0), verify=False, stream=True)
+                if r.status_code != 200:
+                    r.close()
+                    return False
+                ct = (r.headers.get("Content-Type") or "").lower()
+                raw_buf = bytearray()
+                t_rd = time.monotonic()
+                for ch in r.iter_content(chunk_size=32768):
+                    raw_buf.extend(ch)
+                    if len(raw_buf) >= 1500000 or (time.monotonic() - t_rd) > 4.5:
+                        break
+                    if len(raw_buf) >= 16 and ("pdf" in ct or raw_buf[:4] == b"%PDF"):
+                        break
+                r.close()
+                raw_b = bytes(raw_buf)
+                if "pdf" in ct or raw_b[:4] == b"%PDF":
+                    yr = infer_voc_year(page_url, page_url)
+                    if yr in (2024, 2025):
+                        found[r.url] = {
+                            "url": r.url,
+                            "cohort_year": yr,
+                            "title": os.path.basename(urlparse(r.url).path)[:120],
+                            "via": f"v3_direct_pdf_d{depth}",
+                            "is_pdf": True,
+                        }
+                    return True
+                text_html = raw_b.decode("utf-8", errors="ignore")
+                if "charset=gb" in text_html[:1500].lower() or "gb2312" in ct or "gbk" in ct:
+                    text_html = raw_b.decode("gb18030", errors="ignore")
+                soup = BeautifulSoup(text_html, "html.parser")
+                for a in soup.find_all("a", href=True):
+                    href = a["href"].strip()
+                    if not href or href.startswith(("javascript:", "mailto:", "#", "tel:")):
+                        continue
+                    full = urljoin(r.url, href)
+                    low = full.lower()
+                    t_vis = a.get_text(" ", strip=True)
+                    t_att = (a.get("title") or "").strip()
+                    txt = t_att if len(t_att) > len(t_vis) else t_vis
+                    if is_voc_quality_report_title(txt):
+                        yr = infer_voc_year(txt, full)
+                        if yr in (2024, 2025):
+                            found[full] = {
+                                "url": full,
+                                "cohort_year": yr,
+                                "title": txt[:120],
+                                "via": f"v3_edu_d{depth}",
+                                "is_pdf": low.endswith(".pdf") or "download.jsp" in low or "virtual_attach_file.vsb" in low,
+                            }
+                        elif depth < 2 and _same_org(full) and full not in visited:
+                            (q1 if depth == 0 else q2).insert(0, full)
+                    elif depth == 0 and _same_org(full) and full not in visited:
+                        comb = txt + " " + low
+                        if re.search(r"质量年报|质量年度报告|质量报告|教学质量|年度报告|zlnb|zlbg|zlndbg|ndbg", comb):
+                            q1.insert(0, full)
+                        elif re.search(r"信息公开|政务公开|校务公开|人才培养|教育教学|质量监控|质量保障|质量管理|诊改|督导|评估|专题专栏|通知公告|学院公告|公示公告|教务处|xxgk|zwgk|rcpy|jyjx|ztzl|tzgg|jwc|jw\.", comb):
+                            q1.append(full)
+                    elif depth == 1 and _same_org(full) and full not in visited:
+                        comb = txt + " " + low
+                        if re.search(r"质量年报|质量年度报告|质量报告|年度报告|教学质量|人才培养质量|高职教育质量|zlnb|zlbg|zlndbg|ndbg|jxzl", comb):
+                            q2.insert(0, full)
+                        elif re.search(r"信息公开|公开目录|公开事项|教育教学|质量监控|通知公告|公示|公告|专题", comb):
+                            q2.append(full)
+                return True
+            except Exception:
+                return False
+
+        # Phase 1: Hit derived CMS list pages & mined 2023 report pages FIRST!
+        for ps in priority_seeds:
+            if (time.monotonic() - t0) > cap_s or _have_both():
+                break
+            _scan(ps, depth=0)
+
+        # Phase 2: Hit live homepage / xxgk if still missing 2024 or 2025
+        ok_homes = 0
+        for hs in home_seeds:
+            if (time.monotonic() - t0) > cap_s or _have_both() or ok_homes >= 2:
+                break
+            if _scan(hs, depth=0):
+                ok_homes += 1
+
+        # Phase 3: Walk prioritized depth-1 & depth-2 navigation pages
+        for u1 in list(dict.fromkeys(q1))[:9]:
+            if (time.monotonic() - t0) > cap_s or _have_both():
+                break
+            _scan(u1, depth=1)
+        for u2 in list(dict.fromkeys(q2))[:6]:
+            if (time.monotonic() - t0) > cap_s or _have_both():
+                break
+            _scan(u2, depth=2)
+
+        prev = disc.get(nm, {})
+        return nm, {
+            "uni_name_cn": nm,
+            "uni_tier": u.get("uni_tier", prev.get("uni_tier", "")),
+            "province": u.get("province", prev.get("province", "")),
+            "root_domain": mined_hosts[0] if mined_hosts else reg_dom,
+            "edu_crawled": True,
+            "edu_crawled_v2": True,
+            "edu_crawled_v3": True,
+            "reports": list(found.values()),
+        }
+
+    done = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(_crawl_v3, u) for u in todo]
+        for fut in concurrent.futures.as_completed(futs):
+            nm, payload = fut.result()
+            disc[nm] = payload
+            done += 1
+            if done % 100 == 0 or done == len(todo):
+                DISCOVERED_JSON.write_text(json.dumps(disc, ensure_ascii=False, indent=2), encoding="utf-8")
+                c24 = sum(1 for v in disc.values() if any(r.get("cohort_year") == 2024 for r in v.get("reports", [])))
+                c25 = sum(1 for v in disc.values() if any(r.get("cohort_year") == 2025 for r in v.get("reports", [])))
+                union_c = sum(1 for v in disc.values() if v.get("reports"))
+                tot = sum(len(v.get("reports", [])) for v in disc.values())
+                print(f"  [voc-v3] {done}/{len(todo)} | total_urls={tot} | union_unis={union_c} | 2024_unis={c24} | 2025_unis={c25}", flush=True)
+
+
 def _download_voc_pdf(s: requests.Session, pdf_url: str, dest: Path) -> tuple[bool, str, str, int, str]:
     try:
         t0 = time.monotonic()
@@ -401,7 +649,7 @@ def stage_fetch(workers: int = 24) -> None:
     for nm, rec in disc.items():
         for rep in rec.get("reports", []):
             u = rep["url"]
-            if u in fetched:
+            if u in fetched and (fetched[u].get("status") == "ok" or fetched[u].get("error") != "no_pdf_link"):
                 continue
             yr = rep.get("cohort_year")
             if yr not in (2024, 2025):
@@ -447,13 +695,54 @@ def stage_fetch(workers: int = 24) -> None:
                     r.encoding = r.apparent_encoding or "utf-8"
                     html = r.text
                     soup = BeautifulSoup(html, "html.parser")
+                    from urllib.parse import unquote
+                    scored_pdfs: list[tuple[int, str]] = []
+
+                    def _add_cand(raw_u: str, label: str = "") -> None:
+                        if not raw_u:
+                            return
+                        u_clean = raw_u.replace("\\/", "/").strip()
+                        # Unpack pdf.js / viewer.html?file=...pdf
+                        m_f = re.search(r"[?&]file=([^&]+)", u_clean, re.I)
+                        if m_f:
+                            u_clean = unquote(m_f.group(1))
+                        full_u = urljoin(r.url, u_clean)
+                        low_u = full_u.lower()
+                        if low_u.endswith((".jpg", ".png", ".gif", ".css", ".js", ".ico")):
+                            return
+                        # Score: prefer main school report over 企业年报/典型案例
+                        prio = 0
+                        if re.search(r"企业|案例|典型|贡献|附件\s*[2-9]", label):
+                            prio += 10
+                        if re.search(r"质量(?:年度)?报告|质量年报|202[45]", label + " " + low_u):
+                            prio -= 3
+                        if low_u.endswith(".pdf"):
+                            prio -= 2
+                        scored_pdfs.append((prio, full_u))
+
                     for a in soup.find_all("a", href=True):
                         h = a["href"].strip()
-                        if ".pdf" in h.lower() or "download.jsp" in h.lower():
-                            cand_pdfs.append(urljoin(r.url, h))
-                    for m_p in re.findall(r'(?:https?://[^\s"\'<>\\]+\.pdf|/__local/[^\s"\'<>\\]+\.pdf|/upload[^\s"\'<>\\]+\.pdf|/system/_content/download\.jsp[^\s"\'<>\\]+)', html, re.I):
-                        cand_pdfs.append(urljoin(r.url, m_p.replace("\\/", "/")))
-                    cand_pdfs = list(dict.fromkeys(cand_pdfs))
+                        lbl = (a.get("title") or "") + " " + a.get_text(" ", strip=True)
+                        hl = h.lower()
+                        if ".pdf" in hl or "download.jsp" in hl or "downloadattachurl" in hl or "virtual_attach_file.vsb" in hl:
+                            _add_cand(h, lbl)
+                    for tag in soup.find_all(["iframe", "embed", "object"]):
+                        src = (tag.get("src") or tag.get("data") or "").strip()
+                        if ".pdf" in src.lower() or "virtual_attach_file.vsb" in src.lower() or "pdf" in src.lower():
+                            _add_cand(src, "iframe")
+                    for m_vsb in re.findall(r'showVsbpdfIframe\s*\(\s*["\']([^"\']+)["\']', html, re.I):
+                        _add_cand(m_vsb, "vsb_pdf")
+                    for m_ps in re.findall(r'pdfsrc\s*=\s*["\']([^"\']+)["\']', html, re.I):
+                        _add_cand(m_ps, "pdfsrc")
+                    for m_p in re.findall(
+                        r'(?:https?://[^\s"\'<>\\]+\.pdf(?:\?[^\s"\'<>\\]*)?|/__local/[^\s"\'<>\\]+\.pdf|/_upload/[^\s"\'<>\\]+\.pdf|/upload[^\s"\'<>\\]+\.pdf|/static/upload/[^\s"\'<>\\]+\.pdf|/system/_content/download\.jsp[^\s"\'<>\\]+|/virtual_attach_file\.vsb[^\s"\'<>\\]+)',
+                        html,
+                        re.I,
+                    ):
+                        _add_cand(m_p, "regex")
+
+                    scored_pdfs.sort(key=lambda x: x[0])
+                    cand_pdfs = list(dict.fromkeys(u for _, u in scored_pdfs))
                     if not cand_pdfs:
                         # Try extracting metrics from official HTML directly
                         txt = soup.get_text("\n", strip=True)
@@ -470,7 +759,7 @@ def stage_fetch(workers: int = 24) -> None:
                         out["error"] = "no_pdf_link"
                         return out
 
-            for cand in cand_pdfs[:2]:
+            for cand in cand_pdfs[:3]:
                 uhash = hashlib.md5(cand.encode("utf-8")).hexdigest()[:8]
                 dest = PDF_DIR / str(yr) / f"{nm}_{yr}_{uhash}.pdf"
                 ok, sha, txt, sz, err = _download_voc_pdf(s, cand, dest)
@@ -681,7 +970,7 @@ def stage_export_and_merge() -> None:
             if not ln.strip():
                 continue
             rec = json.loads(ln)
-            pdf_url = rec.get("pdf_url")
+            pdf_url = rec.get("pdf_url") or (rec.get("url") if str(rec.get("url", "")).lower().endswith(".pdf") else None)
             m = dict(rec.get("metrics") or {})
             mode = rec.get("extraction_mode") or "voc_pdf_pdftotext"
             if pdf_url and pdf_url in mineru_by_pdf:
@@ -860,7 +1149,7 @@ def stage_archive_gdrive() -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["discover", "fetch", "mineru-submit", "mineru-harvest", "export-merge", "archive-gdrive"], required=True)
+    ap.add_argument("--stage", choices=["discover", "discover-v3", "fetch", "mineru-submit", "mineru-harvest", "export-merge", "archive-gdrive"], required=True)
     ap.add_argument("--workers", type=int, default=45)
     ap.add_argument("--batch-size", type=int, default=40)
     ap.add_argument("--max-batches", type=int, default=8)
@@ -870,6 +1159,8 @@ def main() -> int:
 
     if args.stage == "discover":
         stage_discover(workers=args.workers, retry_empty=args.retry_empty)
+    elif args.stage == "discover-v3":
+        stage_discover_v3(workers=args.workers)
     elif args.stage == "fetch":
         stage_fetch(workers=args.workers)
     elif args.stage == "mineru-submit":
