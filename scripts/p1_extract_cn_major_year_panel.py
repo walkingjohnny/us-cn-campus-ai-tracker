@@ -373,6 +373,7 @@ def main() -> int:
     ap.add_argument("--only-k", action="store_true", help="With --incremental, only scan data/campaign_k PDFs")
     ap.add_argument("--only-l", action="store_true", help="With --incremental, only scan data/campaign_l PDFs")
     ap.add_argument("--only-m", action="store_true", help="With --incremental, only scan data/campaign_m PDFs")
+    ap.add_argument("--only-dir", type=str, default="", help="With --incremental, only scan PDFs under this relative directory")
     args = ap.parse_args()
 
     reg = json.loads(REGISTRY_JSON.read_text(encoding="utf-8"))
@@ -385,7 +386,7 @@ def main() -> int:
     if args.incremental and OUT_PQ.exists():
         old_df = pd.read_parquet(OUT_PQ)
         existing_rows = old_df.to_dict(orient="records")
-        if not args.only_j and not args.only_k and not args.only_l and not args.only_m:
+        if not args.only_j and not args.only_k and not args.only_l and not args.only_m and not args.only_dir:
             orig_pdfs = (
                 glob.glob(str(ROOT / "data/cn_uni_archive/*.pdf"))
                 + glob.glob(str(ROOT / "data/eol_emp_reports/pdfs/*.pdf"))
@@ -402,7 +403,9 @@ def main() -> int:
         print(f"[P1 Incremental] Loaded {len(existing_rows)} existing verified rows; skipping {len(seen_sha)} already-scanned PDFs.", flush=True)
 
     # Gather local official PDFs
-    if args.only_m:
+    if args.only_dir:
+        raw_pdf_files = sorted(glob.glob(str(ROOT / args.only_dir / "**/*.pdf"), recursive=True))
+    elif args.only_m:
         raw_pdf_files = sorted(glob.glob(str(ROOT / "data/campaign_m/**/*.pdf"), recursive=True))
     elif args.only_l:
         raw_pdf_files = sorted(glob.glob(str(ROOT / "data/campaign_l/**/*.pdf"), recursive=True))

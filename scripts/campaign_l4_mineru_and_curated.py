@@ -176,6 +176,10 @@ def _collect_mineru_candidates() -> list[dict[str, Any]]:
     cands = []
     seen_keys = set()
     sources = [
+        ROOT / "data/campaign_p/p1/p1_fetched.jsonl",
+        ROOT / "data/campaign_o/o1/o1_cms_search_fetched.jsonl",
+        ROOT / "data/campaign_n/n1/n1_fetched.jsonl",
+        ROOT / "data/campaign_n/n1/n1_pw_fetched.jsonl",
         ROOT / "data/campaign_m/m2/m2_fetched.jsonl",
         ROOT / "data/campaign_l/l2/l2_fetched.jsonl",
         ROOT / "data/campaign_l/l3/l3_js_detail_fetched.jsonl",
@@ -326,10 +330,14 @@ def stage_merge() -> int:
             md_p = MD_DIR / f"{bid[:8]}_{it['filename']}.md"
             if not md_p.exists():
                 continue
-            txt = md_p.read_text(encoding="utf-8", errors="ignore")
+            raw_txt = md_p.read_text(encoding="utf-8", errors="ignore")
+            from bs4 import BeautifulSoup
+            from campaign_m2_full_2018_2026_ug_and_revived_crawl import _norm_metrics
+            txt = BeautifulSoup(raw_txt, "html.parser").get_text(" ", strip=True) if "<table" in raw_txt else raw_txt
             is_ug = it.get("group") == "UG"
             yr = int(it["cohort_year"])
-            m, snip = parse_text_upgraded(txt, yr, is_ug)
+            m_raw, snip = parse_text_upgraded(txt, yr, is_ug)
+            m = _norm_metrics(m_raw)
             if m.get("dest_rate") is None:
                 continue
             uni = it["uni_name_cn"]
