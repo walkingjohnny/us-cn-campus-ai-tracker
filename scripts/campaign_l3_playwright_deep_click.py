@@ -278,7 +278,8 @@ def stage_js_details(limit: int = 0) -> int:
 
     cands = []
     seen = set(done)
-    for src_log in (L2_FETCHED, K23_FETCHED):
+    m2_fetched = ROOT / "data" / "campaign_m" / "m2" / "m2_fetched.jsonl"
+    for src_log in (m2_fetched, L2_FETCHED, K23_FETCHED):
         if not src_log.exists():
             continue
         for ln in src_log.read_text(encoding="utf-8", errors="ignore").splitlines():
@@ -296,9 +297,9 @@ def stage_js_details(limit: int = 0) -> int:
                 continue
             # Prioritize JS career platforms & 2024-2026 articles!
             is_js_plat = any(h in u.lower() for h in ("bysjy.com.cn", "jiuyeqiao.cn", "ahbys.com", "91job", "jysd.com", "/#/", "xwgk.sus.edu.cn", "news/view/aid", "detail/news"))
-            if is_js_plat or int(o["cohort_year"]) >= 2024:
+            if is_js_plat:
                 seen.add(key)
-                cands.append((0 if is_js_plat else 1, o))
+                cands.append((0, o))
 
     cands.sort(key=lambda x: x[0])
     jobs = [o for _, o in cands]
@@ -450,7 +451,8 @@ def stage_merge() -> int:
             o = json.loads(ln)
             if o.get("status") not in ("pdf_ok", "docx_ok", "html_ok"):
                 continue
-            m = o.get("metrics") or {}
+            from campaign_m2_full_2018_2026_ug_and_revived_crawl import _norm_metrics
+            m = _norm_metrics(o.get("metrics") or {})
             if m.get("dest_rate") is None:
                 continue
             uni = o["uni_name_cn"]
