@@ -195,8 +195,10 @@ def main() -> int:
     i_voc_pdfs = len({p.name for p in (ROOT / "data" / "campaign_i").rglob("*.pdf") if any("voc_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_i").exists() else 0
     j_ug_pdfs = len({p.name for p in (ROOT / "data" / "campaign_j").rglob("*.pdf") if any("ug_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_j").exists() else 0
     j_voc_pdfs = len({p.name for p in (ROOT / "data" / "campaign_j").rglob("*.pdf") if any("voc_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_j").exists() else 0
-    tot_voc_pdfs = 16073 + g_voc_pdfs + h_voc_pdfs + i_voc_pdfs + j_voc_pdfs
-    tot_ug_pdfs = 1176 + g_ug_pdfs + h_ug_pdfs + i_ug_pdfs + j_ug_pdfs
+    k_ug_pdfs = len({p.name for p in (ROOT / "data" / "campaign_k").rglob("*.pdf") if any("ug_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_k").exists() else 0
+    k_voc_pdfs = len({p.name for p in (ROOT / "data" / "campaign_k").rglob("*.pdf") if any("voc_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_k").exists() else 0
+    tot_voc_pdfs = 16073 + g_voc_pdfs + h_voc_pdfs + i_voc_pdfs + j_voc_pdfs + k_voc_pdfs
+    tot_ug_pdfs = 1176 + g_ug_pdfs + h_ug_pdfs + i_ug_pdfs + j_ug_pdfs + k_ug_pdfs
     p1_sum = td.get("cn_uni_major_panel_summary") or {}
     p1_unis = int(p1_sum.get("unique_universities", 389))
     p1_rows = int(p1_sum.get("total_major_year_rows", 43897))
