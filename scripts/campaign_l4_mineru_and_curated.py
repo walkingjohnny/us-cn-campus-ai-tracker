@@ -176,6 +176,8 @@ def _collect_mineru_candidates() -> list[dict[str, Any]]:
     cands = []
     seen_keys = set()
     sources = [
+        ROOT / "data/campaign_v/v1/v1_fetched.jsonl",
+        ROOT / "data/campaign_w/w1/w1_fetched.jsonl",
         ROOT / "data/campaign_r/r1/r1_fetched.jsonl",
         ROOT / "data/campaign_s/s1/s1_fetched.jsonl",
         ROOT / "data/campaign_s/s2/s2_fetched.jsonl",

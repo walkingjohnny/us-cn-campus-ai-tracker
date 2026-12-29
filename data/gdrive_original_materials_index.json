@@ -1,15 +1,15 @@
 {
-  "generated_at_utc": "2026-12-29T15:13:59Z",
-  "total_panel_rows": 14458,
-  "tier1_rows": 12004,
-  "tier2_rows": 2454,
-  "tier1_with_sha256": 11996,
-  "tier1_with_sha256_pct": 99.93,
-  "tier1_with_source_url": 12004,
-  "tier1_archived_gdrive": 11986,
-  "tier1_archived_gdrive_pct": 99.85,
-  "tier1_archived_any": 11986,
-  "tier1_archived_any_pct": 99.85,
+  "generated_at_utc": "2026-12-29T23:13:47Z",
+  "total_panel_rows": 14490,
+  "tier1_rows": 12052,
+  "tier2_rows": 2438,
+  "tier1_with_sha256": 12046,
+  "tier1_with_sha256_pct": 99.95,
+  "tier1_with_source_url": 12052,
+  "tier1_archived_gdrive": 12035,
+  "tier1_archived_gdrive_pct": 99.86,
+  "tier1_archived_any": 12036,
+  "tier1_archived_any_pct": 99.87,
   "drive_folders": {
     "undergrad_and_master_root": {
       "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN",
@@ -248,6 +248,30 @@
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
         {
+          "id": "1-SlE-TdwjT76kuptCt7ag6YiScIWu3l1",
+          "name": "campaign_u_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "8.6 MB",
+          "url": "https://drive.google.com/file/d/1-SlE-TdwjT76kuptCt7ag6YiScIWu3l1/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1ut3j2mWy7GKVX97xE7aaHcVOxlOq4FVl",
+          "name": "campaign_v_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "198.8 MB",
+          "url": "https://drive.google.com/file/d/1ut3j2mWy7GKVX97xE7aaHcVOxlOq4FVl/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1Ps4scg10_UZpVQDe_AaOFRMqEWojjLRM",
+          "name": "campaign_w_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "69.8 MB",
+          "url": "https://drive.google.com/file/d/1Ps4scg10_UZpVQDe_AaOFRMqEWojjLRM/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
           "id": "1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde",
           "name": "cn_uni_archive_official_employment_pd...",
           "type": "application/zip",
@@ -331,7 +355,7 @@
           "id": "1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP",
           "name": "cn_uni_major_year_panel.csv",
           "type": "text/csv",
-          "size": "32.1 MB",
+          "size": "32.4 MB",
           "url": "https://drive.google.com/file/d/1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -347,7 +371,7 @@
           "id": "1jwyNJMEDC_eX14GHxv9CgS0FHZvMI1UJ",
           "name": "cn_uni_major_year_panel.parquet",
           "type": "application/octet-stream",
-          "size": "1.5 MB",
+          "size": "1.6 MB",
           "url": "https://drive.google.com/file/d/1jwyNJMEDC_eX14GHxv9CgS0FHZvMI1UJ/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -387,7 +411,7 @@
           "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
           "name": "gdrive_original_materials_index.json",
           "type": "application/json",
-          "size": "43.8 KB",
+          "size": "46.5 KB",
           "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -742,6 +766,22 @@
           "folder_id": "1qZ2xbSjvdQfpSw51AXmevyplcGMV9yDe"
         },
         {
+          "id": "1amTsTWf5Lmb6PCScdSh_Prt6DwgttCq4",
+          "name": "campaign_v_vocational_2024_official_p...",
+          "type": "application/zip",
+          "size": "2.2 MB",
+          "url": "https://drive.google.com/file/d/1amTsTWf5Lmb6PCScdSh_Prt6DwgttCq4/view",
+          "folder_id": "1qZ2xbSjvdQfpSw51AXmevyplcGMV9yDe"
+        },
+        {
+          "id": "19uiC6bljV1N8sTmyE1srhWFdQy_HTG3z",
+          "name": "campaign_w_vocational_2024_official_p...",
+          "type": "application/zip",
+          "size": "74.9 MB",
+          "url": "https://drive.google.com/file/d/19uiC6bljV1N8sTmyE1srhWFdQy_HTG3z/view",
+          "folder_id": "1qZ2xbSjvdQfpSw51AXmevyplcGMV9yDe"
+        },
+        {
           "id": "110Rbh_99uxY6bxDq8gXyqUmQIzfqF8sn",
           "name": "Vocational_2024_CampaignF_Deep_vol01_...",
           "type": "application/zip",
@@ -889,6 +929,22 @@
           "type": "application/zip",
           "size": "82.0 MB",
           "url": "https://drive.google.com/file/d/1U9XMg5EGo2T4voFV-pypCeAF2WFpC9dF/view",
+          "folder_id": "1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy"
+        },
+        {
+          "id": "1wc9ZzvaP2v78xisETtGy7V7heOSlRmlf",
+          "name": "campaign_v_vocational_2025_official_p...",
+          "type": "application/zip",
+          "size": "8.8 MB",
+          "url": "https://drive.google.com/file/d/1wc9ZzvaP2v78xisETtGy7V7heOSlRmlf/view",
+          "folder_id": "1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy"
+        },
+        {
+          "id": "1_AQK7upZ961sFBFbB_yqAfHl68Iq290f",
+          "name": "campaign_w_vocational_2025_official_p...",
+          "type": "application/zip",
+          "size": "181.7 MB",
+          "url": "https://drive.google.com/file/d/1_AQK7upZ961sFBFbB_yqAfHl68Iq290f/view",
           "folder_id": "1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy"
         },
         {
@@ -1093,7 +1149,7 @@
           "id": "1rzoQykouWvu4mmXIBYljGKsR1_HcvFg5",
           "name": "vocational_2024_2025_metrics.csv",
           "type": "text/csv",
-          "size": "265.7 KB",
+          "size": "268.8 KB",
           "url": "https://drive.google.com/file/d/1rzoQykouWvu4mmXIBYljGKsR1_HcvFg5/view",
           "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
         },
@@ -1101,7 +1157,7 @@
           "id": "1Jf_i1Kdqzwuzgd4-spe38rur3JNIsiC9",
           "name": "vocational_2024_2025_metrics.parquet",
           "type": "application/octet-stream",
-          "size": "150.9 KB",
+          "size": "152.2 KB",
           "url": "https://drive.google.com/file/d/1Jf_i1Kdqzwuzgd4-spe38rur3JNIsiC9/view",
           "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
         }
