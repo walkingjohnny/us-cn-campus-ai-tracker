@@ -131,6 +131,10 @@ def main() -> int:
         ROOT / "data/campaign_q/q1/q1_fetched.jsonl",
         ROOT / "data/campaign_q/q2/q2_fetched.jsonl",
         ROOT / "data/campaign_q/q3/q3_pw_fetched.jsonl",
+        ROOT / "data/campaign_r/r1/r1_fetched.jsonl",
+        ROOT / "data/campaign_s/s1/s1_fetched.jsonl",
+        ROOT / "data/campaign_s/s2/s2_fetched.jsonl",
+        ROOT / "data/campaign_t/t1/t1_pw_fetched.jsonl",
     ]
     cands = []
     seen = set()
