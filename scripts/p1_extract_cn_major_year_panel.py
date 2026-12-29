@@ -371,6 +371,7 @@ def main() -> int:
     ap.add_argument("--incremental", action="store_true", help="Keep existing P1 parquet rows and only scan newly added PDFs")
     ap.add_argument("--only-j", action="store_true", help="With --incremental, only scan data/campaign_j and data/provenance_backfill PDFs")
     ap.add_argument("--only-k", action="store_true", help="With --incremental, only scan data/campaign_k PDFs")
+    ap.add_argument("--only-l", action="store_true", help="With --incremental, only scan data/campaign_l PDFs")
     args = ap.parse_args()
 
     reg = json.loads(REGISTRY_JSON.read_text(encoding="utf-8"))
@@ -383,7 +384,7 @@ def main() -> int:
     if args.incremental and OUT_PQ.exists():
         old_df = pd.read_parquet(OUT_PQ)
         existing_rows = old_df.to_dict(orient="records")
-        if not args.only_j and not args.only_k:
+        if not args.only_j and not args.only_k and not args.only_l:
             orig_pdfs = (
                 glob.glob(str(ROOT / "data/cn_uni_archive/*.pdf"))
                 + glob.glob(str(ROOT / "data/eol_emp_reports/pdfs/*.pdf"))
@@ -400,7 +401,9 @@ def main() -> int:
         print(f"[P1 Incremental] Loaded {len(existing_rows)} existing verified rows; skipping {len(seen_sha)} already-scanned PDFs.", flush=True)
 
     # Gather local official PDFs
-    if args.only_k:
+    if args.only_l:
+        raw_pdf_files = sorted(glob.glob(str(ROOT / "data/campaign_l/**/*.pdf"), recursive=True))
+    elif args.only_k:
         raw_pdf_files = sorted(glob.glob(str(ROOT / "data/campaign_k/**/*.pdf"), recursive=True))
     elif args.only_j:
         raw_pdf_files = sorted(
@@ -421,6 +424,7 @@ def main() -> int:
             + glob.glob(str(ROOT / "data/campaign_i/**/*.pdf"), recursive=True)
             + glob.glob(str(ROOT / "data/campaign_j/**/*.pdf"), recursive=True)
             + glob.glob(str(ROOT / "data/campaign_k/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/campaign_l/**/*.pdf"), recursive=True)
             + glob.glob(str(ROOT / "data/provenance_backfill/**/*.pdf"), recursive=True)
         )
     pdf_files: list[str] = []
