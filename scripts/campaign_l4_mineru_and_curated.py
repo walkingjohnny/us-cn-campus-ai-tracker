@@ -176,6 +176,10 @@ def _collect_mineru_candidates() -> list[dict[str, Any]]:
     cands = []
     seen_keys = set()
     sources = [
+        ROOT / "data/campaign_q/q1/q1_fetched.jsonl",
+        ROOT / "data/campaign_q/q2/q2_fetched.jsonl",
+        ROOT / "data/campaign_q/q3/q3_pw_fetched.jsonl",
+        ROOT / "data/campaign_q/q4/q4_mineru_extra_queue.json",
         ROOT / "data/campaign_p/p1/p1_fetched.jsonl",
         ROOT / "data/campaign_o/o1/o1_cms_search_fetched.jsonl",
         ROOT / "data/campaign_n/n1/n1_fetched.jsonl",
@@ -188,10 +192,22 @@ def _collect_mineru_candidates() -> list[dict[str, Any]]:
     for lf in sources:
         if not lf.exists():
             continue
-        for ln in lf.read_text(encoding="utf-8", errors="ignore").splitlines():
-            if not ln.strip():
-                continue
-            o = json.loads(ln)
+        raw_s = lf.read_text(encoding="utf-8", errors="ignore").strip()
+        if not raw_s:
+            continue
+        if raw_s.startswith("["):
+            try:
+                objs = json.loads(raw_s)
+                if not isinstance(objs, list):
+                    objs = []
+            except Exception:
+                objs = []
+        else:
+            objs = []
+            for ln in raw_s.splitlines():
+                if ln.strip():
+                    objs.append(json.loads(ln))
+        for o in objs:
             if o.get("status") not in ("pdf_scanned", "pdf_imggallery"):
                 continue
             la = o.get("local_archive", "")
