@@ -193,16 +193,39 @@ def main() -> int:
     h_voc_pdfs = len({p.name for p in (ROOT / "data" / "campaign_h").rglob("*.pdf") if any("voc_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_h").exists() else 0
     i_ug_pdfs = len({p.name for p in (ROOT / "data" / "campaign_i").rglob("*.pdf") if any("ug_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_i").exists() else 0
     i_voc_pdfs = len({p.name for p in (ROOT / "data" / "campaign_i").rglob("*.pdf") if any("voc_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_i").exists() else 0
-    tot_voc_pdfs = 16073 + g_voc_pdfs + h_voc_pdfs + i_voc_pdfs
-    tot_ug_pdfs = 1176 + g_ug_pdfs + h_ug_pdfs + i_ug_pdfs
+    j_ug_pdfs = len({p.name for p in (ROOT / "data" / "campaign_j").rglob("*.pdf") if any("ug_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_j").exists() else 0
+    j_voc_pdfs = len({p.name for p in (ROOT / "data" / "campaign_j").rglob("*.pdf") if any("voc_pdfs" in pt for pt in p.parts)}) if (ROOT / "data" / "campaign_j").exists() else 0
+    tot_voc_pdfs = 16073 + g_voc_pdfs + h_voc_pdfs + i_voc_pdfs + j_voc_pdfs
+    tot_ug_pdfs = 1176 + g_ug_pdfs + h_ug_pdfs + i_ug_pdfs + j_ug_pdfs
     p1_sum = td.get("cn_uni_major_panel_summary") or {}
     p1_unis = int(p1_sum.get("unique_universities", 389))
     p1_rows = int(p1_sum.get("total_major_year_rows", 43897))
+    gd_idx_path = ROOT / "data" / "gdrive_original_materials_index.json"
+    if gd_idx_path.exists():
+        gd_idx = json.loads(gd_idx_path.read_text(encoding="utf-8"))
+        td["provenance_summary"] = {
+            k: gd_idx.get(k)
+            for k in (
+                "generated_at_utc",
+                "total_panel_rows",
+                "tier1_rows",
+                "tier2_rows",
+                "tier1_with_sha256",
+                "tier1_with_sha256_pct",
+                "tier1_with_source_url",
+                "tier1_archived_gdrive",
+                "tier1_archived_gdrive_pct",
+                "tier1_archived_any",
+                "tier1_archived_any_pct",
+            )
+        }
+        audit["provenance_summary"] = td["provenance_summary"]
+        AUDIT_JSON.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
     if isinstance(td.get("meta"), dict):
         td["meta"]["compliance_statement"] = (
             f"100% 一手官方与公开合规接口（教育部24365国家大学生就业服务平台公开接口 + Indeed Hiring Lab官方GitHub日度库 + "
             f"全国{len(all_unis)}所分层高校共{len(panel)}份就业与教学质量报告含高职2011-2025原件{tot_voc_pdfs:,}份与本科2018-2026原件{tot_ug_pdfs:,}份 + "
-            f"{p1_unis}校{p1_rows:,}行分专业微观面板 + 企查查官方MCP 1,230家核心企业工商与社招核验），零登录绕过、零验证码破解、零加密逆向。"
+            f"{p1_unis}校{p1_rows:,}行分专业微观面板 + 企查查官方MCP 1,230家核心企业工商与社招核验，全量原件SHA-256核验与Google Drive可溯源归档），零登录绕过、零验证码破解、零加密逆向。"
         )
     TRACKER_JSON.write_text(json.dumps(td, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

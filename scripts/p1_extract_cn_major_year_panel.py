@@ -368,7 +368,8 @@ def _parse_single_pdf(args: tuple[str, str, int]) -> list[dict[str, Any]]:
 def main() -> int:
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--incremental", action="store_true", help="Keep existing P1 parquet rows and only scan newly added Campaign A/E/F/G/H/I PDFs")
+    ap.add_argument("--incremental", action="store_true", help="Keep existing P1 parquet rows and only scan newly added PDFs")
+    ap.add_argument("--only-j", action="store_true", help="With --incremental, only scan data/campaign_j and data/provenance_backfill PDFs")
     args = ap.parse_args()
 
     reg = json.loads(REGISTRY_JSON.read_text(encoding="utf-8"))
@@ -381,35 +382,43 @@ def main() -> int:
     if args.incremental and OUT_PQ.exists():
         old_df = pd.read_parquet(OUT_PQ)
         existing_rows = old_df.to_dict(orient="records")
-        # Also record sha256_16 of all previously scanned original PDFs so we never re-parse them
-        orig_pdfs = (
-            glob.glob(str(ROOT / "data/cn_uni_archive/*.pdf"))
-            + glob.glob(str(ROOT / "data/eol_emp_reports/pdfs/*.pdf"))
-            + glob.glob(str(ROOT / "data/undergrad_quality/raw_pdfs/**/*.pdf"), recursive=True)
-        )
-        for op in orig_pdfs:
-            try:
-                seen_sha.add(hashlib.sha256(Path(op).read_bytes()).hexdigest()[:16])
-            except Exception:
-                pass
+        if not args.only_j:
+            orig_pdfs = (
+                glob.glob(str(ROOT / "data/cn_uni_archive/*.pdf"))
+                + glob.glob(str(ROOT / "data/eol_emp_reports/pdfs/*.pdf"))
+                + glob.glob(str(ROOT / "data/undergrad_quality/raw_pdfs/**/*.pdf"), recursive=True)
+            )
+            for op in orig_pdfs:
+                try:
+                    seen_sha.add(hashlib.sha256(Path(op).read_bytes()).hexdigest()[:16])
+                except Exception:
+                    pass
         for r in existing_rows:
             if r.get("sha256_16"):
                 seen_sha.add(str(r["sha256_16"]))
         print(f"[P1 Incremental] Loaded {len(existing_rows)} existing verified rows; skipping {len(seen_sha)} already-scanned PDFs.", flush=True)
 
-    # Gather ALL local official PDFs across original + Campaign A/E/F/G/H/I archives
-    raw_pdf_files = sorted(
-        ([] if args.incremental else glob.glob(str(ROOT / "data/cn_uni_archive/*.pdf")))
-        + ([] if args.incremental else glob.glob(str(ROOT / "data/eol_emp_reports/pdfs/*.pdf")))
-        + ([] if args.incremental else glob.glob(str(ROOT / "data/undergrad_quality/raw_pdfs/**/*.pdf"), recursive=True))
-        + glob.glob(str(ROOT / "data/undergrad_quality/campaign_a_pdfs/**/*.pdf"), recursive=True)
-        + glob.glob(str(ROOT / "data/undergrad_quality/campaign_f/**/*.pdf"), recursive=True)
-        + glob.glob(str(ROOT / "data/vocational_2024_2025/**/*.pdf"), recursive=True)
-        + glob.glob(str(ROOT / "data/campaign_e_pdfs/**/*.pdf"), recursive=True)
-        + glob.glob(str(ROOT / "data/campaign_g/**/*.pdf"), recursive=True)
-        + glob.glob(str(ROOT / "data/campaign_h/**/*.pdf"), recursive=True)
-        + glob.glob(str(ROOT / "data/campaign_i/**/*.pdf"), recursive=True)
-    )
+    # Gather local official PDFs
+    if args.only_j:
+        raw_pdf_files = sorted(
+            glob.glob(str(ROOT / "data/campaign_j/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/provenance_backfill/**/*.pdf"), recursive=True)
+        )
+    else:
+        raw_pdf_files = sorted(
+            ([] if args.incremental else glob.glob(str(ROOT / "data/cn_uni_archive/*.pdf")))
+            + ([] if args.incremental else glob.glob(str(ROOT / "data/eol_emp_reports/pdfs/*.pdf")))
+            + ([] if args.incremental else glob.glob(str(ROOT / "data/undergrad_quality/raw_pdfs/**/*.pdf"), recursive=True))
+            + glob.glob(str(ROOT / "data/undergrad_quality/campaign_a_pdfs/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/undergrad_quality/campaign_f/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/vocational_2024_2025/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/campaign_e_pdfs/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/campaign_g/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/campaign_h/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/campaign_i/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/campaign_j/**/*.pdf"), recursive=True)
+            + glob.glob(str(ROOT / "data/provenance_backfill/**/*.pdf"), recursive=True)
+        )
     pdf_files: list[str] = []
     for p in raw_pdf_files:
         try:

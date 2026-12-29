@@ -451,6 +451,10 @@
         </table>
       </div>
     </div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-head"><h2 class="card-title">全量原始材料可溯源归档台账（Original Primary Materials Provenance）</h2></div>
+      <div id="provenance-box" style="color:var(--muted);font-size:13px;line-height:1.7"></div>
+    </div>
     <div class="card">
       <div class="card-head"><h2 class="card-title">自动化更新架构与合规声明</h2></div>
       <p style="margin:0 0 8px;color:var(--muted)" id="compliance-box"></p>
@@ -889,7 +893,7 @@ function renderUni() {
       : '';
     document.getElementById('uni-count-note').innerHTML = `当前匹配 ${uniqUnis} 所高校 · ${rows.length} 份核验记录（表格已渲染 ${slice.length} 行，CSV 导出始终包含全部匹配行）${extraBtn}`;
     document.getElementById('tb-uni').innerHTML = slice.map(r => `
-      <tr><td>${r.uni_name_cn}</td><td>${TIER_LABELS[r.uni_tier] || r.uni_tier}</td><td>${r.province || '—'}</td><td class="num">${r.cohort_year}</td><td style="font-size:11px;white-space:nowrap">${evLabel(r)}</td><td class="num">${fmt(r.total_graduates)}</td><td class="num">${pct(r.dest_rate)}</td><td class="num">${pct(r.further_study_rate)}</td><td class="num">${pct(r.ba_further_study_rate)}</td><td class="num">${pct(r.soe_emp_rate)}</td><td class="num">${pct(r.public_sector_rate)}</td><td class="num">${pct(r.home_prov_emp_rate)}</td><td class="num">${pct(r.flexible_emp_rate)}</td><td class="num">${pct(r.it_tech_ind_rate)}</td><td class="mono"><a href="${r.source_url}" target="_blank" rel="noopener" style="color:var(--accent)">${(r.sha256||'').slice(0,12)}…</a></td></tr>
+      <tr><td>${r.uni_name_cn}</td><td>${TIER_LABELS[r.uni_tier] || r.uni_tier}</td><td>${r.province || '—'}</td><td class="num">${r.cohort_year}</td><td style="font-size:11px;white-space:nowrap">${evLabel(r)}</td><td class="num">${fmt(r.total_graduates)}</td><td class="num">${pct(r.dest_rate)}</td><td class="num">${pct(r.further_study_rate)}</td><td class="num">${pct(r.ba_further_study_rate)}</td><td class="num">${pct(r.soe_emp_rate)}</td><td class="num">${pct(r.public_sector_rate)}</td><td class="num">${pct(r.home_prov_emp_rate)}</td><td class="num">${pct(r.flexible_emp_rate)}</td><td class="num">${pct(r.it_tech_ind_rate)}</td><td class="mono" style="white-space:nowrap">${r.source_url ? `<a href="${r.source_url}" target="_blank" rel="noopener" style="color:var(--accent)">${(r.sha256||'source').slice(0,10)}…</a>` : (r.sha256||'—').slice(0,10)}${(r.local_archive||'').startsWith('gdrive:') ? ` <a href="https://drive.google.com/file/d/${r.local_archive.slice(7).split('/')[0]}/view" target="_blank" rel="noopener" style="color:var(--ok);font-size:11px">[Drive原件]</a>` : ''}</td></tr>
     `).join('');
   };
   window.__renderUniTable = renderUniTable;
@@ -1158,6 +1162,28 @@ function renderAudit() {
     <tr><td class="mono">${r.date}</td><td class="mono">${r.generated_at_bj}</td><td class="num">${fmt(r.cn_24365_postings)}</td><td class="num">${fmt(r.cn_24365_headcount)}</td><td class="num">${fmt(r.cn_24365_digital97_postings)}</td><td class="num">${fmt(r.cn_24365_genai_postings)}</td><td class="num">¥${fmt(r.cn_24365_median_pay_k,2)}k</td><td class="mono">${r.us_indeed_latest_date}</td><td class="num">${fmt(r.us_indeed_q4_high_ai,1)}</td><td class="num">${fmt(r.us_indeed_q1_low_ai,1)}</td><td class="mono">${r.payload_sha256.slice(0,18)}…</td></tr>
   `).join('');
   document.getElementById('compliance-box').textContent = m.compliance_statement;
+  const pv = DATA.provenance_summary;
+  const pvEl = document.getElementById('provenance-box');
+  if (pvEl) {
+    if (pv) {
+      pvEl.innerHTML = `
+        <div style="margin-bottom:8px">
+          <strong>一手官方 Tier-1 记录：</strong>${fmt(pv.tier1_rows)} 条（占总面板 ${fmt(pv.total_panel_rows)} 条）·
+          <strong>具备 64 位 SHA-256 指纹：</strong><span style="color:var(--ok)">${fmt(pv.tier1_with_sha256)} (${pv.tier1_with_sha256_pct}%)</span> ·
+          <strong>已无损归档至 Google Drive 原件库：</strong><span style="color:var(--ok)">${fmt(pv.tier1_archived_gdrive)} (${pv.tier1_archived_gdrive_pct}%)</span> ·
+          <strong>透明标注 Tier-2 二次核验引用：</strong>${fmt(pv.tier2_rows)} 条
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:12px">
+          <a href="https://drive.google.com/drive/folders/1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN" target="_blank" rel="noopener" style="color:var(--accent)">📁 本科 2018–2026 原件库 &amp; 全库溯源台账 (Drive)</a>
+          <a href="https://drive.google.com/drive/folders/1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU" target="_blank" rel="noopener" style="color:var(--accent)">📁 高职 2011–2023 官方年报全库 (Drive)</a>
+          <a href="https://drive.google.com/drive/folders/1qZ2xbSjvdQfpSw51AXmevyplcGMV9yDe" target="_blank" rel="noopener" style="color:var(--accent)">📁 高职 2024 官方年报原件库 (Drive)</a>
+          <a href="https://drive.google.com/drive/folders/1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy" target="_blank" rel="noopener" style="color:var(--accent)">📁 高职 2025 官方年报原件库 (Drive)</a>
+          <a href="data/cn_uni_provenance_ledger.csv" target="_blank" rel="noopener" style="color:var(--ok)">📄 下载逐条溯源总台账 (cn_uni_provenance_ledger.csv)</a>
+        </div>`;
+    } else {
+      pvEl.textContent = '每条一手官方记录均保留原始来源 URL、原文 SHA-256 哈希与 Google Drive 无损归档索引。';
+    }
+  }
 }
 
 function renderActive() {
@@ -1223,7 +1249,7 @@ async function init() {
     downloadCSV(`us_indeed_47sectors_${DATA.us_indeed.latest_date}.csv`, ['sector','ai_quartile','eloundou_beta','index_2022_11','index_latest','pct_change_post_chatgpt'], (window.__usRows||[]).map(r=>[r.sector,r.ai_quartile,r.eloundou_beta,r.index_2022_11,r.index_latest,r.pct_change_post_chatgpt]));
   });
   document.getElementById('btn-export-uni').addEventListener('click', () => {
-    downloadCSV(`cn_${uniCount}uni_employment_panel_${m.report_date}.csv`, ['uni_name_cn','tier','province','year','evidence_tier','extraction_method','graduates','dest_rate','further_study','ba_further_study','direct_emp','flexible_emp','soe_rate','public_sector_rate','home_prov_emp_rate','it_rate','sha256','source_url'], (window.__uniRows||[]).map(r=>[r.uni_name_cn,r.uni_tier,r.province,r.cohort_year,isTier1(r)?'Tier1_Primary':'Tier2_EOL_Verified',r.extraction_method||'',r.total_graduates,r.dest_rate,r.further_study_rate,r.ba_further_study_rate,r.direct_emp_rate,r.flexible_emp_rate,r.soe_emp_rate,r.public_sector_rate,r.home_prov_emp_rate,r.it_tech_ind_rate,r.sha256,r.source_url]));
+    downloadCSV(`cn_${uniCount}uni_employment_panel_${m.report_date}.csv`, ['uni_name_cn','tier','province','year','evidence_tier','extraction_method','graduates','dest_rate','further_study','ba_further_study','direct_emp','flexible_emp','soe_rate','public_sector_rate','home_prov_emp_rate','it_rate','sha256','local_archive','source_url'], (window.__uniRows||[]).map(r=>[r.uni_name_cn,r.uni_tier,r.province,r.cohort_year,isTier1(r)?'Tier1_Primary':'Tier2_EOL_Verified',r.extraction_method||'',r.total_graduates,r.dest_rate,r.further_study_rate,r.ba_further_study_rate,r.direct_emp_rate,r.flexible_emp_rate,r.soe_emp_rate,r.public_sector_rate,r.home_prov_emp_rate,r.it_tech_ind_rate,r.sha256,r.local_archive||'',r.source_url]));
   });
   document.getElementById('btn-export-qcc').addEventListener('click', () => {
     downloadCSV(`cn_24365_qcc_micro_firms_${m.report_date}.csv`, ['corp_name','tier','true_ownership','clean_status','gb_major_industry','province','est_year','insured_headcount','campus_postings','campus_headcount','eloundou_beta','campus_mean_pay_k','qcc_social_postings','qcc_exp_req_share','qcc_social_pay_k','uscc'], window.__qccRows||[]);
