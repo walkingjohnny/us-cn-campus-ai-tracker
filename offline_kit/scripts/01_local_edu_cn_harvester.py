@@ -128,15 +128,43 @@ def _safe_name(s: str) -> str:
     return re.sub(r'[\\/:*?"<>|\s]+', "", s).strip()
 
 
-def _http_get(sess: requests.Session, url: str, timeout=(8, 22)):
-    for cand in (url, url.replace("https://", "http://", 1)) if url.startswith("https://") else (url,):
+def _http_get(
+    sess: requests.Session,
+    url: str,
+    timeout=(6, 15),
+    max_bytes: int = 55_000_000,
+    max_sec: float = 28.0,
+    deadline: float | None = None,
+):
+    cands = (url, url.replace("https://", "http://", 1)) if url.startswith("https://") else (url,)
+    for cand in cands:
+        now = time.time()
+        if deadline is not None and now >= deadline:
+            return 0, b"", "", url
+        req_dl = min(now + max_sec, deadline) if deadline is not None else (now + max_sec)
         try:
-            r = sess.get(cand, timeout=timeout, verify=False, allow_redirects=True)
-            if r.status_code == 200 and r.content:
-                return r.status_code, r.content, (r.headers.get("content-type") or "").lower(), r.url
-            # If HTTPS got 412/403/5xx, don't retry HTTP unnecessarily if 412
-            if r.status_code in (403, 412):
-                return r.status_code, r.content, (r.headers.get("content-type") or "").lower(), r.url
+            with sess.get(cand, timeout=timeout, verify=False, allow_redirects=True, stream=True) as r:
+                ct = (r.headers.get("content-type") or "").lower()
+                if r.status_code in (403, 412):
+                    return r.status_code, b"", ct, r.url
+                if r.status_code != 200:
+                    continue
+                cl = r.headers.get("content-length")
+                if cl and cl.isdigit() and int(cl) > max_bytes:
+                    return 0, b"", ct, r.url
+                chunks: list[bytes] = []
+                total = 0
+                aborted = False
+                for chunk in r.iter_content(chunk_size=65536):
+                    if not chunk:
+                        continue
+                    total += len(chunk)
+                    if total > max_bytes or time.time() > req_dl:
+                        aborted = True
+                        break
+                    chunks.append(chunk)
+                if not aborted and total > 0:
+                    return r.status_code, b"".join(chunks), ct, r.url
         except Exception:
             continue
     return 0, b"", "", url
@@ -262,8 +290,14 @@ def _save_wechat_article(
     }
 
 
-def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -> tuple[list[dict], dict]:
+def crawl_one_uni(
+    row: dict,
+    files_dir: pathlib.Path,
+    use_proxy: bool = False,
+    max_uni_sec: float = 90.0,
+) -> tuple[list[dict], dict]:
     uni = row["uni_name_cn"]
+    deadline = time.time() + max_uni_sec
     root_dom = (row.get("root_domain") or "").lower().strip()
     if root_dom.endswith(".edu.cn"):
         parts = root_dom.split(".")
@@ -308,7 +342,6 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
         seen_files.add(sha)
         yr = yr_hint or _infer_year(title_hint, url)
         if yr not in target_years:
-            # If PDF is clearly an employment quality report whose filename lacks year, keep as yr=0 for cloud inspection
             if any(k in title_hint for k in ("就业质量", "毕业去向", "就业报告", "质量年度报告")):
                 yr = 2025
             else:
@@ -327,15 +360,15 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
         })
 
     def _scan(url: str, depth: int, hint: str = "") -> None:
-        if url in seen_pages or depth > 4 or len(seen_pages) > 55:
+        if time.time() >= deadline or url in seen_pages or depth > 4 or len(seen_pages) > 55:
             return
         seen_pages.add(url)
-        code, raw, ct, fu = _http_get(sess, url)
+        code, raw, ct, fu = _http_get(sess, url, timeout=(6, 15), max_sec=20.0, deadline=deadline)
         code_counter[code] += 1
         if code != 200 or not raw:
             return
         if "mp.weixin.qq.com" in fu.lower():
-            if fu not in seen_wx:
+            if fu not in seen_wx and time.time() < deadline:
                 seen_wx.add(fu)
                 rec = _save_wechat_article(fu, uni, url, hint, target_years, files_dir, use_proxy=use_proxy)
                 if rec:
@@ -375,26 +408,31 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
                     "raw_bytes": len(raw),
                 })
 
-        # Check pdf.js embedded viewer iframes & raw __local / .pdf URLs inside scripts/attributes
         for ifr in soup.find_all(["iframe", "embed", "object"], src=True):
+            if time.time() >= deadline:
+                break
             isrc = urllib.parse.urljoin(fu, ifr["src"].strip())
             m_pdf = re.search(r"[?&]file=([^&]+\.pdf)", isrc, re.I)
             if m_pdf:
                 pdf_u = urllib.parse.urljoin(fu, urllib.parse.unquote(m_pdf.group(1)))
-                c2, r2, _, f2 = _http_get(sess, pdf_u, timeout=(10, 35))
+                c2, r2, _, f2 = _http_get(sess, pdf_u, timeout=(8, 20), max_sec=35.0, deadline=deadline)
                 if c2 == 200 and r2[:4] == b"%PDF":
                     _save_binary(f2, r2, "pdf", yr_page or _infer_year(ptitle, f2), ptitle)
 
         if page_is_report:
             for pdf_rel in list(dict.fromkeys(re.findall(r'["\']([^"\']+?\.pdf(?:\?[^"\']*)?)["\']', html, re.I)))[:8]:
+                if time.time() >= deadline:
+                    break
                 pdf_u = urllib.parse.urljoin(fu, pdf_rel)
-                c2, r2, _, f2 = _http_get(sess, pdf_u, timeout=(10, 35))
+                c2, r2, _, f2 = _http_get(sess, pdf_u, timeout=(8, 20), max_sec=35.0, deadline=deadline)
                 if c2 == 200 and r2[:4] == b"%PDF":
                     _save_binary(f2, r2, "pdf", yr_page or _infer_year(ptitle, f2), ptitle)
 
         articles: list[tuple[int, str, str]] = []
         navs: list[tuple[int, str, str]] = []
         for a in soup.find_all("a", href=True):
+            if time.time() >= deadline:
+                break
             href = (a.get("href") or "").strip()
             atext = a.get_text(" ", strip=True)
             atitle = (a.get("title") or "").strip()
@@ -417,7 +455,7 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
                 continue
             if any(low.endswith(ext) for ext in (".pdf", ".docx")) or "download.jsp" in low or "downloadattach" in low:
                 if any(k in txt for k in REPORT_KW) or page_is_report or _infer_year(txt, full) in target_years:
-                    c2, r2, _, f2 = _http_get(sess, full, timeout=(10, 35))
+                    c2, r2, _, f2 = _http_get(sess, full, timeout=(8, 20), max_sec=35.0, deadline=deadline)
                     if c2 == 200 and r2[:4] == b"%PDF":
                         _save_binary(f2, r2, "pdf", _infer_year(txt, f2) or yr_page, f"{txt} {ptitle}")
                     elif c2 == 200 and r2[:4] == b"PK\x03\x04":
@@ -431,8 +469,10 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
                 nprio = 12 if any(k in txt for k in ("就业", "清单", "目录", "质量", "毕业")) else 5
                 navs.append((nprio, full, txt))
 
-        if page_is_report or depth >= 1:
+        if (page_is_report or depth >= 1) and time.time() < deadline:
             for wu in list(dict.fromkeys(WX_URL_RE.findall(html))):
+                if time.time() >= deadline:
+                    break
                 if wu not in seen_wx:
                     seen_wx.add(wu)
                     rec = _save_wechat_article(wu, uni, fu, ptitle, target_years, files_dir, use_proxy=use_proxy)
@@ -441,24 +481,31 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
 
         articles.sort(key=lambda x: -x[0])
         for _, link, txt in articles[:12]:
+            if time.time() >= deadline:
+                break
             _scan(link, depth + 1, txt)
-        if depth <= 2:
+        if depth <= 2 and time.time() < deadline:
             navs.sort(key=lambda x: -x[0])
             for _, link, txt in navs[:8]:
+                if time.time() >= deadline:
+                    break
                 _scan(link, depth + 1, txt)
 
     for s in seeds[:6]:
+        if time.time() >= deadline:
+            break
         _scan(s, 0)
     return hits, {"visited": len(seen_pages), "ok200": code_counter.get(200, 0), "codes": dict(code_counter)}
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.3)")
+    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.4)")
     ap.add_argument("--batch", choices=["1", "2", "3"], default="1", help="选择缺口批次 (1=WAF+双一流, 2=普通本科, 3=高职)")
     ap.add_argument("--only-waf", action="store_true", help="仅采集 8 所海外 WAF 拦截高校")
     ap.add_argument("--province", default="", help="按省份筛选（如 江苏省 / 北京市）")
     ap.add_argument("--limit", type=int, default=0, help="最多扫描高校数（0=不限）")
     ap.add_argument("--workers", type=int, default=10, help="并发线程数（默认 10）")
+    ap.add_argument("--max-uni-sec", type=int, default=90, help="单校最长扫描秒数（默认 90s，防止卡死）")
     ap.add_argument("--use-proxy", action="store_true", help="使用系统代理（默认绕开海外代理走国内直连）")
     ap.add_argument("--reset-done", action="store_true", help="清空断点记录，重新扫描本次目标高校")
     args = ap.parse_args()
@@ -491,25 +538,44 @@ def main() -> int:
         rows = rows[: args.limit]
 
     print(
-        f"[LOCAL HARVESTER v1.3] batch={args.batch} | targets={len(rows)} | "
-        f"direct_china_ip={not args.use_proxy} | out={out_dir}",
+        f"[LOCAL HARVESTER v1.4] batch={args.batch} | targets={len(rows)} | "
+        f"direct_china_ip={not args.use_proxy} | max_uni_sec={args.max_uni_sec}s | out={out_dir}",
         flush=True,
     )
+    if not rows:
+        print("[DONE] 该批次所有高校均已扫描完成！直接运行: python3 scripts/03_pack_for_cloud_upload.py")
+        return 0
+
     t0 = time.time()
-    lock = threading.Lock()
     stats: Counter[str] = Counter()
     done_cnt = 0
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(crawl_one_uni, r, files_dir, args.use_proxy): r["uni_name_cn"] for r in rows}
-        for f in concurrent.futures.as_completed(futs):
-            uni = futs[f]
-            try:
-                recs, diag = f.result()
-            except Exception as e:
-                print(f"  [WARN] {uni}: {e}", flush=True)
-                recs, diag = [], {"visited": 0, "ok200": 0, "codes": {}}
-            with lock:
+    ex = concurrent.futures.ThreadPoolExecutor(max_workers=args.workers)
+    futs = {
+        ex.submit(crawl_one_uni, r, files_dir, args.use_proxy, float(args.max_uni_sec)): r["uni_name_cn"]
+        for r in rows
+    }
+    pending = set(futs.keys())
+    try:
+        while pending:
+            done_set, pending = concurrent.futures.wait(
+                pending, timeout=20.0, return_when=concurrent.futures.FIRST_COMPLETED
+            )
+            if not done_set:
+                rem_names = [futs[p] for p in list(pending)[:4]]
+                print(
+                    f"  [WAIT] done={done_cnt}/{len(rows)} | elapsed={time.time()-t0:.0f}s | "
+                    f"in_flight={len(pending)} ({', '.join(rem_names)}...)",
+                    flush=True,
+                )
+                continue
+            for f in done_set:
+                uni = futs[f]
+                try:
+                    recs, diag = f.result()
+                except Exception as e:
+                    print(f"  [WARN] {uni}: {e}", flush=True)
+                    recs, diag = [], {"visited": 0, "ok200": 0, "codes": {}}
                 done_cnt += 1
                 with done_f.open("a", encoding="utf-8") as fd:
                     fd.write(uni + "\n")
@@ -528,11 +594,15 @@ def main() -> int:
                                 f"{rec['local_file']} ({rec['raw_bytes']//1024} KB)",
                                 flush=True,
                             )
-                if done_cnt % 15 == 0 or done_cnt == len(rows):
+                if done_cnt % 5 == 0 or done_cnt == len(rows):
                     print(
                         f"  [PROG] {done_cnt}/{len(rows)} | elapsed={time.time()-t0:.0f}s | hits={dict(stats)}",
                         flush=True,
                     )
+    except KeyboardInterrupt:
+        print("\n[INTERRUPTED] 已安全保存断点与已抓到的原件，稍后直接重跑同一命令可无缝续传！", flush=True)
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
 
     print(f"\n[DONE in {time.time()-t0:.1f}s] hits={dict(stats)} | 下一步运行: python3 scripts/03_pack_for_cloud_upload.py")
     return 0
