@@ -265,11 +265,29 @@ def _save_wechat_article(
 def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -> tuple[list[dict], dict]:
     uni = row["uni_name_cn"]
     root_dom = (row.get("root_domain") or "").lower().strip()
+    if root_dom.endswith(".edu.cn"):
+        parts = root_dom.split(".")
+        if len(parts) > 3:
+            root_dom = ".".join(parts[-3:])
     miss_raw = row.get("missing_years_2018_2025") or row.get("missing_2024_2025") or "2024,2025"
     target_years = {int(x) for x in miss_raw.split(",") if x.strip().isdigit()} | {2025, 2026}
-    seeds = [s.strip() for s in (row.get("seed_edu_urls") or "").split("|") if s.strip().startswith("http")]
+    raw_seeds = [s.strip() for s in (row.get("seed_edu_urls") or "").split("|") if s.strip().startswith("http")]
+    seeds: list[str] = []
+    for s in raw_seeds:
+        low_s = s.lower()
+        if any(bad in low_s for bad in ("/_upload/article/files/", "/assets/userfiles/", "/system/_content/")):
+            p = urllib.parse.urlparse(s)
+            s = f"{p.scheme}://{p.netloc}/"
+        if s not in seeds:
+            seeds.append(s)
+    if root_dom and root_dom.endswith(".edu.cn"):
+        for sub in ("xxgk", "jy", "job", "career", "www"):
+            cand = f"https://{sub}.{root_dom}/"
+            if cand not in seeds:
+                seeds.append(cand)
     if not seeds:
         return [], {"visited": 0, "ok200": 0, "codes": {}}
+    seed_hosts = {urllib.parse.urlparse(s).netloc.lower() for s in seeds if s}
 
     sess = _make_session(use_proxy=use_proxy)
     hits: list[dict] = []
@@ -394,7 +412,8 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
                     if rec:
                         hits.append(rec)
                 continue
-            if root_dom and root_dom not in urllib.parse.urlparse(full).netloc.lower():
+            link_host = urllib.parse.urlparse(full).netloc.lower()
+            if root_dom and (root_dom not in link_host) and (link_host not in seed_hosts):
                 continue
             if any(low.endswith(ext) for ext in (".pdf", ".docx")) or "download.jsp" in low or "downloadattach" in low:
                 if any(k in txt for k in REPORT_KW) or page_is_report or _infer_year(txt, full) in target_years:
@@ -428,13 +447,13 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
             for _, link, txt in navs[:8]:
                 _scan(link, depth + 1, txt)
 
-    for s in seeds[:5]:
+    for s in seeds[:6]:
         _scan(s, 0)
     return hits, {"visited": len(seen_pages), "ok200": code_counter.get(200, 0), "codes": dict(code_counter)}
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.2)")
+    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.3)")
     ap.add_argument("--batch", choices=["1", "2", "3"], default="1", help="选择缺口批次 (1=WAF+双一流, 2=普通本科, 3=高职)")
     ap.add_argument("--only-waf", action="store_true", help="仅采集 8 所海外 WAF 拦截高校")
     ap.add_argument("--province", default="", help="按省份筛选（如 江苏省 / 北京市）")
@@ -472,7 +491,7 @@ def main() -> int:
         rows = rows[: args.limit]
 
     print(
-        f"[LOCAL HARVESTER v1.2] batch={args.batch} | targets={len(rows)} | "
+        f"[LOCAL HARVESTER v1.3] batch={args.batch} | targets={len(rows)} | "
         f"direct_china_ip={not args.use_proxy} | out={out_dir}",
         flush=True,
     )
