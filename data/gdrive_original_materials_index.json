@@ -1,20 +1,28 @@
 {
-  "generated_at_utc": "2026-12-30T07:21:12Z",
-  "total_panel_rows": 14629,
-  "tier1_rows": 12253,
-  "tier2_rows": 2376,
-  "tier1_with_sha256": 12247,
-  "tier1_with_sha256_pct": 99.95,
-  "tier1_with_source_url": 12251,
+  "generated_at_utc": "2026-12-30T15:09:55Z",
+  "total_panel_rows": 14632,
+  "tier1_rows": 12258,
+  "tier2_rows": 2374,
+  "tier1_with_sha256": 12248,
+  "tier1_with_sha256_pct": 99.92,
+  "tier1_with_source_url": 12256,
   "tier1_archived_gdrive": 12236,
-  "tier1_archived_gdrive_pct": 99.86,
-  "tier1_archived_any": 12237,
+  "tier1_archived_gdrive_pct": 99.82,
+  "tier1_archived_any": 12242,
   "tier1_archived_any_pct": 99.87,
   "drive_folders": {
     "undergrad_and_master_root": {
       "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN",
       "url": "https://drive.google.com/drive/folders/1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN",
       "items": [
+        {
+          "id": "1nZzzWhvLDHrvkSB4v9UeZ8PzG3LNPwqq",
+          "name": "00_Offline_China_IP_Dropoff",
+          "type": "folder",
+          "size": "0 B",
+          "url": "https://drive.google.com/file/d/1nZzzWhvLDHrvkSB4v9UeZ8PzG3LNPwqq/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
         {
           "id": "1AdpNw1p0-_96vGwpxQT-ndV96rYIcTJ1",
           "name": "campaign_aa_undergrad_official_pdfs_v...",
@@ -53,6 +61,14 @@
           "type": "application/zip",
           "size": "23.1 MB",
           "url": "https://drive.google.com/file/d/11v-pDZ2gkfjbP8jnY3QfQd6_-VEBIHeJ/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_",
+          "name": "campaign_ad_offline_b1_official_pdfs_...",
+          "type": "application/zip",
+          "size": "24.1 MB",
+          "url": "https://drive.google.com/file/d/1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
         {
@@ -499,7 +515,7 @@
           "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
           "name": "gdrive_original_materials_index.json",
           "type": "application/json",
-          "size": "55.5 KB",
+          "size": "56.1 KB",
           "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },

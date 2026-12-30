@@ -73,7 +73,8 @@ BAD_KW = (
     "招聘", "双选会", "宣讲会", "专场", "实习", "简历", "面试", "直播课", "公益课",
     "公务员", "选调生", "三支一扶", "征兵", "入伍", "问卷", "调研通知", "调查通知",
     "编制工作", "招标", "采购", "中标", "成交公告", "比选", "部门预算", "部门决算",
-    "招生章程", "考研辅导", "违约", "心理", "奖学金", "学籍", "处罚", "申诉",
+    "招生章程", "招生简章", "报考指南", "录取分数", "信息公开工作年度报告", "信息公开年度报告",
+    "研究生教育", "考研辅导", "违约", "心理", "奖学金", "学籍", "处罚", "申诉",
 )
 
 WX_URL_RE = re.compile(r"https?://mp\.weixin\.qq\.com/s(?:/[A-Za-z0-9_-]{8,}|\?[^\s\"'<>]{10,})")
@@ -340,12 +341,17 @@ def crawl_one_uni(
         if sha in seen_files:
             return
         seen_files.add(sha)
+        # Reject explicit pre-2018 historical reports (2010-2017) unless a 2018-2026 year is present
+        if re.search(r"201[0-7]", title_hint) and not re.search(r"20(?:1[89]|2[0-6])", title_hint):
+            return
         yr = yr_hint or _infer_year(title_hint, url)
-        if yr not in target_years:
+        if yr == 0:
             if any(k in title_hint for k in ("就业质量", "毕业去向", "就业报告", "质量年度报告")):
                 yr = 2025
             else:
                 return
+        if yr not in target_years:
+            return
         fname = f"{u_safe}_{yr}_{sha[:8]}.{ext}"
         (files_dir / fname).write_bytes(raw)
         hits.append({
@@ -499,7 +505,7 @@ def crawl_one_uni(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.4)")
+    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.5)")
     ap.add_argument("--batch", choices=["1", "2", "3"], default="1", help="选择缺口批次 (1=WAF+双一流, 2=普通本科, 3=高职)")
     ap.add_argument("--only-waf", action="store_true", help="仅采集 8 所海外 WAF 拦截高校")
     ap.add_argument("--province", default="", help="按省份筛选（如 江苏省 / 北京市）")
@@ -538,7 +544,7 @@ def main() -> int:
         rows = rows[: args.limit]
 
     print(
-        f"[LOCAL HARVESTER v1.4] batch={args.batch} | targets={len(rows)} | "
+        f"[LOCAL HARVESTER v1.5] batch={args.batch} | targets={len(rows)} | "
         f"direct_china_ip={not args.use_proxy} | max_uni_sec={args.max_uni_sec}s | out={out_dir}",
         flush=True,
     )

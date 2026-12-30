@@ -2386,7 +2386,7 @@
     "cohort_year": 2022,
     "total_graduates": 4032,
     "dest_rate": 0.9361,
-    "further_study_rate": null,
+    "further_study_rate": 0.312,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -2400,7 +2400,9 @@
     "extraction_method": "undergrad_quality_campaign_f_pdf_pdftotext",
     "ai_major_mentioned": true,
     "grad_rate": 0.9819,
-    "degree_rate": 0.998
+    "degree_rate": 0.998,
+    "total_grads": 8133,
+    "pdf_sha256": "c02188635e9bd5f5acc122c6c989cf8ecc0a6be9af42d1a840e69c1000462887"
   },
   {
     "uni_name_cn": "上海交通大学",
@@ -2424,7 +2426,9 @@
     "local_archive": "gdrive:1Fyc_Fa9m8YLqS_b2EpFrvzUBXQN_OFHc/上海交通大学_2023_6b44c541_wechat.html",
     "extraction_method": "wechat_mp_official_ocr",
     "home_prov_emp_rate": 0.6208,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 7993,
+    "pdf_sha256": "f99cd478576a0769a836dc36151965eb0f920abc5da9d588c750d66661ee6f5b"
   },
   {
     "uni_name_cn": "上海交通大学",
@@ -9944,17 +9948,36 @@
     "uni_tier": "DoubleFirstClass",
     "province": "上海",
     "cohort_year": 2018,
-    "source_url": "https://jwc.shcmusic.edu.cn/_upload/article/files/e7/9a/014f715c49cfa19556eb627b8c07/2fc39d09-ed81-427e-af5a-39fbaf97324f.pdf",
+    "source_url": "https://xxgk.shcmusic.edu.cn/_upload/article/files/cd/20/90f6b5d5440fb846c4826dbe6b5c/9bf9181e-e9d6-4901-9f92-075aa2341f01.pdf",
     "sha256": "32e99262f16115a7233df28eb4f3f94a18e8eca6ddc0bc9c634e81c69d52e2d4",
-    "local_archive": "gdrive:1gX1F7f2f_-iSY1v_L07xTIJj2Lz_4euq/上海音乐学院_2018_32e99262.pdf",
-    "extraction_method": "undergrad_campaign_y1_pdf",
+    "local_archive": "gdrive:1iTCumJ-reNaDk3J27vjyzDALwA6GH3c/上海音乐学院_2018_32e99262.pdf",
+    "extraction_method": "campaign_ad_offline_b1_verbatim_emp_pdf",
     "raw_format": "pdf",
     "raw_bytes": 1166021,
     "audit_note": "Y1_official_report_meta_no_headline_dest",
     "flexible_emp_rate": 0.4716,
     "grad_rate": 0.9399,
     "degree_rate": 0.8726,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "dest_rate": 0.9929,
+    "total_grads": 560,
+    "further_study_rate": 0.3,
+    "pdf_sha256": "b855b942d887a69c8a66f798b570eb97ae61b3c6b9a098a5c6727101271f5561",
+    "audit_evidence": "上海音乐学院2018届毕业生就业质量报告: 2018届毕业生共560人，截止8月25日总体就业率为99.29%（本科99.74%），国内升学及出国比例占30%"
+  },
+  {
+    "uni_name_cn": "上海音乐学院",
+    "uni_tier": "DoubleFirstClass",
+    "province": "上海",
+    "cohort_year": 2019,
+    "dest_rate": 0.9966,
+    "total_grads": 593,
+    "further_study_rate": 0.2799,
+    "extraction_method": "campaign_ad_offline_b1_verbatim_emp_pdf",
+    "source_url": "https://xxgk.shcmusic.edu.cn/_upload/article/files/59/d3/3304cb1a4cd3a2ae59026ef58b26/b890c4eb-e7ca-43fd-bbc3-32c359f1a34b.pdf",
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/上海音乐学院_2019_e3412c88.pdf",
+    "pdf_sha256": "e3412c88b713142524387c85be709b446876c01a965a566ffb02449b80d48e5d",
+    "audit_evidence": "上海音乐学院2019届毕业生就业质量报告: 2019年毕业生593人，截至12月25日总体就业率为99.66%（本科99.73%），升学166人占27.99%"
   },
   {
     "uni_name_cn": "上海音乐学院",
@@ -10020,7 +10043,9 @@
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.4191,
     "home_prov_emp_rate": 0.622,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 705,
+    "pdf_sha256": "aee4e8073547a831317e1c7824a1a8708665e012ecbb9992277254b1d7d61aa3"
   },
   {
     "uni_name_cn": "上海音乐学院",
@@ -10045,7 +10070,9 @@
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.3012,
     "home_prov_emp_rate": 0.6398,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 744,
+    "pdf_sha256": "c661b3e5be168764bdba022561385b0da9e3d6761b4f6b04d47dd3412c97d23e"
   },
   {
     "uni_name_cn": "上海音乐学院",
@@ -10577,7 +10604,7 @@
     "phd_graduates": 3986,
     "pg_grad_share": 0.4416,
     "dest_rate": 0.959,
-    "further_study_rate": null,
+    "further_study_rate": 0.457,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -10592,7 +10619,9 @@
     "grad_rate": 0.9938,
     "degree_rate": 0.9996,
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2018_ef18de7d.pdf"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2018_ef18de7d.pdf",
+    "total_grads": 8723,
+    "pdf_sha256": "ef18de7d1787c6cd41e57651c27d5ba1029405d795b67e4e4d1ac4e18560ffc0"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10617,7 +10646,9 @@
     "sha256": "7ef904b918cb9ae109f19f8b78b6a183a76c11b4bd0689d976e79ed61fd2da9a",
     "source_url": "http://info.neu.edu.cn/_upload/article/files/2d/a4/148a4f3542569f3ff3ffbeb964b1/be8da0d9-90b9-4417-acfa-859e9293fcce.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2019_7ef904b9.pdf"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2019_7ef904b9.pdf",
+    "total_grads": 8520,
+    "pdf_sha256": "7ef904b918cb9ae109f19f8b78b6a183a76c11b4bd0689d976e79ed61fd2da9a"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10630,7 +10661,7 @@
     "phd_graduates": 4176,
     "pg_grad_share": 0.4811,
     "dest_rate": 0.874,
-    "further_study_rate": null,
+    "further_study_rate": 0.466,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.501,
     "flexible_emp_rate": null,
@@ -10642,7 +10673,9 @@
     "sha256": "fffe04a474dee33e6eb6422b60a47e1125691336337973c04ceaa5bd5ca737f2",
     "source_url": "http://info.neu.edu.cn/_upload/article/files/e9/7d/06b3e7494d7e95082b3c633b6a88/6741b41f-023c-473f-b769-d869587d11d9.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2020_fffe04a4.pdf"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2020_fffe04a4.pdf",
+    "total_grads": 9294,
+    "pdf_sha256": "fffe04a474dee33e6eb6422b60a47e1125691336337973c04ceaa5bd5ca737f2"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10655,7 +10688,7 @@
     "phd_graduates": 400,
     "pg_grad_share": 0.4903,
     "dest_rate": 0.892,
-    "further_study_rate": null,
+    "further_study_rate": 0.474,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.616,
     "flexible_emp_rate": null,
@@ -10667,7 +10700,9 @@
     "sha256": "d9c4e04eb9fa9469b3414ac970539ebf56604aff5f14f8407c9464a5d76344c8",
     "source_url": "http://info.neu.edu.cn/_upload/article/files/17/4b/3a816b554bab8bd80fb1ae9c83f4/866b37d5-3722-4e83-baa4-d270fe83aab8.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2021_d9c4e04e.pdf"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2021_d9c4e04e.pdf",
+    "total_grads": 9387,
+    "pdf_sha256": "d9c4e04eb9fa9469b3414ac970539ebf56604aff5f14f8407c9464a5d76344c8"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10680,7 +10715,7 @@
     "phd_graduates": 546,
     "pg_grad_share": 0.502,
     "dest_rate": 0.88,
-    "further_study_rate": null,
+    "further_study_rate": 0.476,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.564,
     "flexible_emp_rate": null,
@@ -10693,7 +10728,9 @@
     "source_url": "http://info.neu.edu.cn/_upload/article/files/e6/43/5b4a6ae24eb89b9936fa44bdfb9e/7a6a8867-0585-4812-8e24-1694ae60a397.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2022_3f315bd5.pdf"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2022_3f315bd5.pdf",
+    "total_grads": 9934,
+    "pdf_sha256": "3f315bd527e5195a8992432843226d458993f6b72ccab9f93900650b79aef45d"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10701,8 +10738,8 @@
     "province": "辽宁",
     "cohort_year": 2023,
     "total_graduates": 4955,
-    "dest_rate": 0.884,
-    "further_study_rate": null,
+    "dest_rate": 0.8753,
+    "further_study_rate": 0.494,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -10710,11 +10747,14 @@
     "public_sector_rate": 0.534,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/134/pc_jobdetail.json",
+    "source_url": "http://info.neu.edu.cn/_upload/article/files/68/1a/de7b5a5f4570b6c482ae805a8696/11aefcdf-41e4-4fca-b817-7d158c6f852c.pdf",
     "sha256": "c42fab28ead8301bb2dd4c94ace2ecc93b09d220bb636f6556b34e4cf5b257bd",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/东北大学_2023_f4711541.pdf",
+    "extraction_method": "campaign_ad_offline_b1_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "total_grads": 4893,
+    "pdf_sha256": "f4711541d2e25c906dfd498c6be79599075ca864d1eb1540ec2f9b8fa199ae33",
+    "audit_evidence": "东北大学2022-2023学年本科教学质量报告: 2023年总校共有本科毕业生4982人，实际毕业人数4893人；应届本科毕业生就业率达87.53%，升学比例为49.40%（包括国内升学和留学）"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10994,7 +11034,7 @@
     "phd_graduates": null,
     "pg_grad_share": null,
     "dest_rate": 0.808,
-    "further_study_rate": null,
+    "further_study_rate": 0.3094,
     "ba_further_study_rate": null,
     "direct_emp_rate": 0.3432,
     "flexible_emp_rate": null,
@@ -11007,7 +11047,8 @@
     "source_url": "https://xxgk.nefu.edu.cn/virtual_attach_file.vsb?afc=rLR7IZM4NiMzn7M5RWVLNMRnzTfLRLC4nmA7MRA7nzLYnNL0gihFp2hmCIa0U1y8LYh7nShRnNUYLz7inznkLRM7olMRo7r2L47ZUmUDUzAFL7M7M4-8nRAFLN-8L4GigjfNQmOebg1vbCY5bXE5bg1qbqSjbqDtLmGYL3Ibxoq0T_SZtJ_lj3IaO_SZtJ18/otdm3IbxoIEXJqHX_In11baQ2CeosAZQDxJgDTJQty0Lz74okyiMRCYgtA8pUQcc&oid=1680665402&tid=1138&nid=5462&e=.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北林业大学_2023_5d713cbe.pdf"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北林业大学_2023_5d713cbe.pdf",
+    "pdf_sha256": "5d713cbe8952e0ecb4f7f89091e2adc058b5da17b8cc1431c3f78b937bff5e96"
   },
   {
     "uni_name_cn": "东北林业大学",
@@ -11470,7 +11511,9 @@
     "source_url": "http://xxgk.dhu.edu.cn/_upload/article/files/c3/67/021e84274dc78b54badac6ff731d/3ab85773-8cb6-48d5-8efa-ad457503ef31.pdf",
     "sha256": "726350422dc146ba3254d3588618f4a4e61f806c6b663b59c336f7511f20a2d9",
     "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东华大学_2020_72635042.pdf",
-    "extraction_method": "pdftotext_national_v2"
+    "extraction_method": "pdftotext_national_v2",
+    "total_grads": 5487,
+    "pdf_sha256": "726350422dc146ba3254d3588618f4a4e61f806c6b663b59c336f7511f20a2d9"
   },
   {
     "uni_name_cn": "东华大学",
@@ -12876,7 +12919,9 @@
     "sha256": "676e7b694d02f5e6351c01e8c1cb091c81cc7debb2b19054952e3078a7c92cdd",
     "local_archive": "gdrive:1kqux9WCd1tahKWPEgufi82XHGrC635g6/中南大学_2018_676e7b694d.pdf",
     "extraction_method": "pdftotext_jiuye_archive",
-    "raw_bytes": 2277862
+    "raw_bytes": 2277862,
+    "total_grads": 13108,
+    "pdf_sha256": "737604d0df5b9c27573569e1fd7bca569192edd451f7c9d17b5ba5e32490118a"
   },
   {
     "uni_name_cn": "中南大学",
@@ -12899,7 +12944,9 @@
     "sha256": "e2c075be56a508bdadf8822f0eaae1ff01bbe17217aa2d5f62ef0ab2cc04ca1b",
     "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/中南大学_2019_e2c075be.pdf",
     "extraction_method": "pdftotext_wave3_deep",
-    "public_sector_rate": 0.0997
+    "public_sector_rate": 0.0997,
+    "total_grads": 13282,
+    "pdf_sha256": "e2c075be56a508bdadf8822f0eaae1ff01bbe17217aa2d5f62ef0ab2cc04ca1b"
   },
   {
     "uni_name_cn": "中南大学",
@@ -12922,7 +12969,9 @@
     "sha256": "d181b05403593721eab8deaf156de27d8b969231a53ed4f7eddca869614bfb7a",
     "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/中南大学_2020_d181b054.pdf",
     "extraction_method": "pdftotext_wave3_deep",
-    "public_sector_rate": 0.1928
+    "public_sector_rate": 0.1928,
+    "total_grads": 14166,
+    "pdf_sha256": "d181b05403593721eab8deaf156de27d8b969231a53ed4f7eddca869614bfb7a"
   },
   {
     "uni_name_cn": "中南大学",
@@ -12946,7 +12995,9 @@
     "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/中南大学_2021_08d2e501.pdf",
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.2266,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 14206,
+    "pdf_sha256": "08d2e501560847022759d9ade1aa3e9406515c1342e341a7a20117ab8a28e93a"
   },
   {
     "uni_name_cn": "中南大学",
@@ -15346,7 +15397,9 @@
     "abroad_rate": 0.0755,
     "employer_satisfaction": 0.9781,
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国石油大学_北京__2019_6584b1e2.pdf"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国石油大学_北京__2019_6584b1e2.pdf",
+    "total_grads": 3994,
+    "pdf_sha256": "6584b1e22611ab371e528e3f435e9638eea92056b2c05147c2022b40e879b1c3"
   },
   {
     "uni_name_cn": "中国石油大学（北京）",
@@ -16049,7 +16102,9 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/5b/2c/c3c751d64fd8985c1e1134784d87/d5e76a7b-bf75-4755-a18f-a63b4db69116.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "home_prov_emp_rate": 0.233,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2019_3cfc5908.pdf"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2019_3cfc5908.pdf",
+    "total_grads": 5955,
+    "pdf_sha256": "3cfc59085da2ee23f2873f6735c63316b0918ce4be4a8af4e9372c512ace976b"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -16075,7 +16130,9 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/61/13/7b268470459f96efe7e34f1d1671/fdc01f86-f5ef-4a42-a55c-a7e4d3b244d6.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "home_prov_emp_rate": 0.273,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2020_d8e56e17.pdf"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2020_d8e56e17.pdf",
+    "total_grads": 6213,
+    "pdf_sha256": "d8e56e17e081f2af19248553fac872b9c42cf77c3a52fea846a0896508742554"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -16101,7 +16158,9 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/6a/d2/a9da9fdc4239aacd614b127dd013/1fb7d474-d8ef-4cd5-affe-f5e745aca7dc.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "home_prov_emp_rate": 0.298,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2021_639418f2.pdf"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2021_639418f2.pdf",
+    "total_grads": 7138,
+    "pdf_sha256": "639418f2b6fd56c972963f3e3222a673493f53c04db0334dbc9a1aee9b0e0e9f"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -16127,7 +16186,9 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/9f/0e/a781937e48f584ad8c05994a6091/9f80463e-721b-4da8-a2b5-202710bc228c.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2022_4afa201c.pdf"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2022_4afa201c.pdf",
+    "total_grads": 5965,
+    "pdf_sha256": "4afa201c99653da3caabbff67ffe1badb6b424b0c38cb872d529506a59461cc2"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -16153,7 +16214,9 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/23/21/febae82b440984ff54db2c2a2ee5/728fb44c-7a28-4723-b0ef-97c4523146c2.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2023_fd203516.pdf"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2023_fd203516.pdf",
+    "total_grads": 7083,
+    "pdf_sha256": "fd2035168880bfe615d2948ef6f199f5f1a1f6bcf65b45f751f1d6c7f4cd5f8b"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -29883,7 +29946,9 @@
     "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/兰州大学_2020_9dc8bc37.pdf",
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.0433,
-    "ai_major_mentioned": true
+    "ai_major_mentioned": true,
+    "total_grads": 8242,
+    "pdf_sha256": "cddbec360d99dc50e0311d6d0d512968998ec57866815d967a11dda36aa862b5"
   },
   {
     "uni_name_cn": "兰州大学",
@@ -29907,7 +29972,9 @@
     "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/兰州大学_2021_6f18d98c.pdf",
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.0353,
-    "ai_major_mentioned": true
+    "ai_major_mentioned": true,
+    "total_grads": 8481,
+    "pdf_sha256": "b2205ea5157d994d9c2a0f7e2b4e5ffd1708564841ad35835bfade9a4781120f"
   },
   {
     "uni_name_cn": "兰州大学",
@@ -35706,7 +35773,23 @@
     "sha256": "f75c3ec239e2d3debcbe15798af492034cc4adeb88076e0247449855c94e0bdc",
     "local_archive": "gdrive:19bUtQDTYEotYYu29q7AIPSGZxm4pYod_/北京中医药大学_2019_f75c3ec239.pdf",
     "extraction_method": "pdftotext_jiuye_archive",
-    "raw_bytes": 2661325
+    "raw_bytes": 2661325,
+    "total_grads": 2044,
+    "pdf_sha256": "78f6a724f798f4ccfb8610ab22d1499af94337d49fed68518f014136a10ece00"
+  },
+  {
+    "uni_name_cn": "北京中医药大学",
+    "uni_tier": "211_DoubleFirstClass",
+    "province": "北京",
+    "cohort_year": 2020,
+    "dest_rate": 0.9323,
+    "total_grads": 2659,
+    "further_study_rate": 0.4253,
+    "extraction_method": "campaign_ad_offline_b1_verbatim_emp_pdf",
+    "source_url": "https://jy.bucm.edu.cn/uploadfile/v3/front/default/upload_file_48452.pdf",
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/北京中医药大学_2020_cb3ccf9d.pdf",
+    "pdf_sha256": "cb3ccf9df1cf58b2cbb97ad9677be2df84f63eb1882cf9b166d532df4ffbca1d",
+    "audit_evidence": "北京中医药大学2020届毕业生就业质量报告: 2020届毕业生共有2659人，总就业人数达2479人，总体毕业去向落实率为93.23%，升学人数1131人占42.53%"
   },
   {
     "uni_name_cn": "北京中医药大学",
@@ -35730,7 +35813,9 @@
     "local_archive": "gdrive:19bUtQDTYEotYYu29q7AIPSGZxm4pYod_/北京中医药大学_2021_6d6db95e40.pdf",
     "extraction_method": "pdftotext_jiuye_archive",
     "ai_major_mentioned": false,
-    "raw_bytes": 7861106
+    "raw_bytes": 7861106,
+    "total_grads": 3227,
+    "pdf_sha256": "29e6e1fac4e3840e918403bc58fa593f61371d50ff3cc1898a5742fd9b44cdbc"
   },
   {
     "uni_name_cn": "北京中医药大学",
@@ -40617,7 +40702,8 @@
     "local_archive": "gdrive:19bUtQDTYEotYYu29q7AIPSGZxm4pYod_/北京林业大学_2022_cee740140e.pdf",
     "extraction_method": "pdftotext_jiuye_archive",
     "ai_major_mentioned": false,
-    "raw_bytes": 2961864
+    "raw_bytes": 2961864,
+    "total_grads": 5332
   },
   {
     "uni_name_cn": "北京林业大学",
@@ -45692,7 +45778,9 @@
     "sha256": "2b0ffb9094584eefa9dcdfe4da5c77c88cb9c9541180a41b5672c15a66143c54",
     "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/华中农业大学_2018_2b0ffb90.pdf",
     "extraction_method": "pdftotext_national_v2",
-    "public_sector_rate": 0.725
+    "public_sector_rate": 0.725,
+    "total_grads": 4238,
+    "pdf_sha256": "2b0ffb9094584eefa9dcdfe4da5c77c88cb9c9541180a41b5672c15a66143c54"
   },
   {
     "uni_name_cn": "华中农业大学",
@@ -45713,7 +45801,9 @@
     "dest_rate": 0.9273,
     "ba_further_study_rate": 0.7426,
     "ai_major_mentioned": false,
-    "total_graduates": 4113
+    "total_graduates": 4113,
+    "total_grads": 4113,
+    "pdf_sha256": "6cbf91aae1e1f2b23dc78f5160621a6838595cb8224f0b41a447ae4f4005f600"
   },
   {
     "uni_name_cn": "华中农业大学",
@@ -46625,7 +46715,7 @@
     "ma_graduates": 2994,
     "phd_graduates": 152,
     "pg_grad_share": 0.3675,
-    "dest_rate": null,
+    "dest_rate": 0.8799,
     "further_study_rate": 0.3801,
     "ba_further_study_rate": 0.3801,
     "direct_emp_rate": null,
@@ -46637,10 +46727,13 @@
     "raw_bytes": 890749,
     "sha256": "1cb178f86cdae8e72cd4deb5a6f872162ca248e1646f80c5718509c82d49c6a1",
     "source_url": "https://xxgk.ncepu.edu.cn/docs/2021-09/9ea3bfffbb8a4042b56a018abf718c73.pdf",
-    "extraction_method": "pdftotext_edu_cn_primary",
+    "extraction_method": "campaign_ad_offline_b1_verbatim_emp_pdf",
     "public_sector_rate": 0.007,
     "ai_major_mentioned": true,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/华北电力大学_2020_1cb178f8.pdf"
+    "local_archive": "gdrive:1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_/华北电力大学_2025_1cb178f8.pdf",
+    "total_grads": 8560,
+    "pdf_sha256": "1cb178f86cdae8e72cd4deb5a6f872162ca248e1646f80c5718509c82d49c6a1",
+    "audit_evidence": "华北电力大学2020届毕业生就业质量年度报告 表1.2.1: 总体就业情况 总人数8560人，就业人数7532人，就业率87.99%（本科84.80%，研究生93.48%）"
   },
   {
     "uni_name_cn": "华北电力大学",
@@ -46671,7 +46764,9 @@
     "degree_rate": 0.9959,
     "major_revoked_count": 1,
     "ai_major_mentioned": true,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/华北电力大学_2021_07fc0821.pdf"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/华北电力大学_2021_07fc0821.pdf",
+    "total_grads": 8889,
+    "pdf_sha256": "07fc0821bb46d093ae70c5f2db2f573ba87abb2b6a74b5ca381248d587535bfb"
   },
   {
     "uni_name_cn": "华北电力大学",
@@ -47353,7 +47448,9 @@
     "source_url": "https://xxgk.scut.edu.cn/_upload/article/files/a3/57/d387666d49a2bb159a97e07bceff/e8196a5b-d4c7-4ac1-9d5d-44b79588b15b.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/华南理工大学_2022_e03c8036.pdf"
+    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/华南理工大学_2022_e03c8036.pdf",
+    "total_grads": 11394,
+    "pdf_sha256": "e03c80366570981545d61ede68540a0290204c2ff6bdf4a0842c09bba064afb0"
   },
   {
     "uni_name_cn": "华南理工大学",
@@ -48006,7 +48103,9 @@
     "employer_satisfaction": 0.9294,
     "ai_major_mentioned": true,
     "total_graduates": 4673,
-    "further_study_rate": 0.0562
+    "further_study_rate": 0.0562,
+    "total_grads": 4673,
+    "pdf_sha256": "d300513e96a4d30faf2624bfcc6543c5e2ab543119d2b33457effcfe412dc67a"
   },
   {
     "uni_name_cn": "南京信息工程大学",
@@ -48063,7 +48162,9 @@
     "extraction_method": "pdftotext_edu_cn_primary",
     "public_sector_rate": 0.1268,
     "home_prov_emp_rate": 0.6361,
-    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京信息工程大学_2020_e53acd45.pdf"
+    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京信息工程大学_2020_e53acd45.pdf",
+    "total_grads": 5996,
+    "pdf_sha256": "e53acd45151a0b01bb2e876f3bb67bb25b7d9749cef419e4f0e86b945a9e4a82"
   },
   {
     "uni_name_cn": "南京信息工程大学",
@@ -48130,7 +48231,9 @@
     "grad_rate": 0.9535,
     "degree_rate": 0.9785,
     "major_revoked_count": 6,
-    "ai_major_mentioned": true
+    "ai_major_mentioned": true,
+    "total_grads": 9046,
+    "pdf_sha256": "c668ee8ddf7bb9ff9ae638fd161ccd2afad69c9010f56fa1d7477c19cdbf4567"
   },
   {
     "uni_name_cn": "南京信息工程大学",
@@ -48295,7 +48398,9 @@
     "dest_rate": 0.9634,
     "domestic_grad_rate": 0.3145,
     "employer_satisfaction": 0.9692,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 7046,
+    "pdf_sha256": "e70ffc9b51fd4f7ca9775ded588f977b4be64730d89bfdc30d53246fcc568034"
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48319,7 +48424,9 @@
     "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京农业大学_2020_c4b9cf4b.pdf",
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.2158,
-    "home_prov_emp_rate": 0.6185
+    "home_prov_emp_rate": 0.6185,
+    "total_grads": 6709,
+    "pdf_sha256": "c4b9cf4b6c5000efb337518b78626c7fcb064ae0f7a6765d8b017b5cc9e947e5"
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48342,7 +48449,9 @@
     "sha256": "00bd4fc27e9e365fbb5428485c15ad40a896f3bbaea3cf811d18f113e6b65be4",
     "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京农业大学_2021_00bd4fc2.pdf",
     "extraction_method": "pdftotext_national_v2",
-    "public_sector_rate": 0.2485
+    "public_sector_rate": 0.2485,
+    "total_grads": 6885,
+    "pdf_sha256": "00bd4fc27e9e365fbb5428485c15ad40a896f3bbaea3cf811d18f113e6b65be4"
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48366,7 +48475,9 @@
     "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京农业大学_2022_2ddc5fa8.pdf",
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.2715,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 7373,
+    "pdf_sha256": "2ddc5fa865817b0ff297b0aaf21e15921447c2a902d1876d939d7ee2ae5dcb19"
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48391,7 +48502,9 @@
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.2514,
     "home_prov_emp_rate": 0.7541,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 7515,
+    "pdf_sha256": "810e3822fb36f55fda1074a6537203cb0dc9e2c8e9987b484ae954cda7ccc436"
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48471,11 +48584,13 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
+    "source_url": "https://ime.njmu.edu.cn/_upload/article/files/23/7c/ce81348645a1b8bbf9c23e420940/904d31c7-fc2e-42b1-a456-bdbb24057fb4.pdf",
     "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/南京医科大学_2023_28d68551.pdf",
+    "extraction_method": "campaign_ad_offline_b1_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "pdf_sha256": "28d685519239834db1ebf88ec4dec24a9ed893853cceb04c9380cec36053c06e",
+    "audit_evidence": "南京医科大学2022-2023学年本科教学质量报告 表17: 全校整体 86.12%（数据截至2023年8月，初次就业率）"
   },
   {
     "uni_name_cn": "南京医科大学",
@@ -59648,7 +59763,9 @@
     "sha256": "7d89d3735f67c2296a51d70493424691c860e0b5b6bad6d14a5058b82f511d7f",
     "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/合肥工业大学_2019_7d89d373.pdf",
     "extraction_method": "undergrad_quality_edu_pdf_pdftotext",
-    "ai_major_mentioned": true
+    "ai_major_mentioned": true,
+    "total_grads": 11374,
+    "pdf_sha256": "ae3b8b2d7337feb9409e84a41f81d304d5ca7f8bd67c85cfdee29f3988c4e3cb"
   },
   {
     "uni_name_cn": "合肥工业大学",
@@ -66275,7 +66392,9 @@
     "public_sector_rate": 0.0725,
     "abroad_rate": 0.0471,
     "employer_satisfaction": 0.9703,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 5729,
+    "pdf_sha256": "f01f0cda9f94b2e7c9510c0be134c5523222abb6f3fbaa279ad7c39097aabd2e"
   },
   {
     "uni_name_cn": "哈尔滨工程大学",
@@ -66302,7 +66421,9 @@
     "extraction_method": "pdftotext_edu_cn_primary",
     "public_sector_rate": 0.0182,
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/哈尔滨工程大学_2019_0a85b457.pdf"
+    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/哈尔滨工程大学_2019_0a85b457.pdf",
+    "total_grads": 5843,
+    "pdf_sha256": "0a85b45783bab2a561558a6668a595211b8332b96fb5d745d6bac656f5d45212"
   },
   {
     "uni_name_cn": "哈尔滨工程大学",
@@ -66328,7 +66449,9 @@
     "source_url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/4d/30/e7ae89cc4bdfaa4eb2a016292c20/28d1396d-2f51-4684-9e3b-50863dd7321c.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/哈尔滨工程大学_2022_ddae1d5f.pdf"
+    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/哈尔滨工程大学_2022_ddae1d5f.pdf",
+    "total_grads": 6984,
+    "pdf_sha256": "ddae1d5f5a9eb60275a0350148f32fa8a463f658a33ebc6c3c7ff6ce578834ad"
   },
   {
     "uni_name_cn": "哈尔滨工程大学",
@@ -224923,7 +225046,9 @@
     "extraction_method": "pdftotext_edu_cn_primary",
     "public_sector_rate": 0.0811,
     "home_prov_emp_rate": 0.1313,
-    "local_archive": "gdrive:1HWLnQyafrVE2hhuonVyiqPnS176xzx5K/湖南大学_2021_6a6b8802.pdf"
+    "local_archive": "gdrive:1HWLnQyafrVE2hhuonVyiqPnS176xzx5K/湖南大学_2021_6a6b8802.pdf",
+    "total_grads": 9122,
+    "pdf_sha256": "6a6b880225ebd42335ce55c704ca39e1831aca3704990c0e0a7e8e29cdc55e20"
   },
   {
     "uni_name_cn": "湖南大学",
@@ -259996,7 +260121,9 @@
     "local_archive": "gdrive:1HWLnQyafrVE2hhuonVyiqPnS176xzx5K/西南大学_2018_aa302129.pdf",
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.2922,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 13367,
+    "pdf_sha256": "aa302129dbf16978071bf45108aaef6884bedb23cf2a6e6ef906a5cb473391cb"
   },
   {
     "uni_name_cn": "西南大学",
@@ -260020,7 +260147,9 @@
     "local_archive": "gdrive:1HWLnQyafrVE2hhuonVyiqPnS176xzx5K/西南大学_2019_afdfb7e8.pdf",
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.2917,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "total_grads": 13084,
+    "pdf_sha256": "afdfb7e8850893adb5c76abc96f2ce40580998e7f6ad2e265495950fd7b7797e"
   },
   {
     "uni_name_cn": "西南大学",
@@ -305547,6 +305676,20 @@
     "uni_name_cn": "陕西师范大学",
     "uni_tier": "211_DoubleFirstClass",
     "province": "陕西",
+    "cohort_year": 2018,
+    "dest_rate": 0.933,
+    "total_grads": 7951,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ad_offline_b1_mineru_vlm_visual_audit",
+    "source_url": "https://xxgk.snnu.edu.cn/__local/4/1C/E4/43331ADFFD620757FA24F885FFB_FC5678BC_BBBB15.pdf",
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/陕西师范大学_2018_ba765a5c.pdf",
+    "pdf_sha256": "ba765a5c5972e0f6f8ea91506bd7fc3053fda38f885777caf0efedef61f2d9f5",
+    "audit_evidence": "陕西师范大学2018年毕业生就业质量报告（MinerU VLM + 第15页原图人工核验）: 2018届毕业生总人数7951人，全体毕业生就业率93.30%（本科94.78%，硕士91.53%，博士91.60%）"
+  },
+  {
+    "uni_name_cn": "陕西师范大学",
+    "uni_tier": "211_DoubleFirstClass",
+    "province": "陕西",
     "cohort_year": 2019,
     "total_graduates": null,
     "dest_rate": 0.9343,
@@ -305590,7 +305733,9 @@
     "source_url": "https://xxgk.snnu.edu.cn/__local/4/E0/32/49AC4220C595C13595C99980A4D_701D1806_E85787.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1hYhmqvao0JeY30rjzY8zKYFlM1T-RqNs/陕西师范大学_2020_c149ed54.pdf"
+    "local_archive": "gdrive:1hYhmqvao0JeY30rjzY8zKYFlM1T-RqNs/陕西师范大学_2020_c149ed54.pdf",
+    "total_grads": 7980,
+    "pdf_sha256": "c149ed5440d7428be85a8e99e51a9a518281fa8311bf986843f19e5e87cdeff9"
   },
   {
     "uni_name_cn": "陕西师范大学",
