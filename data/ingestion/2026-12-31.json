@@ -1,0 +1,44 @@
+{
+  "receipt_date": "2026-12-31",
+  "schema_version": "us-cn-campus-ai-tracker-v1",
+  "payload_sha256": "2723fca1aaaf127bc849e91a8a7a4454a9aa45b94c8466bacaefd29b4873d8ef",
+  "payload": {
+    "date": "2026-12-31",
+    "generated_at_bj": "2026-12-31T06:20:49+08:00",
+    "schema_version": "us-cn-campus-ai-tracker-v1",
+    "method": "stratified-public-api-plus-github-firstparty-v1",
+    "crawl_mode": "MOE 24365 Live Stratified Crawl (full, 7,160 deduplicated postings)",
+    "cn_24365_postings": 7160,
+    "cn_24365_headcount": 101807,
+    "cn_24365_soe_postings": 1125,
+    "cn_24365_digital97_postings": 770,
+    "cn_24365_genai_postings": 114,
+    "cn_24365_median_pay_k": 6.75,
+    "cn_24365_masters_plus_share": 0.0756,
+    "us_indeed_latest_date": "2026-12-04",
+    "us_indeed_total_sa": 107.13,
+    "us_indeed_q4_high_ai": 95.2,
+    "us_indeed_q1_low_ai": 128.22,
+    "us_indeed_ai_share_pct": 8.076,
+    "source_hashes": {
+      "cn_24365_source_sha256": "949c37e76369ad8c079ee447addc4a58286a414e3b720ff5f437be70ac08c506",
+      "indeed_us_aggregate_sha256": "ead8d15efb4aed2e775d2e53114a3a9ac5b809c3711dbc08e2ea92947bf6fc0b",
+      "indeed_us_sector_sha256": "c9dc8435caceae4b70e9348baa59ab80be4f5c15870f0518dd76ff4119ef8b95",
+      "indeed_ai_share_sha256": "36b74436d77e8efbc4c86707c8834a295d3156bc4b93ce41ad33449d584194bc"
+    },
+    "moe_live_probe": {
+      "status": "LIVE_OK",
+      "endpoint": "https://www.ncss.cn/student/jobs/jobslist/ajax/",
+      "latency_ms": 1917,
+      "sample_count": 10,
+      "latest_observed_posting_ts": "2026-12-31 06:00:00+08:00",
+      "sample_title": "中央纪委国家监委机关直属单位2027年度公开招聘工作人员公告"
+    },
+    "compliance": {
+      "login_bypass": false,
+      "captcha_bypass": false,
+      "encrypted_payload_decryption": false,
+      "all_first_party_public_apis": true
+    }
+  }
+}
