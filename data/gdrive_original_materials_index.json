@@ -1,20 +1,28 @@
 {
-  "generated_at_utc": "2026-12-30T03:17:09Z",
-  "total_panel_rows": 14587,
-  "tier1_rows": 12193,
-  "tier2_rows": 2394,
-  "tier1_with_sha256": 12187,
+  "generated_at_utc": "2026-12-30T04:09:34Z",
+  "total_panel_rows": 14603,
+  "tier1_rows": 12218,
+  "tier2_rows": 2385,
+  "tier1_with_sha256": 12212,
   "tier1_with_sha256_pct": 99.95,
-  "tier1_with_source_url": 12193,
-  "tier1_archived_gdrive": 12176,
+  "tier1_with_source_url": 12218,
+  "tier1_archived_gdrive": 12201,
   "tier1_archived_gdrive_pct": 99.86,
-  "tier1_archived_any": 12177,
+  "tier1_archived_any": 12202,
   "tier1_archived_any_pct": 99.87,
   "drive_folders": {
     "undergrad_and_master_root": {
       "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN",
       "url": "https://drive.google.com/drive/folders/1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN",
       "items": [
+        {
+          "id": "1AdpNw1p0-_96vGwpxQT-ndV96rYIcTJ1",
+          "name": "campaign_aa_undergrad_official_pdfs_v...",
+          "type": "application/zip",
+          "size": "248.6 MB",
+          "url": "https://drive.google.com/file/d/1AdpNw1p0-_96vGwpxQT-ndV96rYIcTJ1/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
         {
           "id": "11VPBinpHc81Y4AnN58scdROut5iGznyD",
           "name": "campaign_g_undergrad_2024_2026_offici...",
@@ -443,7 +451,7 @@
           "id": "1AadxldCwbwwXJHMTUONBTtRBGh8fEc8n",
           "name": "cn_uni_provenance_ledger.parquet",
           "type": "application/octet-stream",
-          "size": "1.7 MB",
+          "size": "1.8 MB",
           "url": "https://drive.google.com/file/d/1AadxldCwbwwXJHMTUONBTtRBGh8fEc8n/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -459,7 +467,7 @@
           "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
           "name": "gdrive_original_materials_index.json",
           "type": "application/json",
-          "size": "51.7 KB",
+          "size": "53.0 KB",
           "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -710,6 +718,14 @@
       "url": "https://drive.google.com/drive/folders/1qZ2xbSjvdQfpSw51AXmevyplcGMV9yDe",
       "items": [
         {
+          "id": "1Igle49Dr5CWC3uaWJXNL9nIQgYwTttuX",
+          "name": "campaign_aa_vocational_2024_official_...",
+          "type": "application/zip",
+          "size": "106.8 MB",
+          "url": "https://drive.google.com/file/d/1Igle49Dr5CWC3uaWJXNL9nIQgYwTttuX/view",
+          "folder_id": "1qZ2xbSjvdQfpSw51AXmevyplcGMV9yDe"
+        },
+        {
           "id": "1Jh1KqFiBZ-xCiRUFQsfQzQ3PQp9JMzfJ",
           "name": "campaign_g_vocational_2024_official_p...",
           "type": "application/zip",
@@ -907,6 +923,14 @@
       "folder_id": "1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy",
       "url": "https://drive.google.com/drive/folders/1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy",
       "items": [
+        {
+          "id": "1haonSPnIYZMTbKC9emFjcuWJ_T9bsH8E",
+          "name": "campaign_aa_vocational_2025_official_...",
+          "type": "application/zip",
+          "size": "340.3 MB",
+          "url": "https://drive.google.com/file/d/1haonSPnIYZMTbKC9emFjcuWJ_T9bsH8E/view",
+          "folder_id": "1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy"
+        },
         {
           "id": "13zSkbnYasxkHei8VhIiaxMUMm9-ZIkFN",
           "name": "campaign_g_vocational_2025_official_p...",
@@ -1245,7 +1269,7 @@
           "id": "1rzoQykouWvu4mmXIBYljGKsR1_HcvFg5",
           "name": "vocational_2024_2025_metrics.csv",
           "type": "text/csv",
-          "size": "273.3 KB",
+          "size": "276.4 KB",
           "url": "https://drive.google.com/file/d/1rzoQykouWvu4mmXIBYljGKsR1_HcvFg5/view",
           "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
         },
@@ -1253,7 +1277,7 @@
           "id": "1Jf_i1Kdqzwuzgd4-spe38rur3JNIsiC9",
           "name": "vocational_2024_2025_metrics.parquet",
           "type": "application/octet-stream",
-          "size": "154.5 KB",
+          "size": "156.1 KB",
           "url": "https://drive.google.com/file/d/1Jf_i1Kdqzwuzgd4-spe38rur3JNIsiC9/view",
           "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
         }

@@ -177,6 +177,12 @@ def _collect_mineru_candidates() -> list[dict[str, Any]]:
     cands = []
     seen_keys = set()
     sources = [
+        ROOT / "data/campaign_aa/aa7_normalized_retry.json",
+        ROOT / "data/campaign_aa/aa1/aa1_fetched.jsonl",
+        ROOT / "data/campaign_aa/aa2/aa2_fetched.jsonl",
+        ROOT / "data/campaign_aa/aa4/aa4_fetched.jsonl",
+        ROOT / "data/campaign_aa/aa5/aa5_fetched.jsonl",
+        ROOT / "data/campaign_aa/aa6/aa6_fetched.jsonl",
         ROOT / "data/campaign_z/z1/z1_unsubmitted_scanned.json",
         ROOT / "data/campaign_z/z2/z2_fetched.jsonl",
         ROOT / "data/campaign_z/z3/z3_fetched.jsonl",
@@ -237,14 +243,14 @@ def _collect_mineru_candidates() -> list[dict[str, Any]]:
         for o in objs:
             if o.get("status") not in ("pdf_scanned", "pdf_imggallery"):
                 continue
-            la = o.get("local_archive", "")
+            la = o.get("local_archive") or o.get("pdf_path") or ""
             fp = ROOT / la if la else None
             if not fp or not fp.exists() or fp.stat().st_size > 150_000_000:
                 continue
             if fp.read_bytes()[:4] != b"%PDF":
                 continue
             key = (o["uni_name_cn"], int(o["cohort_year"]))
-            sha = o.get("sha256", "")
+            sha = o.get("sha256") or o.get("pdf_sha256") or ""
             if key in t1_dest or key in seen_keys or (sha and sha in already_sub_shas):
                 continue
             seen_keys.add(key)
@@ -254,7 +260,7 @@ def _collect_mineru_candidates() -> list[dict[str, Any]]:
                 "uni_tier": o.get("uni_tier", ""),
                 "province": o.get("province", ""),
                 "cohort_year": int(o["cohort_year"]),
-                "source_url": o.get("source_url", ""),
+                "source_url": o.get("source_url") or o.get("pdf_url") or "",
                 "sha256": sha,
                 "local_archive": la,
                 "filename": fp.name,
