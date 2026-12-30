@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-12-30T06:44:08Z",
-  "total_panel_rows": 14626,
-  "tier1_rows": 12249,
-  "tier2_rows": 2377,
-  "tier1_with_sha256": 12243,
+  "generated_at_utc": "2026-12-30T07:21:12Z",
+  "total_panel_rows": 14629,
+  "tier1_rows": 12253,
+  "tier2_rows": 2376,
+  "tier1_with_sha256": 12247,
   "tier1_with_sha256_pct": 99.95,
-  "tier1_with_source_url": 12247,
-  "tier1_archived_gdrive": 12232,
+  "tier1_with_source_url": 12251,
+  "tier1_archived_gdrive": 12236,
   "tier1_archived_gdrive_pct": 99.86,
-  "tier1_archived_any": 12233,
+  "tier1_archived_any": 12237,
   "tier1_archived_any_pct": 99.87,
   "drive_folders": {
     "undergrad_and_master_root": {
@@ -37,6 +37,22 @@
           "type": "application/zip",
           "size": "200.2 MB",
           "url": "https://drive.google.com/file/d/1iTCumJ-reNaDk3J27vjyzDALwA6GH3c-/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1H6OeznNbsLe56udzX3IHZJEKIy0L1A-f",
+          "name": "campaign_ac_wechat_official_html_snap...",
+          "type": "application/zip",
+          "size": "25.5 MB",
+          "url": "https://drive.google.com/file/d/1H6OeznNbsLe56udzX3IHZJEKIy0L1A-f/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "11v-pDZ2gkfjbP8jnY3QfQd6_-VEBIHeJ",
+          "name": "campaign_ac_wechat_official_undergrad...",
+          "type": "application/zip",
+          "size": "23.1 MB",
+          "url": "https://drive.google.com/file/d/11v-pDZ2gkfjbP8jnY3QfQd6_-VEBIHeJ/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
         {
@@ -427,7 +443,7 @@
           "id": "1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP",
           "name": "cn_uni_major_year_panel.csv",
           "type": "text/csv",
-          "size": "33.4 MB",
+          "size": "33.6 MB",
           "url": "https://drive.google.com/file/d/1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -483,7 +499,7 @@
           "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
           "name": "gdrive_original_materials_index.json",
           "type": "application/json",
-          "size": "54.1 KB",
+          "size": "55.5 KB",
           "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -1301,7 +1317,7 @@
           "id": "1rzoQykouWvu4mmXIBYljGKsR1_HcvFg5",
           "name": "vocational_2024_2025_metrics.csv",
           "type": "text/csv",
-          "size": "280.3 KB",
+          "size": "281.2 KB",
           "url": "https://drive.google.com/file/d/1rzoQykouWvu4mmXIBYljGKsR1_HcvFg5/view",
           "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
         },
@@ -1309,7 +1325,7 @@
           "id": "1Jf_i1Kdqzwuzgd4-spe38rur3JNIsiC9",
           "name": "vocational_2024_2025_metrics.parquet",
           "type": "application/octet-stream",
-          "size": "158.0 KB",
+          "size": "158.5 KB",
           "url": "https://drive.google.com/file/d/1Jf_i1Kdqzwuzgd4-spe38rur3JNIsiC9/view",
           "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
         }
