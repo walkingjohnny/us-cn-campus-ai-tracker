@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import zipfile
@@ -176,6 +177,14 @@ def _collect_mineru_candidates() -> list[dict[str, Any]]:
     cands = []
     seen_keys = set()
     sources = [
+        ROOT / "data/campaign_z/z1/z1_unsubmitted_scanned.json",
+        ROOT / "data/campaign_z/z2/z2_fetched.jsonl",
+        ROOT / "data/campaign_z/z3/z3_fetched.jsonl",
+        ROOT / "data/campaign_z/z4/z4_fetched.jsonl",
+        ROOT / "data/campaign_z/z5/z5_fetched.jsonl",
+        ROOT / "data/campaign_z/z6/z6_fetched.jsonl",
+        ROOT / "data/campaign_z/z7/z7_fetched.jsonl",
+        ROOT / "data/campaign_z/z8/z8_fetched.jsonl",
         ROOT / "data/campaign_y/y1/y1_fetched.jsonl",
         ROOT / "data/campaign_y/y2/y2_fetched.jsonl",
         ROOT / "data/campaign_y/y3/y3_fetched.jsonl",
@@ -368,6 +377,8 @@ def stage_merge() -> int:
             from bs4 import BeautifulSoup
             from campaign_m2_full_2018_2026_ug_and_revived_crawl import _norm_metrics
             txt = BeautifulSoup(raw_txt, "html.parser").get_text(" ", strip=True) if "<table" in raw_txt else raw_txt
+            txt = re.sub(r"\$\s*([0-9]+(?:\.[0-9]+)?)\s*\\%\s*\$", r"\1%", txt)
+            txt = txt.replace(r"\%", "%")
             is_ug = it.get("group") == "UG"
             yr = int(it["cohort_year"])
             m_raw, snip = parse_text_upgraded(txt, yr, is_ug)
@@ -384,6 +395,8 @@ def stage_merge() -> int:
                 if is_t1(ex.get("extraction_method", "")):
                     if ex.get("dest_rate") is None:
                         ex["dest_rate"] = m["dest_rate"]
+                        ex["audit_note"] = f"L4_mineru_latex_fix: {snip[:110]}"
+                        upgraded += 1
                     continue
                 ex.update({
                     "extraction_method": method,

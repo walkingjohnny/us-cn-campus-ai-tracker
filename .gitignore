@@ -73,3 +73,6 @@ __pycache__/
 # Campaign Y (10-round sweep raw downloads & lossless Drive ZIPs)
 data/campaign_y/
 data/campaign_y_gdrive_zips/
+
+data/campaign_z/
+data/campaign_z_gdrive_zips/
