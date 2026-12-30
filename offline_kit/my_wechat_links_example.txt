@@ -1,0 +1,7 @@
+# 每行一条公众号文章链接：支持“高校名,年份,链接”，也可以直接只贴链接（脚本会自动识别高校名与年份）
+# 井号开头为注释，运行示例：
+#   python3 scripts/02_wechat_article_fetcher_and_normalizer.py --urls-file my_wechat_links.txt
+#
+# 哈尔滨工业大学,2025,https://mp.weixin.qq.com/s/你的文章短链
+# 四川大学,2024,https://mp.weixin.qq.com/s/你的文章短链
+# https://mp.weixin.qq.com/s/直接贴链接也能自动识别

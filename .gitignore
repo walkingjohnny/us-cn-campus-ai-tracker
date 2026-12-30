@@ -84,3 +84,6 @@ data/campaign_ab/
 data/campaign_ab_gdrive_zips/
 data/campaign_ac/
 data/campaign_ac_gdrive_zips/
+data/offline_ingest/
+offline_kit/offline_output/
+offline_kit/ready_to_upload/
