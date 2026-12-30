@@ -69,3 +69,7 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+
+# Campaign Y (10-round sweep raw downloads & lossless Drive ZIPs)
+data/campaign_y/
+data/campaign_y_gdrive_zips/
