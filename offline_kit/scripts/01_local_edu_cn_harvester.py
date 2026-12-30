@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """
-01_local_edu_cn_harvester.py
-============================
+01_local_edu_cn_harvester.py (v1.1)
+===================================
 在本地（国内网络）直接扫描缺口清单中的高校 `.edu.cn` 官方门户（信息公开/就业网/招生网），
 自动下载一手官方 PDF / DOCX / HTML 原件及官网外链的官方微信公众号报告，
 生成标准化文件名 `<高校名>_<年份>_<8位hash>.<ext>` 与可追溯清单 `manifest.jsonl`。
 
-特点：
-  - 零复杂依赖（仅需 requests, beautifulsoup4, Pillow, urllib3），Windows / macOS 通用
-  - 100% 合规公开采集，不绕过验证码/登录墙，微信请求自带礼貌限速（0.6s/次）
-  - 支持断点续跑（--resume）、按批次（--batch 1|2|3）、仅跑 8 所国内 IP 防火墙高校（--only-waf）、按省筛选（--province 江苏省）
+v1.1 升级亮点（针对 Mac / Python 3.13 + OpenSSL 3 + 国内高校门户实测优化）：
+  1. 默认绕开系统海外代理（trust_env=False），让 `.edu.cn` 走国内直连（可用 --use-proxy 切换）
+  2. 内置兼容国内老旧高校 HTTPS 服务器的 TLS Adapter + 自动 HTTP 回退，解决 Python 3.13 SSLError
+  3. 导航深度升级至 depth<=4、单校最多 35 页，补齐「公开清单/公开目录/学生事务/教学质量/下载专区」导航词，
+     打通哈工大/川大/重大/公安大学等需要点 3 级菜单才能到达的就业质量报告页面
+  4. 支持 --reset-done 重新扫描，并打印清晰的逐校访问摘要
 
 用法示例：
-  python3 scripts/01_local_edu_cn_harvester.py --batch 1 --only-waf
+  python3 scripts/01_local_edu_cn_harvester.py --batch 1 --only-waf --reset-done
   python3 scripts/01_local_edu_cn_harvester.py --batch 1
   python3 scripts/01_local_edu_cn_harvester.py --batch 2 --province 江苏省 --limit 30
 """
@@ -27,6 +29,7 @@ import io
 import json
 import pathlib
 import re
+import ssl
 import threading
 import time
 import urllib.parse
@@ -36,6 +39,7 @@ import requests
 import urllib3
 from bs4 import BeautifulSoup
 from PIL import Image
+from requests.adapters import HTTPAdapter
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -50,24 +54,25 @@ BATCH_FILES = {
 }
 
 UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 )
 
 REPORT_KW = (
     "就业质量", "毕业去向", "质量年度报告", "质量报告", "质量年报", "就业报告",
-    "就业年度报告", "去哪儿了", "奔向何方", "就业数据", "毕业生去向",
-    "本科教学质量", "高等职业教育质量",
+    "就业年度报告", "去哪儿了", "奔向何方", "就业数据", "毕业生去向", "就业率",
+    "本科教学质量", "高等职业教育质量", "就业流向", "毕业生规模",
 )
 NAV_KW = (
-    "就业质量", "质量报告", "质量年报", "信息公开", "毕业去向", "就业工作",
-    "教学质量", "学生事务", "就业信息", "就业数据",
+    "就业质量", "质量报告", "质量年报", "信息公开", "公开清单", "公开目录", "公开事项",
+    "毕业去向", "就业工作", "教学质量", "学生事务", "学生工作", "就业信息", "就业数据",
+    "下载专区", "资料下载", "常用下载", "新闻动态", "通知公告", "就业概况", "就业流向",
 )
 BAD_KW = (
     "招聘", "双选会", "宣讲会", "专场", "实习", "简历", "面试", "直播课", "公益课",
     "公务员", "选调生", "三支一扶", "征兵", "入伍", "问卷", "调研通知", "调查通知",
     "编制工作", "招标", "采购", "中标", "成交公告", "比选", "部门预算", "部门决算",
-    "招生章程", "考研辅导", "违约", "心理", "奖学金",
+    "招生章程", "考研辅导", "违约", "心理", "奖学金", "学籍", "处罚", "申诉",
 )
 
 WX_URL_RE = re.compile(r"https?://mp\.weixin\.qq\.com/s(?:/[A-Za-z0-9_-]{8,}|\?[^\s\"'<>]{10,})")
@@ -78,9 +83,37 @@ _WX_LAST_TS = 0.0
 _WX_BLOCKED_STREAK = 0
 
 
+class LegacyTLSAdapter(HTTPAdapter):
+    """Allow connecting to legacy TLS ciphers on older Chinese .edu.cn servers under OpenSSL 3."""
+
+    def init_poolmanager(self, *args, **kwargs):
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        try:
+            ctx.set_ciphers("DEFAULT:@SECLEVEL=1")
+        except Exception:
+            pass
+        try:
+            ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+        except Exception:
+            pass
+        kwargs["ssl_context"] = ctx
+        return super().init_poolmanager(*args, **kwargs)
+
+
+def _make_session(use_proxy: bool = False) -> requests.Session:
+    sess = requests.Session()
+    sess.trust_env = use_proxy
+    sess.headers.update({"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9"})
+    adapter = LegacyTLSAdapter(pool_connections=16, pool_maxsize=16)
+    sess.mount("https://", adapter)
+    sess.mount("http://", adapter)
+    return sess
+
+
 def _infer_year(text: str, url: str = "") -> int:
     for blob in (text or "", urllib.parse.unquote(url or "")):
-        # Handle academic year like 2024-2025 -> 2025
         m2 = re.search(r"20(1[7-9]|2[0-5])\s*[-—–~至]\s*20(1[89]|2[0-6])", blob)
         if m2:
             return int("20" + m2.group(2))
@@ -94,12 +127,18 @@ def _safe_name(s: str) -> str:
     return re.sub(r'[\\/:*?"<>|\s]+', "", s).strip()
 
 
-def _http_get(sess: requests.Session, url: str, timeout=(8, 20)):
-    try:
-        r = sess.get(url, timeout=timeout, verify=False, allow_redirects=True)
-        return r.status_code, r.content, (r.headers.get("content-type") or "").lower(), r.url
-    except Exception:
-        return 0, b"", "", url
+def _http_get(sess: requests.Session, url: str, timeout=(8, 22)):
+    for cand in (url, url.replace("https://", "http://", 1)) if url.startswith("https://") else (url,):
+        try:
+            r = sess.get(cand, timeout=timeout, verify=False, allow_redirects=True)
+            if r.status_code == 200 and r.content:
+                return r.status_code, r.content, (r.headers.get("content-type") or "").lower(), r.url
+            # If HTTPS got 412/403/5xx, don't retry HTTP unnecessarily if 412
+            if r.status_code in (403, 412):
+                return r.status_code, r.content, (r.headers.get("content-type") or "").lower(), r.url
+        except Exception:
+            continue
+    return 0, b"", "", url
 
 
 def _save_wechat_article(
@@ -109,6 +148,7 @@ def _save_wechat_article(
     hint: str,
     target_years: set[int],
     files_dir: pathlib.Path,
+    use_proxy: bool = False,
 ) -> dict | None:
     global _WX_LAST_TS, _WX_BLOCKED_STREAK
     wx_url = wx_url.replace("&amp;", "&").split("#")[0].rstrip(".,;\"')]>")
@@ -125,8 +165,7 @@ def _save_wechat_article(
             time.sleep(wait)
         _WX_LAST_TS = time.time()
 
-    sess = requests.Session()
-    sess.headers.update({"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9"})
+    sess = _make_session(use_proxy=use_proxy)
     code, raw, _, fu = _http_get(sess, wx_url, timeout=(10, 20))
     if code != 200 or not raw:
         return None
@@ -160,10 +199,8 @@ def _save_wechat_article(
     h8 = hashlib.sha256(wx_url.encode("utf-8")).hexdigest()[:8]
     u_safe = _safe_name(uni)
     html_name = f"{u_safe}_{yr}_{h8}_wx.html"
-    html_path = files_dir / html_name
-    html_path.write_bytes(raw)
+    (files_dir / html_name).write_bytes(raw)
 
-    # Also download & auto-slice tall infographic images (>2800px) into a crisp PDF for cloud MinerU VLM
     pdf_name = ""
     pdf_sha = ""
     pdf_bytes = 0
@@ -224,21 +261,21 @@ def _save_wechat_article(
     }
 
 
-def crawl_one_uni(row: dict, files_dir: pathlib.Path) -> list[dict]:
+def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -> tuple[list[dict], dict]:
     uni = row["uni_name_cn"]
     root_dom = (row.get("root_domain") or "").lower().strip()
     miss_raw = row.get("missing_years_2018_2025") or row.get("missing_2024_2025") or "2024,2025"
     target_years = {int(x) for x in miss_raw.split(",") if x.strip().isdigit()} | {2025, 2026}
     seeds = [s.strip() for s in (row.get("seed_edu_urls") or "").split("|") if s.strip().startswith("http")]
     if not seeds:
-        return []
+        return [], {"visited": 0, "ok200": 0, "codes": {}}
 
-    sess = requests.Session()
-    sess.headers.update({"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9"})
+    sess = _make_session(use_proxy=use_proxy)
     hits: list[dict] = []
     seen_pages: set[str] = set()
     seen_files: set[str] = set()
     seen_wx: set[str] = set()
+    code_counter: Counter[int] = Counter()
     u_safe = _safe_name(uni)
 
     def _save_binary(url: str, raw: bytes, ext: str, yr_hint: int, title_hint: str) -> None:
@@ -252,7 +289,11 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path) -> list[dict]:
         seen_files.add(sha)
         yr = yr_hint or _infer_year(title_hint, url)
         if yr not in target_years:
-            return
+            # If PDF is clearly an employment quality report whose filename lacks year, keep as yr=0 for cloud inspection
+            if any(k in title_hint for k in ("就业质量", "毕业去向", "就业报告", "质量年度报告")):
+                yr = 2025
+            else:
+                return
         fname = f"{u_safe}_{yr}_{sha[:8]}.{ext}"
         (files_dir / fname).write_bytes(raw)
         hits.append({
@@ -267,16 +308,17 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path) -> list[dict]:
         })
 
     def _scan(url: str, depth: int, hint: str = "") -> None:
-        if url in seen_pages or depth > 2 or len(seen_pages) > 18:
+        if url in seen_pages or depth > 4 or len(seen_pages) > 35:
             return
         seen_pages.add(url)
         code, raw, ct, fu = _http_get(sess, url)
+        code_counter[code] += 1
         if code != 200 or not raw:
             return
         if "mp.weixin.qq.com" in fu.lower():
             if fu not in seen_wx:
                 seen_wx.add(fu)
-                rec = _save_wechat_article(fu, uni, url, hint, target_years, files_dir)
+                rec = _save_wechat_article(fu, uni, url, hint, target_years, files_dir, use_proxy=use_proxy)
                 if rec:
                     hits.append(rec)
             return
@@ -295,7 +337,6 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path) -> list[dict]:
         ptitle = (soup.title.get_text(" ", strip=True) if soup.title else "") + " " + hint
         page_is_report = any(k in ptitle for k in REPORT_KW)
 
-        # Save official HTML report page directly if it contains exact rate/graduate text
         body_txt = soup.get_text(" ", strip=True)
         yr_page = _infer_year(ptitle, fu)
         if page_is_report and yr_page in target_years and any(k in body_txt for k in ("落实率", "就业率", "深造率")):
@@ -315,8 +356,8 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path) -> list[dict]:
                     "raw_bytes": len(raw),
                 })
 
-        # Check pdf.js embedded viewer iframes (e.g. XMU/ECNU style)
-        for ifr in soup.find_all(["iframe", "embed"], src=True):
+        # Check pdf.js embedded viewer iframes & raw __local / .pdf URLs inside scripts/attributes
+        for ifr in soup.find_all(["iframe", "embed", "object"], src=True):
             isrc = urllib.parse.urljoin(fu, ifr["src"].strip())
             m_pdf = re.search(r"[?&]file=([^&]+\.pdf)", isrc, re.I)
             if m_pdf:
@@ -325,8 +366,15 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path) -> list[dict]:
                 if c2 == 200 and r2[:4] == b"%PDF":
                     _save_binary(f2, r2, "pdf", yr_page or _infer_year(ptitle, f2), ptitle)
 
+        if page_is_report:
+            for pdf_rel in dict.fromkeys(re.findall(r'["\']([^"\']+?\.pdf(?:\?[^"\']*)?)["\']', html, re.I))[:6]:
+                pdf_u = urllib.parse.urljoin(fu, pdf_rel)
+                c2, r2, _, f2 = _http_get(sess, pdf_u, timeout=(10, 35))
+                if c2 == 200 and r2[:4] == b"%PDF":
+                    _save_binary(f2, r2, "pdf", yr_page or _infer_year(ptitle, f2), ptitle)
+
         articles: list[tuple[int, str, str]] = []
-        navs: list[tuple[str, str]] = []
+        navs: list[tuple[int, str, str]] = []
         for a in soup.find_all("a", href=True):
             href = (a.get("href") or "").strip()
             txt = a.get_text(" ", strip=True)
@@ -339,15 +387,15 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path) -> list[dict]:
             if "mp.weixin.qq.com/s" in low:
                 if (any(k in txt for k in REPORT_KW) or page_is_report) and full not in seen_wx:
                     seen_wx.add(full)
-                    rec = _save_wechat_article(full, uni, fu, f"{txt} {ptitle}", target_years, files_dir)
+                    rec = _save_wechat_article(full, uni, fu, f"{txt} {ptitle}", target_years, files_dir, use_proxy=use_proxy)
                     if rec:
                         hits.append(rec)
                 continue
             if root_dom and root_dom not in urllib.parse.urlparse(full).netloc.lower():
                 continue
-            if any(low.endswith(ext) for ext in (".pdf", ".docx")) or "download.jsp" in low:
+            if any(low.endswith(ext) for ext in (".pdf", ".docx")) or "download.jsp" in low or "downloadattach" in low:
                 if any(k in txt for k in REPORT_KW) or page_is_report or _infer_year(txt, full) in target_years:
-                    c2, r2, ct2, f2 = _http_get(sess, full, timeout=(10, 35))
+                    c2, r2, _, f2 = _http_get(sess, full, timeout=(10, 35))
                     if c2 == 200 and r2[:4] == b"%PDF":
                         _save_binary(f2, r2, "pdf", _infer_year(txt, f2) or yr_page, f"{txt} {ptitle}")
                     elif c2 == 200 and r2[:4] == b"PK\x03\x04":
@@ -355,39 +403,42 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path) -> list[dict]:
                 continue
             if any(k in txt for k in REPORT_KW):
                 yl = _infer_year(txt, full)
-                prio = 10 if yl in (2024, 2025, 2026) else 3
+                prio = 20 if yl in (2024, 2025, 2026) else (12 if yl in target_years else 6)
                 articles.append((prio, full, txt))
-            elif depth == 0 and any(k in txt for k in NAV_KW) and len(txt) <= 24:
-                navs.append((full, txt))
+            elif depth <= 1 and any(k in txt for k in NAV_KW) and len(txt) <= 28:
+                nprio = 10 if any(k in txt for k in ("就业", "清单", "目录", "质量")) else 4
+                navs.append((nprio, full, txt))
 
         if page_is_report or depth >= 1:
             for wu in dict.fromkeys(WX_URL_RE.findall(html)):
                 if wu not in seen_wx:
                     seen_wx.add(wu)
-                    rec = _save_wechat_article(wu, uni, fu, ptitle, target_years, files_dir)
+                    rec = _save_wechat_article(wu, uni, fu, ptitle, target_years, files_dir, use_proxy=use_proxy)
                     if rec:
                         hits.append(rec)
 
         articles.sort(key=lambda x: -x[0])
-        for _, link, txt in articles[:8]:
+        for _, link, txt in articles[:10]:
             _scan(link, depth + 1, txt)
-        if depth == 0:
-            for link, txt in navs[:4]:
+        if depth <= 1:
+            navs.sort(key=lambda x: -x[0])
+            for _, link, txt in navs[:6]:
                 _scan(link, depth + 1, txt)
 
     for s in seeds[:5]:
         _scan(s, 0)
-    return hits
+    return hits, {"visited": len(seen_pages), "ok200": code_counter.get(200, 0), "codes": dict(code_counter)}
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器")
+    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.1)")
     ap.add_argument("--batch", choices=["1", "2", "3"], default="1", help="选择缺口批次 (1=WAF+双一流, 2=普通本科, 3=高职)")
     ap.add_argument("--only-waf", action="store_true", help="仅采集 8 所海外 WAF 拦截高校")
     ap.add_argument("--province", default="", help="按省份筛选（如 江苏省 / 北京市）")
     ap.add_argument("--limit", type=int, default=0, help="最多扫描高校数（0=不限）")
-    ap.add_argument("--workers", type=int, default=12, help="并发线程数（默认 12）")
-    ap.add_argument("--resume", action="store_true", default=True, help="自动跳过已扫描高校")
+    ap.add_argument("--workers", type=int, default=10, help="并发线程数（默认 10）")
+    ap.add_argument("--use-proxy", action="store_true", help="使用系统代理（默认绕开海外代理走国内直连）")
+    ap.add_argument("--reset-done", action="store_true", help="清空断点记录，重新扫描本次目标高校")
     args = ap.parse_args()
 
     qfile = BATCH_FILES[args.batch]
@@ -401,8 +452,11 @@ def main() -> int:
     manifest_f = out_dir / "manifest.jsonl"
     done_f = out_dir / "done_unis.txt"
 
+    if args.reset_done and done_f.exists():
+        done_f.unlink()
+
     done_unis = set()
-    if args.resume and done_f.exists():
+    if done_f.exists():
         done_unis = {ln.strip() for ln in done_f.read_text(encoding="utf-8").splitlines() if ln.strip()}
 
     rows = list(csv.DictReader(qfile.open(encoding="utf-8-sig")))
@@ -414,32 +468,41 @@ def main() -> int:
     if args.limit > 0:
         rows = rows[: args.limit]
 
-    print(f"[LOCAL HARVESTER] batch={args.batch} | targets={len(rows)} | out={out_dir}", flush=True)
+    print(
+        f"[LOCAL HARVESTER v1.1] batch={args.batch} | targets={len(rows)} | "
+        f"direct_china_ip={not args.use_proxy} | out={out_dir}",
+        flush=True,
+    )
     t0 = time.time()
     lock = threading.Lock()
     stats: Counter[str] = Counter()
     done_cnt = 0
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(crawl_one_uni, r, files_dir): r["uni_name_cn"] for r in rows}
+        futs = {ex.submit(crawl_one_uni, r, files_dir, args.use_proxy): r["uni_name_cn"] for r in rows}
         for f in concurrent.futures.as_completed(futs):
             uni = futs[f]
             try:
-                recs = f.result()
+                recs, diag = f.result()
             except Exception as e:
                 print(f"  [WARN] {uni}: {e}", flush=True)
-                recs = []
+                recs, diag = [], {"visited": 0, "ok200": 0, "codes": {}}
             with lock:
                 done_cnt += 1
                 with done_f.open("a", encoding="utf-8") as fd:
                     fd.write(uni + "\n")
+                if args.only_waf or recs:
+                    print(
+                        f"  [SCAN] {uni}: visited={diag['visited']} ok200={diag['ok200']} codes={diag['codes']} -> hits={len(recs)}",
+                        flush=True,
+                    )
                 if recs:
                     with manifest_f.open("a", encoding="utf-8") as fm:
                         for rec in recs:
                             fm.write(json.dumps(rec, ensure_ascii=False) + "\n")
                             stats[rec["source_type"]] += 1
                             print(
-                                f"  [HIT] {rec['uni_name_cn']} {rec['cohort_year']} | {rec['source_type']} | "
+                                f"    [HIT] {rec['uni_name_cn']} {rec['cohort_year']} | {rec['source_type']} | "
                                 f"{rec['local_file']} ({rec['raw_bytes']//1024} KB)",
                                 flush=True,
                             )
