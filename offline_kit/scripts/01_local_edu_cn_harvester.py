@@ -64,9 +64,10 @@ REPORT_KW = (
     "本科教学质量", "高等职业教育质量", "就业流向", "毕业生规模",
 )
 NAV_KW = (
-    "就业质量", "质量报告", "质量年报", "信息公开", "公开清单", "公开目录", "公开事项",
-    "毕业去向", "就业工作", "教学质量", "学生事务", "学生工作", "就业信息", "就业数据",
+    "就业质量", "质量报告", "质量年报", "年度报告", "信息公开", "公开清单", "公开目录", "公开事项",
+    "毕业去向", "就业工作", "教学质量", "本科教学", "学生事务", "学生工作", "就业信息", "就业数据",
     "下载专区", "资料下载", "常用下载", "新闻动态", "通知公告", "就业概况", "就业流向",
+    "招生就业", "毕业生", "就业指导", "质量监控",
 )
 BAD_KW = (
     "招聘", "双选会", "宣讲会", "专场", "实习", "简历", "面试", "直播课", "公益课",
@@ -308,7 +309,7 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
         })
 
     def _scan(url: str, depth: int, hint: str = "") -> None:
-        if url in seen_pages or depth > 4 or len(seen_pages) > 35:
+        if url in seen_pages or depth > 4 or len(seen_pages) > 55:
             return
         seen_pages.add(url)
         code, raw, ct, fu = _http_get(sess, url)
@@ -367,7 +368,7 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
                     _save_binary(f2, r2, "pdf", yr_page or _infer_year(ptitle, f2), ptitle)
 
         if page_is_report:
-            for pdf_rel in dict.fromkeys(re.findall(r'["\']([^"\']+?\.pdf(?:\?[^"\']*)?)["\']', html, re.I))[:6]:
+            for pdf_rel in list(dict.fromkeys(re.findall(r'["\']([^"\']+?\.pdf(?:\?[^"\']*)?)["\']', html, re.I)))[:8]:
                 pdf_u = urllib.parse.urljoin(fu, pdf_rel)
                 c2, r2, _, f2 = _http_get(sess, pdf_u, timeout=(10, 35))
                 if c2 == 200 and r2[:4] == b"%PDF":
@@ -377,7 +378,9 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
         navs: list[tuple[int, str, str]] = []
         for a in soup.find_all("a", href=True):
             href = (a.get("href") or "").strip()
-            txt = a.get_text(" ", strip=True)
+            atext = a.get_text(" ", strip=True)
+            atitle = (a.get("title") or "").strip()
+            txt = f"{atext} {atitle}".strip() if (atitle and atitle not in atext) else atext
             if not href or href.startswith(("#", "javascript:", "mailto:")):
                 continue
             if any(b in txt for b in BAD_KW):
@@ -405,12 +408,12 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
                 yl = _infer_year(txt, full)
                 prio = 20 if yl in (2024, 2025, 2026) else (12 if yl in target_years else 6)
                 articles.append((prio, full, txt))
-            elif depth <= 1 and any(k in txt for k in NAV_KW) and len(txt) <= 28:
-                nprio = 10 if any(k in txt for k in ("就业", "清单", "目录", "质量")) else 4
+            elif depth <= 2 and any(k in txt for k in NAV_KW) and len(txt) <= 36:
+                nprio = 12 if any(k in txt for k in ("就业", "清单", "目录", "质量", "毕业")) else 5
                 navs.append((nprio, full, txt))
 
         if page_is_report or depth >= 1:
-            for wu in dict.fromkeys(WX_URL_RE.findall(html)):
+            for wu in list(dict.fromkeys(WX_URL_RE.findall(html))):
                 if wu not in seen_wx:
                     seen_wx.add(wu)
                     rec = _save_wechat_article(wu, uni, fu, ptitle, target_years, files_dir, use_proxy=use_proxy)
@@ -418,11 +421,11 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
                         hits.append(rec)
 
         articles.sort(key=lambda x: -x[0])
-        for _, link, txt in articles[:10]:
+        for _, link, txt in articles[:12]:
             _scan(link, depth + 1, txt)
-        if depth <= 1:
+        if depth <= 2:
             navs.sort(key=lambda x: -x[0])
-            for _, link, txt in navs[:6]:
+            for _, link, txt in navs[:8]:
                 _scan(link, depth + 1, txt)
 
     for s in seeds[:5]:
@@ -431,7 +434,7 @@ def crawl_one_uni(row: dict, files_dir: pathlib.Path, use_proxy: bool = False) -
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.1)")
+    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.2)")
     ap.add_argument("--batch", choices=["1", "2", "3"], default="1", help="选择缺口批次 (1=WAF+双一流, 2=普通本科, 3=高职)")
     ap.add_argument("--only-waf", action="store_true", help="仅采集 8 所海外 WAF 拦截高校")
     ap.add_argument("--province", default="", help="按省份筛选（如 江苏省 / 北京市）")
@@ -469,7 +472,7 @@ def main() -> int:
         rows = rows[: args.limit]
 
     print(
-        f"[LOCAL HARVESTER v1.1] batch={args.batch} | targets={len(rows)} | "
+        f"[LOCAL HARVESTER v1.2] batch={args.batch} | targets={len(rows)} | "
         f"direct_china_ip={not args.use_proxy} | out={out_dir}",
         flush=True,
     )
