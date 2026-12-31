@@ -2,9 +2,9 @@
   "generated_from_commit": "afe0840",
   "batch1_waf_and_elite141": {
     "file": "queues/batch1_waf8_and_elite141_2024_2025.csv",
-    "total_schools": 118,
+    "total_schools": 115,
     "waf_schools": 8,
-    "zero_t1_schools": 3
+    "zero_t1_schools": 2
   },
   "batch2_regular_undergrad": {
     "file": "queues/batch2_undergrad_zerot1_and_2024_2025.csv",

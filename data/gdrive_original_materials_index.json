@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-12-31T13:39:20Z",
-  "total_panel_rows": 14806,
-  "tier1_rows": 12539,
-  "tier2_rows": 2267,
-  "tier1_with_sha256": 12533,
+  "generated_at_utc": "2026-12-31T23:56:20Z",
+  "total_panel_rows": 14810,
+  "tier1_rows": 12552,
+  "tier2_rows": 2258,
+  "tier1_with_sha256": 12546,
   "tier1_with_sha256_pct": 99.95,
-  "tier1_with_source_url": 12526,
-  "tier1_archived_gdrive": 12507,
-  "tier1_archived_gdrive_pct": 99.74,
-  "tier1_archived_any": 12523,
+  "tier1_with_source_url": 12527,
+  "tier1_archived_gdrive": 12520,
+  "tier1_archived_gdrive_pct": 99.75,
+  "tier1_archived_any": 12536,
   "tier1_archived_any_pct": 99.87,
   "drive_folders": {
     "undergrad_and_master_root": {
@@ -109,6 +109,14 @@
           "type": "application/zip",
           "size": "13.4 MB",
           "url": "https://drive.google.com/file/d/14v4ZyCRU3e09CrgzzPG20fa7DHh74EtI/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1Ljp6UuEuAT2pnLdSKCbm7ZxBerXnCVab",
+          "name": "campaign_aj_agent_reach_ug_files_vol0...",
+          "type": "application/zip",
+          "size": "18.1 MB",
+          "url": "https://drive.google.com/file/d/1Ljp6UuEuAT2pnLdSKCbm7ZxBerXnCVab/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
         {
@@ -555,7 +563,7 @@
           "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
           "name": "gdrive_original_materials_index.json",
           "type": "application/json",
-          "size": "60.6 KB",
+          "size": "61.6 KB",
           "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -1445,7 +1453,7 @@
           "id": "1rzoQykouWvu4mmXIBYljGKsR1_HcvFg5",
           "name": "vocational_2024_2025_metrics.csv",
           "type": "text/csv",
-          "size": "346.8 KB",
+          "size": "347.9 KB",
           "url": "https://drive.google.com/file/d/1rzoQykouWvu4mmXIBYljGKsR1_HcvFg5/view",
           "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
         },
@@ -1453,7 +1461,7 @@
           "id": "1Jf_i1Kdqzwuzgd4-spe38rur3JNIsiC9",
           "name": "vocational_2024_2025_metrics.parquet",
           "type": "application/octet-stream",
-          "size": "190.0 KB",
+          "size": "190.5 KB",
           "url": "https://drive.google.com/file/d/1Jf_i1Kdqzwuzgd4-spe38rur3JNIsiC9/view",
           "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
         }

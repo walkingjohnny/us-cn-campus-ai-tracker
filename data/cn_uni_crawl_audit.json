@@ -3296,14 +3296,14 @@
     "edu_cn_primary": 1
   },
   "variable_non_null_counts": {
-    "total_graduates": 11445,
-    "dest_rate": 14332,
-    "further_study_rate": 5055,
-    "ba_further_study_rate": 2639,
+    "total_graduates": 11454,
+    "dest_rate": 14335,
+    "further_study_rate": 5062,
+    "ba_further_study_rate": 2645,
     "direct_emp_rate": 2119,
     "flexible_emp_rate": 2032,
     "soe_emp_rate": 2986,
-    "public_sector_rate": 2138,
+    "public_sector_rate": 2139,
     "home_prov_emp_rate": 4836,
     "it_tech_ind_rate": 2119,
     "monthly_income_rmb": 6089,
@@ -3404,9 +3404,9 @@
     ]
   },
   "total_unique_universities": 2686,
-  "total_school_year_rows": 14806,
-  "tier1_official_rows": 12539,
-  "tier2_secondary_rows": 2267,
+  "total_school_year_rows": 14810,
+  "tier1_official_rows": 12552,
+  "tier2_secondary_rows": 2258,
   "moe_registry_total": 2715,
   "moe_ineligible_no_graduating_cohort": 77,
   "moe_eligible_total": 2638,
@@ -3426,8 +3426,8 @@
     "2021": 118,
     "2022": 126,
     "2023": 120,
-    "2024": 124,
-    "2025": 27
+    "2024": 125,
+    "2025": 30
   },
   "elite_141_year_coverage_tier1": {
     "2018": 101,
@@ -3435,9 +3435,9 @@
     "2020": 77,
     "2021": 106,
     "2022": 97,
-    "2023": 90,
-    "2024": 103,
-    "2025": 25
+    "2023": 92,
+    "2024": 108,
+    "2025": 29
   },
   "p1_china_major_year_panel": {
     "total_major_year_rows": 145660,
@@ -3486,16 +3486,16 @@
     }
   },
   "provenance_summary": {
-    "generated_at_utc": "2026-12-31T13:39:20Z",
-    "total_panel_rows": 14806,
-    "tier1_rows": 12539,
-    "tier2_rows": 2267,
-    "tier1_with_sha256": 12533,
+    "generated_at_utc": "2026-12-31T23:56:20Z",
+    "total_panel_rows": 14810,
+    "tier1_rows": 12552,
+    "tier2_rows": 2258,
+    "tier1_with_sha256": 12546,
     "tier1_with_sha256_pct": 99.95,
-    "tier1_with_source_url": 12526,
-    "tier1_archived_gdrive": 12507,
-    "tier1_archived_gdrive_pct": 99.74,
-    "tier1_archived_any": 12523,
+    "tier1_with_source_url": 12527,
+    "tier1_archived_gdrive": 12520,
+    "tier1_archived_gdrive_pct": 99.75,
+    "tier1_archived_any": 12536,
     "tier1_archived_any_pct": 99.87
   }
 }
