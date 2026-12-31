@@ -104,7 +104,7 @@ def stage_pull() -> int:
     return 0
 
 
-def stage_parse_and_queue() -> int:
+def stage_parse_and_queue(only_drop: str = "") -> int:
     INGEST_ROOT.mkdir(parents=True, exist_ok=True)
     reg = {r["uni_name_cn"]: r for r in json.loads((ROOT / "data/cn_master_university_registry.json").read_text(encoding="utf-8"))}
     panel = json.loads((ROOT / "config/cn_uni_employment_panel.json").read_text(encoding="utf-8"))
@@ -133,6 +133,8 @@ def stage_parse_and_queue() -> int:
     skipped_irrelevant = 0
 
     for mf in sorted(INGEST_ROOT.rglob("manifest.jsonl")):
+        if only_drop and only_drop not in str(mf):
+            continue
         base_files = mf.parent / "files"
         for ln in mf.read_text(encoding="utf-8").splitlines():
             if not ln.strip():
@@ -223,7 +225,7 @@ def stage_parse_and_queue() -> int:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     print(
-        f"[OFFLINE PARSE DONE] unique_files={len(seen_sha)} | text_candidates={len(audit_rows)} | "
+        f"[OFFLINE PARSE DONE] only_drop={only_drop or 'ALL'} | unique_files={len(seen_sha)} | text_candidates={len(audit_rows)} | "
         f"mineru_vlm_queue={len(mineru_q)} | corrupt={skipped_corrupt} | missing={skipped_missing} | "
         f"irrelevant_scanned={skipped_irrelevant}",
         flush=True,
@@ -234,11 +236,12 @@ def stage_parse_and_queue() -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["pull", "parse_and_queue", "all"], default="all")
+    ap.add_argument("--only-drop", default="", help="Only parse unpacked drop folders matching this substring")
     args = ap.parse_args()
     if args.stage in ("pull", "all"):
         stage_pull()
     if args.stage in ("parse_and_queue", "all"):
-        stage_parse_and_queue()
+        stage_parse_and_queue(only_drop=args.only_drop)
     return 0
 
 
