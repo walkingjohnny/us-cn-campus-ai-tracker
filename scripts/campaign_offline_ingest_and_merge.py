@@ -81,7 +81,7 @@ def stage_pull() -> int:
             continue
         if name.startswith("offline_china_ip_gap_kit"):
             continue
-        m_grp = re.match(r"(offline_dropoff_\d{8}_\d{4})_vol\d+", name)
+        m_grp = re.match(r"(offline_dropoff_\d{8}_\d{4}(?:_[a-z0-9]+)?)_vol\d+", name)
         drop_tag = f"drop_{m_grp.group(1)}" if m_grp else f"drop_{fid[:10]}"
         drop_dir = INGEST_ROOT / drop_tag
         drop_dir.mkdir(parents=True, exist_ok=True)

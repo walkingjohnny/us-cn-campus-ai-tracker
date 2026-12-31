@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2026-12-31T03:40:15Z",
-  "total_panel_rows": 14660,
-  "tier1_rows": 12313,
-  "tier2_rows": 2347,
-  "tier1_with_sha256": 12307,
+  "generated_at_utc": "2026-12-31T05:04:23Z",
+  "total_panel_rows": 14717,
+  "tier1_rows": 12397,
+  "tier2_rows": 2320,
+  "tier1_with_sha256": 12391,
   "tier1_with_sha256_pct": 99.95,
-  "tier1_with_source_url": 12311,
-  "tier1_archived_gdrive": 12281,
+  "tier1_with_source_url": 12395,
+  "tier1_archived_gdrive": 12365,
   "tier1_archived_gdrive_pct": 99.74,
-  "tier1_archived_any": 12297,
+  "tier1_archived_any": 12381,
   "tier1_archived_any_pct": 99.87,
   "drive_folders": {
     "undergrad_and_master_root": {
@@ -85,6 +85,22 @@
           "type": "application/zip",
           "size": "172.2 MB",
           "url": "https://drive.google.com/file/d/1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1ZBNFCUFSTimSPThJdPoky65YiGtVt2Hw",
+          "name": "campaign_af_offline_b2b_official_docs...",
+          "type": "application/zip",
+          "size": "2.1 MB",
+          "url": "https://drive.google.com/file/d/1ZBNFCUFSTimSPThJdPoky65YiGtVt2Hw/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1wKqcSYXs-mSpNMLEbPf6TH9tHLqUeeI-",
+          "name": "campaign_af_offline_b2b_official_pdfs...",
+          "type": "application/zip",
+          "size": "185.0 MB",
+          "url": "https://drive.google.com/file/d/1wKqcSYXs-mSpNMLEbPf6TH9tHLqUeeI-/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
         {

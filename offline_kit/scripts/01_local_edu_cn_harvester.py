@@ -299,8 +299,10 @@ def crawl_one_uni(
 ) -> tuple[list[dict], dict]:
     uni = row["uni_name_cn"]
     deadline = time.time() + max_uni_sec
-    root_dom = (row.get("root_domain") or "").lower().strip()
-    if root_dom.endswith(".edu.cn"):
+    raw_dom = (row.get("root_domain") or "").lower().strip()
+    root_dom = raw_dom
+    is_indep_college = ("大学" in uni and uni.endswith("学院")) or ("学院" in uni and len(raw_dom.split(".")) > 3)
+    if root_dom.endswith(".edu.cn") and not is_indep_college:
         parts = root_dom.split(".")
         if len(parts) > 3:
             root_dom = ".".join(parts[-3:])
@@ -315,7 +317,7 @@ def crawl_one_uni(
             s = f"{p.scheme}://{p.netloc}/"
         if s not in seeds:
             seeds.append(s)
-    if root_dom and root_dom.endswith(".edu.cn"):
+    if root_dom and root_dom.endswith(".edu.cn") and len(root_dom.split(".")) == 3:
         for sub in ("xxgk", "jy", "job", "career", "www"):
             cand = f"https://{sub}.{root_dom}/"
             if cand not in seeds:
@@ -505,7 +507,7 @@ def crawl_one_uni(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.5)")
+    ap = argparse.ArgumentParser(description="本地国内 IP 高校官网一手报告与外链公众号采集器 (v1.6)")
     ap.add_argument("--batch", choices=["1", "2", "3"], default="1", help="选择缺口批次 (1=WAF+双一流, 2=普通本科, 3=高职)")
     ap.add_argument("--only-waf", action="store_true", help="仅采集 8 所海外 WAF 拦截高校")
     ap.add_argument("--province", default="", help="按省份筛选（如 江苏省 / 北京市）")
@@ -544,7 +546,7 @@ def main() -> int:
         rows = rows[: args.limit]
 
     print(
-        f"[LOCAL HARVESTER v1.5] batch={args.batch} | targets={len(rows)} | "
+        f"[LOCAL HARVESTER v1.6] batch={args.batch} | targets={len(rows)} | "
         f"direct_china_ip={not args.use_proxy} | max_uni_sec={args.max_uni_sec}s | out={out_dir}",
         flush=True,
     )
