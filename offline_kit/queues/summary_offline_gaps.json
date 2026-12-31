@@ -4,7 +4,7 @@
     "file": "queues/batch1_waf8_and_elite141_2024_2025.csv",
     "total_schools": 118,
     "waf_schools": 8,
-    "zero_t1_schools": 6
+    "zero_t1_schools": 3
   },
   "batch2_regular_undergrad": {
     "file": "queues/batch2_undergrad_zerot1_and_2024_2025.csv",
@@ -14,6 +14,6 @@
   "batch3_vocational": {
     "file": "queues/batch3_vocational_zerot1_and_2024_2025.csv",
     "total_schools": 1085,
-    "zero_t1_schools": 52
+    "zero_t1_schools": 50
   }
 }
