@@ -2400,9 +2400,7 @@
     "extraction_method": "undergrad_quality_campaign_f_pdf_pdftotext",
     "ai_major_mentioned": true,
     "grad_rate": 0.9819,
-    "degree_rate": 0.998,
-    "total_grads": 8133,
-    "pdf_sha256": "c02188635e9bd5f5acc122c6c989cf8ecc0a6be9af42d1a840e69c1000462887"
+    "degree_rate": 0.998
   },
   {
     "uni_name_cn": "上海交通大学",
@@ -2426,9 +2424,7 @@
     "local_archive": "gdrive:1Fyc_Fa9m8YLqS_b2EpFrvzUBXQN_OFHc/上海交通大学_2023_6b44c541_wechat.html",
     "extraction_method": "wechat_mp_official_ocr",
     "home_prov_emp_rate": 0.6208,
-    "ai_major_mentioned": false,
-    "total_grads": 7993,
-    "pdf_sha256": "f99cd478576a0769a836dc36151965eb0f920abc5da9d588c750d66661ee6f5b"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "上海交通大学",
@@ -2672,6 +2668,19 @@
     "uni_name_cn": "上海健康医学院",
     "uni_tier": "Regional_Applied_Public",
     "province": "上海",
+    "cohort_year": 2018,
+    "dest_rate": 0.9938,
+    "further_study_rate": 0.0697,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_html",
+    "source_url": "https://xxgk.sumhs.edu.cn/45/ae/c2116a214446/page.htm",
+    "local_archive": "gdrive:1_5NCLigOvvHNnyua-IiY7Q9tgHFFMIvr/上海健康医学院_2018_f6dd28ec.html",
+    "audit_evidence": "截至2018年8月25日，2018届毕业生就业率99.38%，升学比例6.97%",
+    "sha256": "f6dd28ecd7c61929b684c8cd14b9f8395fb5b88ba8f0018594e45ac85468371d"
+  },
+  {
+    "uni_name_cn": "上海健康医学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "上海",
     "cohort_year": 2019,
     "total_graduates": 217,
     "ba_graduates": null,
@@ -2691,6 +2700,19 @@
     "extraction_method": "pdftotext_national_v2",
     "employer_satisfaction": 0.98,
     "ai_major_mentioned": false
+  },
+  {
+    "uni_name_cn": "上海健康医学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "上海",
+    "cohort_year": 2020,
+    "dest_rate": 0.9618,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_pdf",
+    "source_url": "https://xxgk.sumhs.edu.cn/_upload/article/files/6b/1b/15a802ce43d6824cbd05cc3fa7b3/fd53ae01-9f7b-408c-b2ba-a44cdaceb970.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/上海健康医学院_2020_f2dc166a.pdf",
+    "audit_evidence": "2020届毕业生就业率96.18%（本科95.34%，专科96.52%）",
+    "sha256": "f2dc166adc6c2919463c8497a29eb702b71b3670811553382cdedb673feeb149"
   },
   {
     "uni_name_cn": "上海健康医学院",
@@ -5097,6 +5119,19 @@
     "total_graduates": 2104,
     "dest_rate": 0.9729,
     "ai_major_mentioned": false
+  },
+  {
+    "uni_name_cn": "上海师范大学天华学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "上海",
+    "cohort_year": 2019,
+    "dest_rate": 0.9345,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_pdf",
+    "source_url": "https://info.sthu.edu.cn/_upload/article/files/06/be/f7a370e04cda84adca2bdc9f1a22/36839c99-b88b-4f90-9cfa-72a0bbcf0b71.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/上海师范大学天华学院_2025_9deed0dd.pdf",
+    "audit_evidence": "2019届毕业生就业质量年度报告: 截止2019年8月25日，2019届毕业生就业率93.45%",
+    "sha256": "9deed0ddb5dc0d1571ee55f7fcb832cac6b02ec1e689dac2ee91ab56d16e05ca"
   },
   {
     "uni_name_cn": "上海师范大学天华学院",
@@ -9330,6 +9365,45 @@
     "uni_name_cn": "上海视觉艺术学院",
     "uni_tier": "Regional_Applied_Private",
     "province": "上海",
+    "cohort_year": 2019,
+    "dest_rate": 0.8241,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_pdf",
+    "source_url": "https://info.siva.edu.cn/_upload/article/files/40/2f/98bbaf294b3c9d88bb0cbf8b86dd/37d776d0-b442-43c6-b0df-f7c065ad6f18.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/上海视觉艺术学院_2019_7ece2bb3.pdf",
+    "audit_evidence": "2019届本科毕业生离校前初次就业率82.41%",
+    "sha256": "7ece2bb3d9dc41201f493710a89a69842db8f8199dcfeaed5862621588386f74"
+  },
+  {
+    "uni_name_cn": "上海视觉艺术学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "上海",
+    "cohort_year": 2020,
+    "dest_rate": 0.8241,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_pdf",
+    "source_url": "https://info.siva.edu.cn/_upload/article/files/b1/e3/3cb9124c46f0af3737df3950c5ad/964e2ceb-f250-4650-ac01-435db53635f9.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/上海视觉艺术学院_2020_e19fd37f.pdf",
+    "audit_evidence": "2020届本科毕业生初次就业率82.41%",
+    "sha256": "e19fd37f91db261637276899342455fe36f9ca4c767f1de69bf0b3308fa5fa3e"
+  },
+  {
+    "uni_name_cn": "上海视觉艺术学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "上海",
+    "cohort_year": 2021,
+    "dest_rate": 0.8247,
+    "further_study_rate": 0.0903,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_pdf",
+    "source_url": "https://info.siva.edu.cn/_upload/article/files/8a/de/e0c0635b4dd1ac8f30169f71e84d/b9321bc3-69f3-43a5-a5b9-69f74f279f70.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/上海视觉艺术学院_2021_b6b3019b.pdf",
+    "audit_evidence": "2021届本科毕业生离校前毕业去向落实率82.47%，升学率（含出国深造）9.03%",
+    "sha256": "b6b3019b56032484fafd86e4a93d7a2b12369527c25e62150b110f3e6ca5fbc3"
+  },
+  {
+    "uni_name_cn": "上海视觉艺术学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "上海",
     "cohort_year": 2022,
     "total_graduates": 1010,
     "ba_graduates": null,
@@ -9357,7 +9431,7 @@
     "cohort_year": 2023,
     "total_graduates": null,
     "dest_rate": 0.8899,
-    "further_study_rate": null,
+    "further_study_rate": 0.1306,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -9365,11 +9439,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://info.siva.edu.cn/_upload/article/files/a3/6f/5b80e3b34ae9a0d64f89e4cea47c/d5253c39-80f5-460e-9d93-6f93306d3ac4.pdf",
+    "sha256": "904a9b2cea774814871e2c66820fa2499f648157180ef313afc2568fbd355101",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/上海视觉艺术学院_2023_904a9b2c.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2023届毕业生毕业去向落实率88.99%，升学140人升学比例13.06%"
   },
   {
     "uni_name_cn": "上海视觉艺术学院",
@@ -9378,7 +9453,7 @@
     "cohort_year": 2024,
     "total_graduates": 1113,
     "dest_rate": 0.9362,
-    "further_study_rate": null,
+    "further_study_rate": 0.142,
     "ba_further_study_rate": 0.142,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -9386,11 +9461,12 @@
     "public_sector_rate": 0.059,
     "home_prov_emp_rate": 0.6787,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/1469/pc_jobdetail.json",
+    "source_url": "https://info.siva.edu.cn/_upload/article/files/82/19/a56bb8a646ac8e234a134ec44620/4a857246-f778-4644-ae30-9b171c8455ac.pdf",
     "sha256": "f5ecbdf4b6e334c365e07478f46ee400ddc8599233b3c5656d9ebe09354eca1b",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/上海视觉艺术学院_2024_781a5632.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2024届毕业生毕业去向落实率93.62%，升学158人升学比例14.20%"
   },
   {
     "uni_name_cn": "上海视觉艺术学院",
@@ -9406,6 +9482,20 @@
     "audit_note": "AA2: /总人数×100%。1、毕业去向落实率毕业生就业落实情况整体较好。学校2025届毕业生的毕业去向落实率为94.39%,毕业生就业落实较为充分。94.39%毕业去向落实",
     "dest_rate": 0.9439,
     "total_graduates": 1087
+  },
+  {
+    "uni_name_cn": "上海视觉艺术学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "上海",
+    "cohort_year": 2026,
+    "dest_rate": 0.9387,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_pdf",
+    "source_url": "https://info.siva.edu.cn/_upload/article/files/c6/f4/4535f6ea42cc9b1674cfd9a0d121/a15bc4bf-2252-420a-9dee-59f3d53c40fb.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/上海视觉艺术学院_2026_6f8c2687.pdf",
+    "audit_evidence": "2026年上海视觉艺术学院毕业生就业质量年度报告: 2026届毕业生总人数1142人，毕业去向落实率93.87%",
+    "total_graduates": 1142,
+    "sha256": "6f8c2687fe37ba10f9af6cd65a8f51a6ad9757fdf2778460f5e3d69f6421821a"
   },
   {
     "uni_name_cn": "上海财经大学",
@@ -9960,10 +10050,9 @@
     "degree_rate": 0.8726,
     "ai_major_mentioned": false,
     "dest_rate": 0.9929,
-    "total_grads": 560,
     "further_study_rate": 0.3,
-    "pdf_sha256": "b855b942d887a69c8a66f798b570eb97ae61b3c6b9a098a5c6727101271f5561",
-    "audit_evidence": "上海音乐学院2018届毕业生就业质量报告: 2018届毕业生共560人，截止8月25日总体就业率为99.29%（本科99.74%），国内升学及出国比例占30%"
+    "audit_evidence": "上海音乐学院2018届毕业生就业质量报告: 2018届毕业生共560人，截止8月25日总体就业率为99.29%（本科99.74%），国内升学及出国比例占30%",
+    "total_graduates": 560
   },
   {
     "uni_name_cn": "上海音乐学院",
@@ -9971,13 +10060,13 @@
     "province": "上海",
     "cohort_year": 2019,
     "dest_rate": 0.9966,
-    "total_grads": 593,
     "further_study_rate": 0.2799,
     "extraction_method": "campaign_ad_offline_b1_verbatim_emp_pdf",
     "source_url": "https://xxgk.shcmusic.edu.cn/_upload/article/files/59/d3/3304cb1a4cd3a2ae59026ef58b26/b890c4eb-e7ca-43fd-bbc3-32c359f1a34b.pdf",
-    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/上海音乐学院_2019_e3412c88.pdf",
-    "pdf_sha256": "e3412c88b713142524387c85be709b446876c01a965a566ffb02449b80d48e5d",
-    "audit_evidence": "上海音乐学院2019届毕业生就业质量报告: 2019年毕业生593人，截至12月25日总体就业率为99.66%（本科99.73%），升学166人占27.99%"
+    "local_archive": "gdrive:1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_/上海音乐学院_2019_e3412c88.pdf",
+    "audit_evidence": "上海音乐学院2019届毕业生就业质量报告: 2019年毕业生593人，截至12月25日总体就业率为99.66%（本科99.73%），升学166人占27.99%",
+    "total_graduates": 593,
+    "sha256": "e3412c88b713142524387c85be709b446876c01a965a566ffb02449b80d48e5d"
   },
   {
     "uni_name_cn": "上海音乐学院",
@@ -10043,9 +10132,7 @@
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.4191,
     "home_prov_emp_rate": 0.622,
-    "ai_major_mentioned": false,
-    "total_grads": 705,
-    "pdf_sha256": "aee4e8073547a831317e1c7824a1a8708665e012ecbb9992277254b1d7d61aa3"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "上海音乐学院",
@@ -10070,9 +10157,7 @@
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.3012,
     "home_prov_emp_rate": 0.6398,
-    "ai_major_mentioned": false,
-    "total_grads": 744,
-    "pdf_sha256": "c661b3e5be168764bdba022561385b0da9e3d6761b4f6b04d47dd3412c97d23e"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "上海音乐学院",
@@ -10619,9 +10704,7 @@
     "grad_rate": 0.9938,
     "degree_rate": 0.9996,
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2018_ef18de7d.pdf",
-    "total_grads": 8723,
-    "pdf_sha256": "ef18de7d1787c6cd41e57651c27d5ba1029405d795b67e4e4d1ac4e18560ffc0"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2018_ef18de7d.pdf"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10646,9 +10729,7 @@
     "sha256": "7ef904b918cb9ae109f19f8b78b6a183a76c11b4bd0689d976e79ed61fd2da9a",
     "source_url": "http://info.neu.edu.cn/_upload/article/files/2d/a4/148a4f3542569f3ff3ffbeb964b1/be8da0d9-90b9-4417-acfa-859e9293fcce.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2019_7ef904b9.pdf",
-    "total_grads": 8520,
-    "pdf_sha256": "7ef904b918cb9ae109f19f8b78b6a183a76c11b4bd0689d976e79ed61fd2da9a"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2019_7ef904b9.pdf"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10673,9 +10754,7 @@
     "sha256": "fffe04a474dee33e6eb6422b60a47e1125691336337973c04ceaa5bd5ca737f2",
     "source_url": "http://info.neu.edu.cn/_upload/article/files/e9/7d/06b3e7494d7e95082b3c633b6a88/6741b41f-023c-473f-b769-d869587d11d9.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2020_fffe04a4.pdf",
-    "total_grads": 9294,
-    "pdf_sha256": "fffe04a474dee33e6eb6422b60a47e1125691336337973c04ceaa5bd5ca737f2"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2020_fffe04a4.pdf"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10700,9 +10779,7 @@
     "sha256": "d9c4e04eb9fa9469b3414ac970539ebf56604aff5f14f8407c9464a5d76344c8",
     "source_url": "http://info.neu.edu.cn/_upload/article/files/17/4b/3a816b554bab8bd80fb1ae9c83f4/866b37d5-3722-4e83-baa4-d270fe83aab8.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2021_d9c4e04e.pdf",
-    "total_grads": 9387,
-    "pdf_sha256": "d9c4e04eb9fa9469b3414ac970539ebf56604aff5f14f8407c9464a5d76344c8"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2021_d9c4e04e.pdf"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10728,9 +10805,7 @@
     "source_url": "http://info.neu.edu.cn/_upload/article/files/e6/43/5b4a6ae24eb89b9936fa44bdfb9e/7a6a8867-0585-4812-8e24-1694ae60a397.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2022_3f315bd5.pdf",
-    "total_grads": 9934,
-    "pdf_sha256": "3f315bd527e5195a8992432843226d458993f6b72ccab9f93900650b79aef45d"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北大学_2022_3f315bd5.pdf"
   },
   {
     "uni_name_cn": "东北大学",
@@ -10752,8 +10827,6 @@
     "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/东北大学_2023_f4711541.pdf",
     "extraction_method": "campaign_ad_offline_b1_verbatim_ug_pdf",
     "ai_major_mentioned": false,
-    "total_grads": 4893,
-    "pdf_sha256": "f4711541d2e25c906dfd498c6be79599075ca864d1eb1540ec2f9b8fa199ae33",
     "audit_evidence": "东北大学2022-2023学年本科教学质量报告: 2023年总校共有本科毕业生4982人，实际毕业人数4893人；应届本科毕业生就业率达87.53%，升学比例为49.40%（包括国内升学和留学）"
   },
   {
@@ -11047,8 +11120,7 @@
     "source_url": "https://xxgk.nefu.edu.cn/virtual_attach_file.vsb?afc=rLR7IZM4NiMzn7M5RWVLNMRnzTfLRLC4nmA7MRA7nzLYnNL0gihFp2hmCIa0U1y8LYh7nShRnNUYLz7inznkLRM7olMRo7r2L47ZUmUDUzAFL7M7M4-8nRAFLN-8L4GigjfNQmOebg1vbCY5bXE5bg1qbqSjbqDtLmGYL3Ibxoq0T_SZtJ_lj3IaO_SZtJ18/otdm3IbxoIEXJqHX_In11baQ2CeosAZQDxJgDTJQty0Lz74okyiMRCYgtA8pUQcc&oid=1680665402&tid=1138&nid=5462&e=.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北林业大学_2023_5d713cbe.pdf",
-    "pdf_sha256": "5d713cbe8952e0ecb4f7f89091e2adc058b5da17b8cc1431c3f78b937bff5e96"
+    "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东北林业大学_2023_5d713cbe.pdf"
   },
   {
     "uni_name_cn": "东北林业大学",
@@ -11511,9 +11583,7 @@
     "source_url": "http://xxgk.dhu.edu.cn/_upload/article/files/c3/67/021e84274dc78b54badac6ff731d/3ab85773-8cb6-48d5-8efa-ad457503ef31.pdf",
     "sha256": "726350422dc146ba3254d3588618f4a4e61f806c6b663b59c336f7511f20a2d9",
     "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/东华大学_2020_72635042.pdf",
-    "extraction_method": "pdftotext_national_v2",
-    "total_grads": 5487,
-    "pdf_sha256": "726350422dc146ba3254d3588618f4a4e61f806c6b663b59c336f7511f20a2d9"
+    "extraction_method": "pdftotext_national_v2"
   },
   {
     "uni_name_cn": "东华大学",
@@ -12919,16 +12989,14 @@
     "sha256": "676e7b694d02f5e6351c01e8c1cb091c81cc7debb2b19054952e3078a7c92cdd",
     "local_archive": "gdrive:1kqux9WCd1tahKWPEgufi82XHGrC635g6/中南大学_2018_676e7b694d.pdf",
     "extraction_method": "pdftotext_jiuye_archive",
-    "raw_bytes": 2277862,
-    "total_grads": 13108,
-    "pdf_sha256": "737604d0df5b9c27573569e1fd7bca569192edd451f7c9d17b5ba5e32490118a"
+    "raw_bytes": 2277862
   },
   {
     "uni_name_cn": "中南大学",
     "uni_tier": "985_DoubleFirstClass_A",
     "province": "湖南",
     "cohort_year": 2019,
-    "total_graduates": null,
+    "total_graduates": 13282,
     "ba_graduates": null,
     "ma_graduates": 4514,
     "phd_graduates": 939,
@@ -12944,9 +13012,7 @@
     "sha256": "e2c075be56a508bdadf8822f0eaae1ff01bbe17217aa2d5f62ef0ab2cc04ca1b",
     "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/中南大学_2019_e2c075be.pdf",
     "extraction_method": "pdftotext_wave3_deep",
-    "public_sector_rate": 0.0997,
-    "total_grads": 13282,
-    "pdf_sha256": "e2c075be56a508bdadf8822f0eaae1ff01bbe17217aa2d5f62ef0ab2cc04ca1b"
+    "public_sector_rate": 0.0997
   },
   {
     "uni_name_cn": "中南大学",
@@ -12969,9 +13035,7 @@
     "sha256": "d181b05403593721eab8deaf156de27d8b969231a53ed4f7eddca869614bfb7a",
     "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/中南大学_2020_d181b054.pdf",
     "extraction_method": "pdftotext_wave3_deep",
-    "public_sector_rate": 0.1928,
-    "total_grads": 14166,
-    "pdf_sha256": "d181b05403593721eab8deaf156de27d8b969231a53ed4f7eddca869614bfb7a"
+    "public_sector_rate": 0.1928
   },
   {
     "uni_name_cn": "中南大学",
@@ -12995,9 +13059,7 @@
     "local_archive": "gdrive:1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/中南大学_2021_08d2e501.pdf",
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.2266,
-    "ai_major_mentioned": false,
-    "total_grads": 14206,
-    "pdf_sha256": "08d2e501560847022759d9ade1aa3e9406515c1342e341a7a20117ab8a28e93a"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "中南大学",
@@ -15397,9 +15459,7 @@
     "abroad_rate": 0.0755,
     "employer_satisfaction": 0.9781,
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国石油大学_北京__2019_6584b1e2.pdf",
-    "total_grads": 3994,
-    "pdf_sha256": "6584b1e22611ab371e528e3f435e9638eea92056b2c05147c2022b40e879b1c3"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国石油大学_北京__2019_6584b1e2.pdf"
   },
   {
     "uni_name_cn": "中国石油大学（北京）",
@@ -16102,9 +16162,7 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/5b/2c/c3c751d64fd8985c1e1134784d87/d5e76a7b-bf75-4755-a18f-a63b4db69116.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "home_prov_emp_rate": 0.233,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2019_3cfc5908.pdf",
-    "total_grads": 5955,
-    "pdf_sha256": "3cfc59085da2ee23f2873f6735c63316b0918ce4be4a8af4e9372c512ace976b"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2019_3cfc5908.pdf"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -16130,9 +16188,7 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/61/13/7b268470459f96efe7e34f1d1671/fdc01f86-f5ef-4a42-a55c-a7e4d3b244d6.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "home_prov_emp_rate": 0.273,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2020_d8e56e17.pdf",
-    "total_grads": 6213,
-    "pdf_sha256": "d8e56e17e081f2af19248553fac872b9c42cf77c3a52fea846a0896508742554"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2020_d8e56e17.pdf"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -16158,9 +16214,7 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/6a/d2/a9da9fdc4239aacd614b127dd013/1fb7d474-d8ef-4cd5-affe-f5e745aca7dc.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "home_prov_emp_rate": 0.298,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2021_639418f2.pdf",
-    "total_grads": 7138,
-    "pdf_sha256": "639418f2b6fd56c972963f3e3222a673493f53c04db0334dbc9a1aee9b0e0e9f"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2021_639418f2.pdf"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -16186,9 +16240,7 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/9f/0e/a781937e48f584ad8c05994a6091/9f80463e-721b-4da8-a2b5-202710bc228c.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2022_4afa201c.pdf",
-    "total_grads": 5965,
-    "pdf_sha256": "4afa201c99653da3caabbff67ffe1badb6b424b0c38cb872d529506a59461cc2"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2022_4afa201c.pdf"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -16214,9 +16266,7 @@
     "source_url": "https://xxgk.ustc.edu.cn/_upload/article/files/23/21/febae82b440984ff54db2c2a2ee5/728fb44c-7a28-4723-b0ef-97c4523146c2.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2023_fd203516.pdf",
-    "total_grads": 7083,
-    "pdf_sha256": "fd2035168880bfe615d2948ef6f199f5f1a1f6bcf65b45f751f1d6c7f4cd5f8b"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/中国科学技术大学_2023_fd203516.pdf"
   },
   {
     "uni_name_cn": "中国科学技术大学",
@@ -22882,9 +22932,9 @@
     "uni_tier": "Provincial_Key_Public",
     "province": "云南",
     "cohort_year": 2022,
-    "total_graduates": null,
+    "total_graduates": 7115,
     "dest_rate": 0.8051,
-    "further_study_rate": null,
+    "further_study_rate": 0.1199,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -22892,11 +22942,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://xxgk.ynnu.edu.cn/__local/2/56/7A/0B198FA60F58398EF4B348DAFD6_A6817E6E_B884B.pdf",
+    "sha256": "089ec53c676ad8595144e6ef2da1e1854e6e4881a1ed10b50d254843ec876690",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/云南师范大学_2022_089ec53c.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2022年本科毕业生7128人，实际毕业7115人，初次毕业去向落实率80.51%，升学率11.99%"
   },
   {
     "uni_name_cn": "云南师范大学",
@@ -22913,20 +22964,21 @@
     "public_sector_rate": 0.5893,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/344/pc_jobdetail.json",
+    "source_url": "https://xxgk.ynnu.edu.cn/__local/7/17/0C/B62014D3E993BAA5780A1390BD1_B089B9E9_15A890.pdf",
     "sha256": "790fd11637714bbd0be45a41280e630fd5868a71837129eaff1c789cf9d75a6f",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/云南师范大学_2023_91a4a087.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2023年本科毕业生7104人，实际毕业7088人，截至2023年8月31日总体就业率82.01%"
   },
   {
     "uni_name_cn": "云南师范大学",
     "uni_tier": "Provincial_Key_Public",
     "province": "云南",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 7412,
     "dest_rate": 0.8193,
-    "further_study_rate": null,
+    "further_study_rate": 0.1249,
     "ba_further_study_rate": 0.1603,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -22934,11 +22986,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/344/pc_jobdetail.json",
+    "source_url": "https://xxgk.ynnu.edu.cn/__local/2/B6/74/E5FD0FAA76A41378B3E83822AFC_5CEDFA03_211E92.pdf",
     "sha256": "790fd11637714bbd0be45a41280e630fd5868a71837129eaff1c789cf9d75a6f",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/云南师范大学_2024_d55f674f.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2024届本科毕业生7417人，实际毕业7412人，截至2024年8月31日总体就业率81.93%，升学深造率12.49%"
   },
   {
     "uni_name_cn": "云南文化艺术职业学院",
@@ -26343,6 +26396,48 @@
     "local_archive": "gdrive:1Fyc_Fa9m8YLqS_b2EpFrvzUBXQN_OFHc/伊春职业学院_2025_c1bc3a2803.html",
     "extraction_method": "voc2425_voc_edu_html",
     "raw_bytes": 366081
+  },
+  {
+    "uni_name_cn": "伊犁师范大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "新疆",
+    "cohort_year": 2019,
+    "dest_rate": 0.7491,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.ylnu.edu.cn/__local/1/5B/69/0984A5EDBD24192753CB00AD814_C0396D36_E3411.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/伊犁师范大学_2019_eb5d4c55.pdf",
+    "audit_evidence": "2019年本科毕业生2947人，实际毕业2615人，截至2019年8月31日应届本科毕业生总体就业率达74.91%",
+    "total_graduates": 2615,
+    "sha256": "eb5d4c554434c08cb65f3b81d6cda5f4db705d03439c4ae517b352ca68d7dd35"
+  },
+  {
+    "uni_name_cn": "伊犁师范大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "新疆",
+    "cohort_year": 2020,
+    "dest_rate": 0.7037,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.ylnu.edu.cn/__local/F/87/4F/7B64D2E7659C19DE9BEC655C348_01C6661D_FE258.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/伊犁师范大学_2020_155ed372.pdf",
+    "audit_evidence": "2020年本科毕业生2696人，实际毕业2538人，截至2020年8月31日应届本科毕业生总体就业率达70.37%",
+    "total_graduates": 2538,
+    "sha256": "155ed3726521415e84fd131e9f8b265679d7dc620403cc95146c860b3b4b9d78"
+  },
+  {
+    "uni_name_cn": "伊犁师范大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "新疆",
+    "cohort_year": 2021,
+    "dest_rate": 0.8604,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.ylnu.edu.cn/__local/F/DD/C0/B6F62642FC40E6FEE99131FCAE6_A90C3003_A3AB4.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/伊犁师范大学_2021_73b143d3.pdf",
+    "audit_evidence": "2021年本科毕业生3283人，实际毕业3151人，截至2021年8月31日应届本科毕业生总体就业率达86.04%",
+    "total_graduates": 3151,
+    "sha256": "73b143d385f980eb4246fe6da937b2713fc97c021608b2bd8c304eca9be1963d"
   },
   {
     "uni_name_cn": "伊犁师范大学",
@@ -29946,9 +30041,7 @@
     "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/兰州大学_2020_9dc8bc37.pdf",
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.0433,
-    "ai_major_mentioned": true,
-    "total_grads": 8242,
-    "pdf_sha256": "cddbec360d99dc50e0311d6d0d512968998ec57866815d967a11dda36aa862b5"
+    "ai_major_mentioned": true
   },
   {
     "uni_name_cn": "兰州大学",
@@ -29972,9 +30065,7 @@
     "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/兰州大学_2021_6f18d98c.pdf",
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.0353,
-    "ai_major_mentioned": true,
-    "total_grads": 8481,
-    "pdf_sha256": "b2205ea5157d994d9c2a0f7e2b4e5ffd1708564841ad35835bfade9a4781120f"
+    "ai_major_mentioned": true
   },
   {
     "uni_name_cn": "兰州大学",
@@ -30086,7 +30177,7 @@
     "uni_tier": "Regional_Applied_Private",
     "province": "甘肃",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 4002,
     "dest_rate": 0.8603,
     "further_study_rate": null,
     "ba_further_study_rate": 0.0338,
@@ -30096,11 +30187,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/2360/pc_jobdetail.json",
+    "source_url": "https://www.lanzhoutbc.cn/virtual_attach_file.vsb?afc=aUzLPbUNrfnNlDUYzCDLmGaUNU4M4n42nNL8L7CbnlM7Mml0gihFp2hmCIa0LSyiUShVnkh2nRGaU4vsnlnVn77PLRrkn7QRo7UDLRrVL4nFMNWVL8UDM4nFMmlPUzCsgjfNQmOeo4xO_t64_dN0qIbtpYyPLz7Pg4L4L4-PgtA8pU8cc&oid=2069866019&tid=1111&nid=33321&e=.pdf",
     "sha256": "7d3deea82580e0a6a2794f6290aa3a0472e6525fcc5b75acf1450c398fdd87b6",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/兰州工商学院_2024_3993ba90.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2024年本科毕业生4033人，实际毕业4002人，截至2024年8月31日应届本科毕业生总体就业率达86.03%"
   },
   {
     "uni_name_cn": "兰州文理学院",
@@ -30117,18 +30209,19 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://xxgk.luas.edu.cn/_upload/article/files/89/dc/7774e39d466ba68bd0537f281aca/5a105440-f78f-436b-9886-1aebbccdeb3e.pdf",
+    "sha256": "60d9c8f7c6ad0636175f24b3e44f06da1f222f2676ad49612102b56456fcf41f",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/兰州文理学院_2022_60d9c8f7.pdf",
+    "extraction_method": "campaign_ae_offline_b2_mineru_vlm_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "MinerU VLM: 截止2022年8月31日，2022届毕业生就业率为78.88%，119名毕业生考取硕士研究生"
   },
   {
     "uni_name_cn": "兰州文理学院",
     "uni_tier": "Regional_Applied_Public",
     "province": "甘肃",
     "cohort_year": 2023,
-    "total_graduates": null,
+    "total_graduates": 2849,
     "dest_rate": 0.7206,
     "further_study_rate": null,
     "ba_further_study_rate": 0.0267,
@@ -30138,10 +30231,25 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/1711/pc_jobdetail.json",
+    "source_url": "https://xxgk.luas.edu.cn/_upload/article/files/75/e7/eb07b7964662a0c928a38be2ae42/d22c14b4-f1b2-42f8-ab06-9690d16ff32e.pdf",
     "sha256": "33ee2c8e442040d8c39768e5ecbe46748f0cc7d14fa38b9a8742a12850f1bb8a",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified"
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/兰州文理学院_2023_ab35af84.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "audit_evidence": "2023届本科毕业生2849人，实际毕业2849人，截止2023年8月31日初次就业率72.06%"
+  },
+  {
+    "uni_name_cn": "兰州文理学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "甘肃",
+    "cohort_year": 2024,
+    "dest_rate": 0.8313,
+    "further_study_rate": 0.0403,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://xxgk.luas.edu.cn/_upload/article/files/42/d8/7075427e481dbab7f2dafe32cd0f/436c0523-fdcd-4884-8e0d-cf8eeb4a11c6.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/兰州文理学院_2024_a66e3e27.pdf",
+    "audit_evidence": "2024届本科生2656人，实际毕业2654人，本科毕业生就业率83.13%，本科升学率4.03%",
+    "total_graduates": 2654,
+    "sha256": "a66e3e27d61d8faa1ca6dfb88b6010b7db8df78cc35a5a4c12bc52833ed038d8"
   },
   {
     "uni_name_cn": "兰州现代职业学院",
@@ -33836,11 +33944,12 @@
     "public_sector_rate": 0.2258,
     "home_prov_emp_rate": 0.701,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/506/pc_jobdetail.json",
+    "source_url": "https://www.imun.edu.cn/__local/F/17/31/46C4590188F8291EA02DF4B57E1_1D473A96_6D4FA.pdf",
     "sha256": "7dd2eba72fa7ec6f0db38ef54fc77240270993b5547b3e575672f854e5b6b5f0",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/内蒙古民族大学_2024_1c5a079f.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2024应届本科毕业生5058人，初次就业4436人，毕业去向落实率87.70%"
   },
   {
     "uni_name_cn": "内蒙古电子信息职业技术学院",
@@ -35773,9 +35882,7 @@
     "sha256": "f75c3ec239e2d3debcbe15798af492034cc4adeb88076e0247449855c94e0bdc",
     "local_archive": "gdrive:19bUtQDTYEotYYu29q7AIPSGZxm4pYod_/北京中医药大学_2019_f75c3ec239.pdf",
     "extraction_method": "pdftotext_jiuye_archive",
-    "raw_bytes": 2661325,
-    "total_grads": 2044,
-    "pdf_sha256": "78f6a724f798f4ccfb8610ab22d1499af94337d49fed68518f014136a10ece00"
+    "raw_bytes": 2661325
   },
   {
     "uni_name_cn": "北京中医药大学",
@@ -35783,13 +35890,13 @@
     "province": "北京",
     "cohort_year": 2020,
     "dest_rate": 0.9323,
-    "total_grads": 2659,
     "further_study_rate": 0.4253,
     "extraction_method": "campaign_ad_offline_b1_verbatim_emp_pdf",
     "source_url": "https://jy.bucm.edu.cn/uploadfile/v3/front/default/upload_file_48452.pdf",
-    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/北京中医药大学_2020_cb3ccf9d.pdf",
-    "pdf_sha256": "cb3ccf9df1cf58b2cbb97ad9677be2df84f63eb1882cf9b166d532df4ffbca1d",
-    "audit_evidence": "北京中医药大学2020届毕业生就业质量报告: 2020届毕业生共有2659人，总就业人数达2479人，总体毕业去向落实率为93.23%，升学人数1131人占42.53%"
+    "local_archive": "gdrive:1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_/北京中医药大学_2020_cb3ccf9d.pdf",
+    "audit_evidence": "北京中医药大学2020届毕业生就业质量报告: 2020届毕业生共有2659人，总就业人数达2479人，总体毕业去向落实率为93.23%，升学人数1131人占42.53%",
+    "total_graduates": 2659,
+    "sha256": "cb3ccf9df1cf58b2cbb97ad9677be2df84f63eb1882cf9b166d532df4ffbca1d"
   },
   {
     "uni_name_cn": "北京中医药大学",
@@ -35813,9 +35920,7 @@
     "local_archive": "gdrive:19bUtQDTYEotYYu29q7AIPSGZxm4pYod_/北京中医药大学_2021_6d6db95e40.pdf",
     "extraction_method": "pdftotext_jiuye_archive",
     "ai_major_mentioned": false,
-    "raw_bytes": 7861106,
-    "total_grads": 3227,
-    "pdf_sha256": "29e6e1fac4e3840e918403bc58fa593f61371d50ff3cc1898a5742fd9b44cdbc"
+    "raw_bytes": 7861106
   },
   {
     "uni_name_cn": "北京中医药大学",
@@ -40702,8 +40807,7 @@
     "local_archive": "gdrive:19bUtQDTYEotYYu29q7AIPSGZxm4pYod_/北京林业大学_2022_cee740140e.pdf",
     "extraction_method": "pdftotext_jiuye_archive",
     "ai_major_mentioned": false,
-    "raw_bytes": 2961864,
-    "total_grads": 5332
+    "raw_bytes": 2961864
   },
   {
     "uni_name_cn": "北京林业大学",
@@ -43779,7 +43883,7 @@
     "uni_tier": "Regional_Applied_Public",
     "province": "北京",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 475,
     "dest_rate": 0.9937,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -43789,11 +43893,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://www.bjpc.edu.cn/content/details94_3283.html",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "dxsbb_verbatim_edu_citation_campaign_a",
-    "ai_major_mentioned": false
+    "source_url": "https://www.bjpc.edu.cn/ueditor/net/upload/file/20241213/6386970316547135317485108.pdf",
+    "sha256": "4eadbabfc81b12d2ab607b9ac2474c774eb213be94278bd924ae222b06729e98",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/北京警察学院_2024_4eadbabf.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2024年本科毕业生476人，实际毕业475人，截至2024年8月31日应届本科毕业生总体就业率达99.37%"
   },
   {
     "uni_name_cn": "北京语言大学",
@@ -45588,10 +45693,24 @@
     "uni_name_cn": "华东政法大学",
     "uni_tier": "Provincial_Key_Public",
     "province": "上海",
-    "cohort_year": 2023,
-    "total_graduates": null,
-    "dest_rate": 0.9162,
+    "cohort_year": 2022,
+    "dest_rate": 0.7894,
     "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://xxgk.ecupl.edu.cn/_upload/article/files/14/e0/ffdd9acd4cc2ac80551a6a8ca76b/eec4b4fc-0787-4653-b78a-fac2b944ee4e.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/华东政法大学_2022_1e254fd0.pdf",
+    "audit_evidence": "2022届应届本科毕业生2853人，实际毕业2840人，截至2022年8月31日平均就业落实率78.94%",
+    "total_graduates": 2840,
+    "sha256": "1e254fd0d389bef91b1a052eaeabd7ace1f84e03448c87eeefcae20b85f73b4c"
+  },
+  {
+    "uni_name_cn": "华东政法大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "上海",
+    "cohort_year": 2023,
+    "total_graduates": 2922,
+    "dest_rate": 0.9162,
+    "further_study_rate": 0.6208,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -45599,20 +45718,21 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://xxgk.ecupl.edu.cn/_upload/article/files/ec/36/3e2526e34eec83985fac48e109d9/abc729ac-f4f7-440c-8abf-e57a9684eb71.pdf",
+    "sha256": "be1be507653df3c7e32696702004e912f90da91dd527a08d3b94c89394c0cbfc",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/华东政法大学_2023_be1be507.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2023届本科毕业生2945人，实际毕业2922人，截至2023年8月31日毕业去向落实率91.62%，升学46.13%+出国留学15.95%=62.08%"
   },
   {
     "uni_name_cn": "华东政法大学",
     "uni_tier": "Provincial_Key_Public",
     "province": "上海",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 3133,
     "dest_rate": 0.8918,
-    "further_study_rate": null,
+    "further_study_rate": 0.5023,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -45620,11 +45740,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://xxgk.ecupl.edu.cn/_upload/article/files/b3/c5/3acd1b6a4022b281dca7da2bb536/72354ca7-3e8c-4694-b7c8-224a8a54ee2c.pdf",
+    "sha256": "31bc9a4b5584a6aad1fd750992156a436bda4d2dd4b0e1fcf38bbaa4b64c4246",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/华东政法大学_2024_31bc9a4b.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2024届本科毕业生3232人，实际毕业3133人，截至2024年8月31日毕业去向落实率89.18%，升学29.38%+出国留学20.85%=50.23%"
   },
   {
     "uni_name_cn": "华东理工大学",
@@ -45778,9 +45899,7 @@
     "sha256": "2b0ffb9094584eefa9dcdfe4da5c77c88cb9c9541180a41b5672c15a66143c54",
     "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/华中农业大学_2018_2b0ffb90.pdf",
     "extraction_method": "pdftotext_national_v2",
-    "public_sector_rate": 0.725,
-    "total_grads": 4238,
-    "pdf_sha256": "2b0ffb9094584eefa9dcdfe4da5c77c88cb9c9541180a41b5672c15a66143c54"
+    "public_sector_rate": 0.725
   },
   {
     "uni_name_cn": "华中农业大学",
@@ -45801,9 +45920,7 @@
     "dest_rate": 0.9273,
     "ba_further_study_rate": 0.7426,
     "ai_major_mentioned": false,
-    "total_graduates": 4113,
-    "total_grads": 4113,
-    "pdf_sha256": "6cbf91aae1e1f2b23dc78f5160621a6838595cb8224f0b41a447ae4f4005f600"
+    "total_graduates": 4113
   },
   {
     "uni_name_cn": "华中农业大学",
@@ -46731,8 +46848,6 @@
     "public_sector_rate": 0.007,
     "ai_major_mentioned": true,
     "local_archive": "gdrive:1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_/华北电力大学_2025_1cb178f8.pdf",
-    "total_grads": 8560,
-    "pdf_sha256": "1cb178f86cdae8e72cd4deb5a6f872162ca248e1646f80c5718509c82d49c6a1",
     "audit_evidence": "华北电力大学2020届毕业生就业质量年度报告 表1.2.1: 总体就业情况 总人数8560人，就业人数7532人，就业率87.99%（本科84.80%，研究生93.48%）"
   },
   {
@@ -46764,9 +46879,7 @@
     "degree_rate": 0.9959,
     "major_revoked_count": 1,
     "ai_major_mentioned": true,
-    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/华北电力大学_2021_07fc0821.pdf",
-    "total_grads": 8889,
-    "pdf_sha256": "07fc0821bb46d093ae70c5f2db2f573ba87abb2b6a74b5ca381248d587535bfb"
+    "local_archive": "gdrive:10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/华北电力大学_2021_07fc0821.pdf"
   },
   {
     "uni_name_cn": "华北电力大学",
@@ -47448,9 +47561,7 @@
     "source_url": "https://xxgk.scut.edu.cn/_upload/article/files/a3/57/d387666d49a2bb159a97e07bceff/e8196a5b-d4c7-4ac1-9d5d-44b79588b15b.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/华南理工大学_2022_e03c8036.pdf",
-    "total_grads": 11394,
-    "pdf_sha256": "e03c80366570981545d61ede68540a0290204c2ff6bdf4a0842c09bba064afb0"
+    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/华南理工大学_2022_e03c8036.pdf"
   },
   {
     "uni_name_cn": "华南理工大学",
@@ -47679,20 +47790,21 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://www.hlxy.edu.cn/info/1102/7069.htm",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "dxsbb_verbatim_edu_citation_campaign_a",
-    "ai_major_mentioned": false
+    "source_url": "https://www.hlxy.edu.cn/__local/9/B0/E5/463EC77F163B08CD6E2B1EDB479_493F5591_1414A3.pdf",
+    "sha256": "ffe1ef407ba4ffc8257f81a2be18ca259990fdcd497319fbe7b5328f5bf01207",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/南京中医药大学翰林学院_2023_ffe1ef40.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "学院2023届毕业生初次毕业去向落实率为72.29%"
   },
   {
     "uni_name_cn": "南京中医药大学翰林学院",
     "uni_tier": "Regional_Applied_Private",
     "province": "江苏",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 871,
     "dest_rate": 0.7532,
-    "further_study_rate": null,
+    "further_study_rate": 0.0654,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -47700,11 +47812,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://www.hlxy.edu.cn/info/1102/7636.htm",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "dxsbb_verbatim_edu_citation_campaign_a",
-    "ai_major_mentioned": false
+    "source_url": "https://www.hlxy.edu.cn/__local/E/5B/A7/30E4FF55A0D4C86C3286A9D1886_874D8372_EC2F6.pdf",
+    "sha256": "1b2096b1238ba0169798a5bf10d5d796f5729a88cf93e484dcc51daaab99a22a",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/南京中医药大学翰林学院_2024_1b2096b1.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "学院2024届毕业生初次毕业去向落实率75.32%(656/871)，升学率6.54%(57/871)"
   },
   {
     "uni_name_cn": "南京交通职业技术学院",
@@ -48103,9 +48216,7 @@
     "employer_satisfaction": 0.9294,
     "ai_major_mentioned": true,
     "total_graduates": 4673,
-    "further_study_rate": 0.0562,
-    "total_grads": 4673,
-    "pdf_sha256": "d300513e96a4d30faf2624bfcc6543c5e2ab543119d2b33457effcfe412dc67a"
+    "further_study_rate": 0.0562
   },
   {
     "uni_name_cn": "南京信息工程大学",
@@ -48162,9 +48273,7 @@
     "extraction_method": "pdftotext_edu_cn_primary",
     "public_sector_rate": 0.1268,
     "home_prov_emp_rate": 0.6361,
-    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京信息工程大学_2020_e53acd45.pdf",
-    "total_grads": 5996,
-    "pdf_sha256": "e53acd45151a0b01bb2e876f3bb67bb25b7d9749cef419e4f0e86b945a9e4a82"
+    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京信息工程大学_2020_e53acd45.pdf"
   },
   {
     "uni_name_cn": "南京信息工程大学",
@@ -48231,9 +48340,7 @@
     "grad_rate": 0.9535,
     "degree_rate": 0.9785,
     "major_revoked_count": 6,
-    "ai_major_mentioned": true,
-    "total_grads": 9046,
-    "pdf_sha256": "c668ee8ddf7bb9ff9ae638fd161ccd2afad69c9010f56fa1d7477c19cdbf4567"
+    "ai_major_mentioned": true
   },
   {
     "uni_name_cn": "南京信息工程大学",
@@ -48398,9 +48505,7 @@
     "dest_rate": 0.9634,
     "domestic_grad_rate": 0.3145,
     "employer_satisfaction": 0.9692,
-    "ai_major_mentioned": false,
-    "total_grads": 7046,
-    "pdf_sha256": "e70ffc9b51fd4f7ca9775ded588f977b4be64730d89bfdc30d53246fcc568034"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48424,9 +48529,7 @@
     "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京农业大学_2020_c4b9cf4b.pdf",
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.2158,
-    "home_prov_emp_rate": 0.6185,
-    "total_grads": 6709,
-    "pdf_sha256": "c4b9cf4b6c5000efb337518b78626c7fcb064ae0f7a6765d8b017b5cc9e947e5"
+    "home_prov_emp_rate": 0.6185
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48449,9 +48552,7 @@
     "sha256": "00bd4fc27e9e365fbb5428485c15ad40a896f3bbaea3cf811d18f113e6b65be4",
     "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京农业大学_2021_00bd4fc2.pdf",
     "extraction_method": "pdftotext_national_v2",
-    "public_sector_rate": 0.2485,
-    "total_grads": 6885,
-    "pdf_sha256": "00bd4fc27e9e365fbb5428485c15ad40a896f3bbaea3cf811d18f113e6b65be4"
+    "public_sector_rate": 0.2485
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48475,9 +48576,7 @@
     "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/南京农业大学_2022_2ddc5fa8.pdf",
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.2715,
-    "ai_major_mentioned": false,
-    "total_grads": 7373,
-    "pdf_sha256": "2ddc5fa865817b0ff297b0aaf21e15921447c2a902d1876d939d7ee2ae5dcb19"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48502,9 +48601,7 @@
     "extraction_method": "pdftotext_national_v2",
     "public_sector_rate": 0.2514,
     "home_prov_emp_rate": 0.7541,
-    "ai_major_mentioned": false,
-    "total_grads": 7515,
-    "pdf_sha256": "810e3822fb36f55fda1074a6537203cb0dc9e2c8e9987b484ae954cda7ccc436"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "南京农业大学",
@@ -48585,11 +48682,10 @@
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
     "source_url": "https://ime.njmu.edu.cn/_upload/article/files/23/7c/ce81348645a1b8bbf9c23e420940/904d31c7-fc2e-42b1-a456-bdbb24057fb4.pdf",
-    "sha256": null,
-    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/南京医科大学_2023_28d68551.pdf",
+    "sha256": "28d685519239834db1ebf88ec4dec24a9ed893853cceb04c9380cec36053c06e",
+    "local_archive": "gdrive:1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_/南京医科大学_2023_28d68551.pdf",
     "extraction_method": "campaign_ad_offline_b1_verbatim_ug_pdf",
     "ai_major_mentioned": false,
-    "pdf_sha256": "28d685519239834db1ebf88ec4dec24a9ed893853cceb04c9380cec36053c06e",
     "audit_evidence": "南京医科大学2022-2023学年本科教学质量报告 表17: 全校整体 86.12%（数据截至2023年8月，初次就业率）"
   },
   {
@@ -59763,9 +59859,7 @@
     "sha256": "7d89d3735f67c2296a51d70493424691c860e0b5b6bad6d14a5058b82f511d7f",
     "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/合肥工业大学_2019_7d89d373.pdf",
     "extraction_method": "undergrad_quality_edu_pdf_pdftotext",
-    "ai_major_mentioned": true,
-    "total_grads": 11374,
-    "pdf_sha256": "ae3b8b2d7337feb9409e84a41f81d304d5ca7f8bd67c85cfdee29f3988c4e3cb"
+    "ai_major_mentioned": true
   },
   {
     "uni_name_cn": "合肥工业大学",
@@ -62046,6 +62140,33 @@
     "uni_name_cn": "吉林工程技术师范学院",
     "uni_tier": "Regional_Applied_Public",
     "province": "吉林",
+    "cohort_year": 2018,
+    "dest_rate": 0.9003,
+    "further_study_rate": 0.0648,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_html",
+    "source_url": "https://xxgk.jlenu.edu.cn/info/1692/2403.htm",
+    "local_archive": "gdrive:1_5NCLigOvvHNnyua-IiY7Q9tgHFFMIvr/吉林工程技术师范学院_2018_50d72982.html",
+    "audit_evidence": "截止2018年12月，2018届毕业生已落实去向2347人，总体落实率90.03%，国内升学率6.48%",
+    "sha256": "50d7298214278ba243b319c88da7afc8f19375bdba0c58eb92f39949a5acdcbf"
+  },
+  {
+    "uni_name_cn": "吉林工程技术师范学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "吉林",
+    "cohort_year": 2021,
+    "dest_rate": 0.9051,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_emp_pdf",
+    "source_url": "https://xxgk.jlenu.edu.cn/__local/A/64/E6/AD5EB90E470106FE2B0C8A9BA13_DBB5F0FA_5AF43E.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/吉林工程技术师范学院_2021_6c5cb6fd.pdf",
+    "audit_evidence": "学校2021届毕业生共3478人（本科2828人），毕业去向落实率为90.51%",
+    "total_graduates": 3478,
+    "sha256": "6c5cb6fd96058ba959cc094b4efe22898afe0bfed998d40b49b4add02f82c361"
+  },
+  {
+    "uni_name_cn": "吉林工程技术师范学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "吉林",
     "cohort_year": 2022,
     "total_graduates": null,
     "dest_rate": 0.8626,
@@ -62068,7 +62189,7 @@
     "uni_tier": "Regional_Applied_Public",
     "province": "吉林",
     "cohort_year": 2023,
-    "total_graduates": null,
+    "total_graduates": 3118,
     "dest_rate": 0.8358,
     "further_study_rate": 0.0394,
     "ba_further_study_rate": 0.0394,
@@ -62078,11 +62199,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://xxgk.jlenu.edu.cn/__local/C/C8/33/04D267442B20FE2E8CE89E0EF5D_99A76D3B_2525CD.pdf",
+    "sha256": "399f94a8e2a9d1fd9c22a9cc8f11277839a8627b34810a5a3c758231802cd2c9",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/吉林工程技术师范学院_2023_399f94a8.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2023届本科毕业生3118人，初次就业率达83.58%，升学126人升学率3.94%"
   },
   {
     "uni_name_cn": "吉林工程技术师范学院",
@@ -62090,8 +62212,8 @@
     "province": "吉林",
     "cohort_year": 2024,
     "total_graduates": 4650,
-    "dest_rate": 0.8218,
-    "further_study_rate": null,
+    "dest_rate": 0.8205,
+    "further_study_rate": 0.0438,
     "ba_further_study_rate": 0.083,
     "direct_emp_rate": null,
     "flexible_emp_rate": null,
@@ -62099,11 +62221,25 @@
     "public_sector_rate": 0.1489,
     "home_prov_emp_rate": 0.5918,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/405/pc_jobdetail.json",
+    "source_url": "https://xxgk.jlenu.edu.cn/__local/5/A4/48/709198BE7B5448A668655A635D8_7C5DE637_171A87.pdf",
     "sha256": "fcbd49620249fcfcee743d014832ffbb0d89f52cdb67ab8c206045fc290373f5",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/吉林工程技术师范学院_2024_d32df969.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2024届本科毕业生3722人，毕业生初次就业率达82.05%，升学163人升学率4.38%"
+  },
+  {
+    "uni_name_cn": "吉林工程技术师范学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "吉林",
+    "cohort_year": 2025,
+    "dest_rate": 0.8699,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://xxgk.jlenu.edu.cn/__local/0/76/FE/D9C45819DEF23882A78CBC6703D_FA6291F5_191101.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/吉林工程技术师范学院_2025_83e04ce5.pdf",
+    "audit_evidence": "2025届本科毕业生毕业去向落实率86.99%（截至2025年8月27日）",
+    "sha256": "83e04ce537fe5e5e680928e931a47b4bc0be60e5f92593fe00c1829675e07649"
   },
   {
     "uni_name_cn": "吉林工程职业学院",
@@ -66392,9 +66528,7 @@
     "public_sector_rate": 0.0725,
     "abroad_rate": 0.0471,
     "employer_satisfaction": 0.9703,
-    "ai_major_mentioned": false,
-    "total_grads": 5729,
-    "pdf_sha256": "f01f0cda9f94b2e7c9510c0be134c5523222abb6f3fbaa279ad7c39097aabd2e"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "哈尔滨工程大学",
@@ -66421,9 +66555,7 @@
     "extraction_method": "pdftotext_edu_cn_primary",
     "public_sector_rate": 0.0182,
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/哈尔滨工程大学_2019_0a85b457.pdf",
-    "total_grads": 5843,
-    "pdf_sha256": "0a85b45783bab2a561558a6668a595211b8332b96fb5d745d6bac656f5d45212"
+    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/哈尔滨工程大学_2019_0a85b457.pdf"
   },
   {
     "uni_name_cn": "哈尔滨工程大学",
@@ -66449,9 +66581,7 @@
     "source_url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/4d/30/e7ae89cc4bdfaa4eb2a016292c20/28d1396d-2f51-4684-9e3b-50863dd7321c.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/哈尔滨工程大学_2022_ddae1d5f.pdf",
-    "total_grads": 6984,
-    "pdf_sha256": "ddae1d5f5a9eb60275a0350148f32fa8a463f658a33ebc6c3c7ff6ce578834ad"
+    "local_archive": "gdrive:1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/哈尔滨工程大学_2022_ddae1d5f.pdf"
   },
   {
     "uni_name_cn": "哈尔滨工程大学",
@@ -114309,7 +114439,7 @@
     "uni_tier": "Regional_Applied_Public",
     "province": "山西",
     "cohort_year": 2021,
-    "total_graduates": null,
+    "total_graduates": 3085,
     "dest_rate": 0.3841,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -114319,18 +114449,19 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://xxgk.sxct.edu.cn/__local/3/D7/51/D04BBDCE963B18CBC102A5FBC4C_EBDB6557_7DE47D.pdf",
+    "sha256": "d4ee32bacf3261b39e5eaaa72ce98eb0f6218900e496cd813d2aa0b18de1cd25",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/山西工学院_2021_d4ee32ba.pdf",
+    "extraction_method": "campaign_ae_offline_b2_mineru_vlm_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "MinerU VLM: 2021年本科毕业生3102人，实际毕业3085人，截至2021年8月31日应届本科毕业生总体就业率达38.41%"
   },
   {
     "uni_name_cn": "山西工学院",
     "uni_tier": "Regional_Applied_Public",
     "province": "山西",
     "cohort_year": 2023,
-    "total_graduates": null,
+    "total_graduates": 290,
     "dest_rate": 0.8034,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -114340,18 +114471,19 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://xxgk.sxct.edu.cn/__local/9/0D/52/43169098478574A5BB56CC75E3C_07E69197_63672.pdf",
+    "sha256": "2aae078866caaac172a2b7f86b989526ac0bca3b18851555b4f790dcba92adb4",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/山西工学院_2023_2aae0788.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2023届本科毕业生290人，截至2023年8月31日应届本科毕业生总体就业率达80.34%"
   },
   {
     "uni_name_cn": "山西工学院",
     "uni_tier": "Regional_Applied_Public",
     "province": "山西",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 741,
     "dest_rate": 0.8596,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -114361,10 +114493,11 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/2325/pc_jobdetail.json",
+    "source_url": "https://xxgk.sxct.edu.cn/__local/6/7F/26/25F314B0932BE84A567DE1EAA69_D7E33775_6D23B.pdf",
     "sha256": "f6104a6e8264de4d2c1583e77f40e48571f4c3fc6e7060a75b8c75d66235b8ed",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified"
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/山西工学院_2024_7d4044f5.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "audit_evidence": "2024届本科毕业生741人，实际毕业741人，应届本科毕业生初次就业率85.96%"
   },
   {
     "uni_name_cn": "山西工程技术学院",
@@ -141618,7 +141751,7 @@
     "province": "河北",
     "cohort_year": 2023,
     "total_graduates": 3187,
-    "dest_rate": 0.8522,
+    "dest_rate": 0.8538,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -141627,18 +141760,19 @@
     "public_sector_rate": 0.52,
     "home_prov_emp_rate": 0.721,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/2902/pc_jobdetail.json",
+    "source_url": "https://www.zjku.edu.cn/atm/7/20231221161210582.pdf",
     "sha256": "8f846d9ab95eaf589131913b620a77419647adcd53316bb5b3e117ccdd4d6386",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/张家口学院_2023_edc88606.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2023届本科毕业生3187人，实际毕业3180人，截至2023年8月31日初次就业率为85.38%"
   },
   {
     "uni_name_cn": "张家口学院",
     "uni_tier": "Regional_Applied_Public",
     "province": "河北",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 3496,
     "dest_rate": 0.8287,
     "further_study_rate": null,
     "ba_further_study_rate": 0.0422,
@@ -141648,11 +141782,12 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/2902/pc_jobdetail.json",
+    "source_url": "https://www.zjku.edu.cn/atm/7/20241225161419752.pdf",
     "sha256": "8f846d9ab95eaf589131913b620a77419647adcd53316bb5b3e117ccdd4d6386",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/张家口学院_2024_5072de8a.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2024年本科毕业生3504人，实际毕业3496人，截至2024年8月31日应届本科毕业生总体就业率达82.87%"
   },
   {
     "uni_name_cn": "张家口职业技术学院",
@@ -150780,9 +150915,79 @@
     "uni_name_cn": "新疆天山职业技术大学",
     "uni_tier": "Vocational_Undergrad_Private",
     "province": "新疆",
+    "cohort_year": 2020,
+    "dest_rate": 0.9565,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.xjtsxy.cn/uploads/tinymch/file/653a693f107e6.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/新疆天山职业技术大学_2025_54d16cfb.pdf",
+    "audit_evidence": "2020学年毕业生总数2117人，2020年年底就业率95.65%",
+    "total_graduates": 2117,
+    "sha256": "54d16cfbc9082218ab27a968d8cf57335b114b588b8064b13180e2c6e6013e21"
+  },
+  {
+    "uni_name_cn": "新疆天山职业技术大学",
+    "uni_tier": "Vocational_Undergrad_Private",
+    "province": "新疆",
+    "cohort_year": 2021,
+    "dest_rate": 0.9632,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.xjtsxy.cn/uploads/tinymch/file/653a699aa8796.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/新疆天山职业技术大学_2025_31c6440c.pdf",
+    "audit_evidence": "2021学年毕业生总数2460人，2021年年底就业率96.32%",
+    "total_graduates": 2460,
+    "sha256": "31c6440c179debca84e4a0694427415726cccae9bfc310d6d25bf0f3b54a88cc"
+  },
+  {
+    "uni_name_cn": "新疆天山职业技术大学",
+    "uni_tier": "Vocational_Undergrad_Private",
+    "province": "新疆",
+    "cohort_year": 2022,
+    "dest_rate": 0.9224,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.xjtsxy.cn/uploads/tinymch/file/653a6aab0ce84.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/新疆天山职业技术大学_2025_c33eea6c.pdf",
+    "audit_evidence": "2022学年毕业生总数2984人（本科521人），截至9月就业率92.24%（职业本科初次就业率90.56%）",
+    "total_graduates": 2984,
+    "sha256": "c33eea6c22ae20c73e0bdadbb5bf855bd5fcb18b9364b9baee82a3a4caeefb05"
+  },
+  {
+    "uni_name_cn": "新疆天山职业技术大学",
+    "uni_tier": "Vocational_Undergrad_Private",
+    "province": "新疆",
+    "cohort_year": 2023,
+    "dest_rate": 0.9749,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.xjtsxy.cn/uploads/tinymch/media/65af9d374ae31.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/新疆天山职业技术大学_2025_24ae8978.pdf",
+    "audit_evidence": "2023届应届毕业生4026人，毕业去向落实3925人，毕业去向落实率97.49%",
+    "total_graduates": 4026,
+    "sha256": "24ae89780546b00f344e590d2ef6194802c795d843b78a373faf74067b4f33af"
+  },
+  {
+    "uni_name_cn": "新疆天山职业技术大学",
+    "uni_tier": "Vocational_Undergrad_Private",
+    "province": "新疆",
+    "cohort_year": 2024,
+    "dest_rate": 0.9811,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.xjtsxy.cn/uploads/tinymch/images/6789c6ddc64c4.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/新疆天山职业技术大学_2025_350f0dd4.pdf",
+    "audit_evidence": "2024届应届毕业生4440人，毕业去向落实4356人，毕业去向落实率98.11%",
+    "total_graduates": 4440,
+    "sha256": "350f0dd4005e64a52df9210b72f9c81382b7c6a7b519fb6ab16a93193ca86938"
+  },
+  {
+    "uni_name_cn": "新疆天山职业技术大学",
+    "uni_tier": "Vocational_Undergrad_Private",
+    "province": "新疆",
     "cohort_year": 2025,
-    "total_graduates": null,
-    "dest_rate": 0.9827,
+    "total_graduates": 2153,
+    "dest_rate": 0.9818,
     "further_study_rate": null,
     "ba_further_study_rate": null,
     "direct_emp_rate": null,
@@ -150791,10 +150996,11 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/2079/pc_jobdetail.json",
+    "source_url": "https://www.xjtsxy.cn/uploads/tinymch/file/6962304c7a687.pdf",
     "sha256": "31c1ddafdf362c8eea9d8c3114779fab2dc9489580ac5b346eafd1e478007f40",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified"
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/新疆天山职业技术大学_2025_1e1fa56c.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "audit_evidence": "2025届毕业生首次去向落实率达98.18%（本科教学质量报告本科毕业生2153人就业率97.47%）"
   },
   {
     "uni_name_cn": "新疆工程学院",
@@ -152497,6 +152703,20 @@
     "local_archive": "",
     "extraction_method": "gaokao_cn_eol_verified",
     "ai_major_mentioned": false
+  },
+  {
+    "uni_name_cn": "新疆警察学院",
+    "uni_tier": "Regional_Applied_Public",
+    "province": "新疆",
+    "cohort_year": 2024,
+    "dest_rate": 0.805,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.xjpcedu.cn/__local/0/07/7D/AB5780EF2A228FF52948634A7EE_EA516CFD_A1990.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/新疆警察学院_2024_8a926f9d.pdf",
+    "audit_evidence": "学院2024届本科毕业生718人，已就业578人，应届本科毕业生初次就业率80.50%",
+    "total_graduates": 718,
+    "sha256": "8a926f9da627263dbf0bda102bdba65adc474017e46c2e4a80329dc364f44521"
   },
   {
     "uni_name_cn": "新疆财经大学",
@@ -225046,9 +225266,7 @@
     "extraction_method": "pdftotext_edu_cn_primary",
     "public_sector_rate": 0.0811,
     "home_prov_emp_rate": 0.1313,
-    "local_archive": "gdrive:1HWLnQyafrVE2hhuonVyiqPnS176xzx5K/湖南大学_2021_6a6b8802.pdf",
-    "total_grads": 9122,
-    "pdf_sha256": "6a6b880225ebd42335ce55c704ca39e1831aca3704990c0e0a7e8e29cdc55e20"
+    "local_archive": "gdrive:1HWLnQyafrVE2hhuonVyiqPnS176xzx5K/湖南大学_2021_6a6b8802.pdf"
   },
   {
     "uni_name_cn": "湖南大学",
@@ -260121,9 +260339,7 @@
     "local_archive": "gdrive:1HWLnQyafrVE2hhuonVyiqPnS176xzx5K/西南大学_2018_aa302129.pdf",
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.2922,
-    "ai_major_mentioned": false,
-    "total_grads": 13367,
-    "pdf_sha256": "aa302129dbf16978071bf45108aaef6884bedb23cf2a6e6ef906a5cb473391cb"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "西南大学",
@@ -260147,9 +260363,7 @@
     "local_archive": "gdrive:1HWLnQyafrVE2hhuonVyiqPnS176xzx5K/西南大学_2019_afdfb7e8.pdf",
     "extraction_method": "pdftotext_wave3_deep",
     "public_sector_rate": 0.2917,
-    "ai_major_mentioned": false,
-    "total_grads": 13084,
-    "pdf_sha256": "afdfb7e8850893adb5c76abc96f2ce40580998e7f6ad2e265495950fd7b7797e"
+    "ai_major_mentioned": false
   },
   {
     "uni_name_cn": "西南大学",
@@ -260357,6 +260571,34 @@
     "grad_rate": 0.9385,
     "degree_rate": 0.9965,
     "ai_major_mentioned": false
+  },
+  {
+    "uni_name_cn": "西南林业大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "云南",
+    "cohort_year": 2020,
+    "dest_rate": 0.7737,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://xxgk.swfu.edu.cn/__local/8/7B/B7/52E9E7D46BEBEAD113F1CE1A299_F200DE3C_9A623.pdf?e=.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/西南林业大学_2020_1306db81.pdf",
+    "audit_evidence": "2020年本科毕业生7223人，实际毕业7021人，截至2020年8月31日总体就业率77.37%",
+    "total_graduates": 7021,
+    "sha256": "1306db819a68b4d7ed33fe350bcbeeaf273dcb4781f0532f3f979b6837bfb739"
+  },
+  {
+    "uni_name_cn": "西南林业大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "云南",
+    "cohort_year": 2021,
+    "dest_rate": 0.7661,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://xxgk.swfu.edu.cn/__local/D/D8/F1/4A9B476DC407D239C00AF43FCEA_ED187BE4_9B04F.pdf?e=.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/西南林业大学_2021_ab4da927.pdf",
+    "audit_evidence": "2021年本科毕业生7135人，实际毕业6925人，截至2021年8月31日总体就业率76.61%",
+    "total_graduates": 6925,
+    "sha256": "ab4da927c992785490aee943ca9ad6c5057123633960e5b0263f02df86ae48c3"
   },
   {
     "uni_name_cn": "西南林业大学",
@@ -275209,7 +275451,7 @@
     "province": "辽宁",
     "cohort_year": 2024,
     "total_graduates": 3121,
-    "dest_rate": 0.8693,
+    "dest_rate": 0.8696,
     "further_study_rate": null,
     "ba_further_study_rate": 0.0282,
     "direct_emp_rate": null,
@@ -275218,11 +275460,12 @@
     "public_sector_rate": 0.1518,
     "home_prov_emp_rate": 0.4655,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/1244/pc_jobdetail.json",
+    "source_url": "https://www.luibe.edu.cn/docs/2024-12/20241209113712507733.pdf",
     "sha256": "7f6bf532ae10e1b7dac6f05336e892d4ae76aeb3aa64a5f89518b472e2435548",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
-    "ai_major_mentioned": false
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/辽宁对外经贸学院_2024_b4d9f881.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2024年本科毕业生3121人，符合毕业条件3068人，截至2024年8月31日就业2668人，毕业去向落实率86.96%"
   },
   {
     "uni_name_cn": "辽宁工业大学",
@@ -276649,8 +276892,36 @@
     "uni_name_cn": "辽宁理工学院",
     "uni_tier": "Regional_Applied_Private",
     "province": "辽宁",
+    "cohort_year": 2018,
+    "dest_rate": 0.8589,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.lise.edu.cn/attachment/sites/item/2024_11/05_14/bfe4187e00b842b7.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/辽宁理工学院_2018_74507e74.pdf",
+    "audit_evidence": "2018年本科毕业生1201人，本科生初次就业率85.89%",
+    "total_graduates": 1201,
+    "sha256": "74507e7459b164863a8c002a5202c10078f35cc918ed4240d67437aa557e0f8f"
+  },
+  {
+    "uni_name_cn": "辽宁理工学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "辽宁",
+    "cohort_year": 2021,
+    "dest_rate": 0.9357,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.lise.edu.cn/attachment/sites/item/2021_11/22_14/0dc85542ab8fe259.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/辽宁理工学院_2021_1cbae0f1.pdf",
+    "audit_evidence": "2021届本科毕业生1120人，毕业去向落实1048人，初次毕业去向落实率93.57%",
+    "total_graduates": 1120,
+    "sha256": "1cbae0f13334688bdadd91bacb7d35219e69f12af5b3b7b8c8a9d9c9b3c522ec"
+  },
+  {
+    "uni_name_cn": "辽宁理工学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "辽宁",
     "cohort_year": 2022,
-    "total_graduates": null,
+    "total_graduates": 1433,
     "dest_rate": 0.9065,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -276660,18 +276931,19 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://www.lise.edu.cn/ewebeditor/uploadfile/files/2023/03/21/20230321111454212.pdf",
+    "sha256": "dd4cf2c11896d357df44f01e897f8372152388936fe7c3f7c043ada346156f2d",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/辽宁理工学院_2022_dd4cf2c1.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "2022年本科毕业生1460人，实际毕业1433人，截至2022年8月31日总体就业率达90.65%"
   },
   {
     "uni_name_cn": "辽宁理工学院",
     "uni_tier": "Regional_Applied_Private",
     "province": "辽宁",
     "cohort_year": 2023,
-    "total_graduates": null,
+    "total_graduates": 1360,
     "dest_rate": 0.8765,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -276681,18 +276953,19 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "nan",
-    "sha256": null,
-    "local_archive": null,
-    "extraction_method": "undergrad_quality_dxsbb_verbatim_edu_citation",
-    "ai_major_mentioned": false
+    "source_url": "https://www.lise.edu.cn/attachment/sites/item/2023_12/04_17/058272b0d2287ac8.pdf",
+    "sha256": "5054bd58a107175ebc11edc432d7bcbfc1b667c8fed8170b562ae8760e8526d5",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/辽宁理工学院_2023_5054bd58.pdf",
+    "extraction_method": "campaign_ae_offline_b2_mineru_vlm_ug_pdf",
+    "ai_major_mentioned": false,
+    "audit_evidence": "MinerU VLM: 2023年本科毕业生1400人，实际毕业1360人，截至2023年8月31日总体就业率达87.65%"
   },
   {
     "uni_name_cn": "辽宁理工学院",
     "uni_tier": "Regional_Applied_Private",
     "province": "辽宁",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 1401,
     "dest_rate": 0.868,
     "further_study_rate": 0.0343,
     "ba_further_study_rate": 0.0392,
@@ -276702,12 +276975,27 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/1166/pc_jobdetail.json",
+    "source_url": "https://www.lise.edu.cn/attachment/sites/item/2024_12/05_15/a462232c7bb87ae3.pdf",
     "sha256": "67091a7da7efa680361d5bc01957bde3b516864e7f354b66d9c4501919cfdc47",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified",
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/辽宁理工学院_2024_feab2a4a.pdf",
+    "extraction_method": "campaign_ae_offline_b2_mineru_vlm_ug_pdf",
     "abroad_rate": 0.49,
-    "ai_major_mentioned": false
+    "ai_major_mentioned": false,
+    "audit_evidence": "MinerU VLM: 2024年本科毕业生1425人，实际毕业1401人，截至2024年8月31日总体就业率达86.80%"
+  },
+  {
+    "uni_name_cn": "辽宁理工学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "辽宁",
+    "cohort_year": 2025,
+    "dest_rate": 0.8643,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.lise.edu.cn/attachment/sites/item/2026_06/08_16/1147f2d83a85190c.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/辽宁理工学院_2025_51744e2d.pdf",
+    "audit_evidence": "2025年本科毕业生1583人，实际毕业1548人，截至2025年8月31日总体就业率达86.43%",
+    "total_graduates": 1548,
+    "sha256": "51744e2d5a03114198e4357687d6c5f156e185831630e052898ef3dd2c5d28e8"
   },
   {
     "uni_name_cn": "辽宁理工职业大学",
@@ -282557,8 +282845,22 @@
     "uni_name_cn": "郑州商学院",
     "uni_tier": "Regional_Applied_Private",
     "province": "河南",
+    "cohort_year": 2023,
+    "dest_rate": 0.8415,
+    "further_study_rate": null,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.zbu.edu.cn/_upload/article/files/eb/3d/b416421b44c68adcc62a586d7ae0/54084269-c7b6-49b8-9334-3a475cbbf419.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/郑州商学院_2023_4058ef25.pdf",
+    "audit_evidence": "2023届本科毕业生共7532人，获毕业证7527人，截止2023年8月31日毕业去向落实率84.15%",
+    "total_graduates": 7527,
+    "sha256": "4058ef2595482289645b293eaad5942a5758211e32fe610b98c29b93a910cff2"
+  },
+  {
+    "uni_name_cn": "郑州商学院",
+    "uni_tier": "Regional_Applied_Private",
+    "province": "河南",
     "cohort_year": 2024,
-    "total_graduates": null,
+    "total_graduates": 9377,
     "dest_rate": 0.8223,
     "further_study_rate": null,
     "ba_further_study_rate": null,
@@ -282568,10 +282870,11 @@
     "public_sector_rate": null,
     "home_prov_emp_rate": null,
     "it_tech_ind_rate": null,
-    "source_url": "https://static-data.gaokao.cn/www/2.0/school/2451/pc_jobdetail.json",
+    "source_url": "https://www.zbu.edu.cn/_upload/article/files/3b/ae/e5b3c82e463c8ce93df92f2c2a0d/c52f1f87-e0a5-41ea-8793-e20ba0c0efb1.pdf",
     "sha256": "fa9ef5c6145d3b3d41e99cfa3287c1f75ff45f45bc607dc45f55eb47aa8a9139",
-    "local_archive": "",
-    "extraction_method": "gaokao_cn_eol_verified"
+    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ae_offline_b2/郑州商学院_2024_ad14a47a.pdf",
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "audit_evidence": "2024届本科毕业生共9387人，获毕业证9377人，截至2024年8月31日毕业去向落实率82.23%"
   },
   {
     "uni_name_cn": "郑州商贸旅游职业学院",
@@ -305678,13 +305981,13 @@
     "province": "陕西",
     "cohort_year": 2018,
     "dest_rate": 0.933,
-    "total_grads": 7951,
     "further_study_rate": null,
     "extraction_method": "campaign_ad_offline_b1_mineru_vlm_visual_audit",
     "source_url": "https://xxgk.snnu.edu.cn/__local/4/1C/E4/43331ADFFD620757FA24F885FFB_FC5678BC_BBBB15.pdf",
-    "local_archive": "data/undergrad_quality/raw_pdfs/campaign_ad_offline_b1/陕西师范大学_2018_ba765a5c.pdf",
-    "pdf_sha256": "ba765a5c5972e0f6f8ea91506bd7fc3053fda38f885777caf0efedef61f2d9f5",
-    "audit_evidence": "陕西师范大学2018年毕业生就业质量报告（MinerU VLM + 第15页原图人工核验）: 2018届毕业生总人数7951人，全体毕业生就业率93.30%（本科94.78%，硕士91.53%，博士91.60%）"
+    "local_archive": "gdrive:1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_/陕西师范大学_2018_ba765a5c.pdf",
+    "audit_evidence": "陕西师范大学2018年毕业生就业质量报告（MinerU VLM + 第15页原图人工核验）: 2018届毕业生总人数7951人，全体毕业生就业率93.30%（本科94.78%，硕士91.53%，博士91.60%）",
+    "total_graduates": 7951,
+    "sha256": "ba765a5c5972e0f6f8ea91506bd7fc3053fda38f885777caf0efedef61f2d9f5"
   },
   {
     "uni_name_cn": "陕西师范大学",
@@ -305733,9 +306036,7 @@
     "source_url": "https://xxgk.snnu.edu.cn/__local/4/E0/32/49AC4220C595C13595C99980A4D_701D1806_E85787.pdf",
     "extraction_method": "pdftotext_edu_cn_primary",
     "ai_major_mentioned": false,
-    "local_archive": "gdrive:1hYhmqvao0JeY30rjzY8zKYFlM1T-RqNs/陕西师范大学_2020_c149ed54.pdf",
-    "total_grads": 7980,
-    "pdf_sha256": "c149ed5440d7428be85a8e99e51a9a518281fa8311bf986843f19e5e87cdeff9"
+    "local_archive": "gdrive:1hYhmqvao0JeY30rjzY8zKYFlM1T-RqNs/陕西师范大学_2020_c149ed54.pdf"
   },
   {
     "uni_name_cn": "陕西师范大学",
@@ -306291,6 +306592,20 @@
     "extraction_method": "gaokao_cn_eol_verified",
     "abroad_rate": 0.0105,
     "ai_major_mentioned": false
+  },
+  {
+    "uni_name_cn": "陕西理工大学",
+    "uni_tier": "Provincial_Key_Public",
+    "province": "陕西",
+    "cohort_year": 2025,
+    "dest_rate": 0.8474,
+    "further_study_rate": 0.1537,
+    "extraction_method": "campaign_ae_offline_b2_verbatim_ug_pdf",
+    "source_url": "https://www.snut.edu.cn/__local/4/E8/CB/A4DBDA9D1BC5B1668CDF7641548_2BA4248D_2BBB32.pdf",
+    "local_archive": "gdrive:1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/陕西理工大学_2025_54f2ac4c.pdf",
+    "audit_evidence": "2025年本科毕业生5978人，截至2025年8月31日总体就业率达84.74%，境内外升学率15.37%",
+    "total_graduates": 5978,
+    "sha256": "54f2ac4ce92c950fb559e63685c9cb5373fed04ac4a58d2e4c1e933ad6680564"
   },
   {
     "uni_name_cn": "陕西电子信息职业技术学院",

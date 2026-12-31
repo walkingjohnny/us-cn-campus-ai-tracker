@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import argparse
 import datetime
 import json
 import pathlib
@@ -20,19 +21,38 @@ MAX_VOL_BYTES = 450 * 1024 * 1024  # 450 MB per volume
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="将本地采集的原件与 manifest.jsonl 无损分卷打包以供上传 Google Drive")
+    ap.add_argument(
+        "--batch",
+        default="all",
+        help="只打包指定批次目录（如 2 或 3 或 wechat，默认 all 打包全部；指定 --batch 2 可避免重复上传 batch1）",
+    )
+    args = ap.parse_args()
+
     if not OUT_ROOT.exists():
         print(f"[INFO] 尚无待打包文件，请先运行 01 或 02 脚本（目录不存在: {OUT_ROOT}）")
         return 0
 
+    if args.batch == "all":
+        scan_root = OUT_ROOT
+        tag = ""
+    else:
+        sub = f"batch{args.batch}" if args.batch in ("1", "2", "3") else args.batch
+        scan_root = OUT_ROOT / sub
+        tag = f"_{sub}"
+        if not scan_root.exists():
+            print(f"[INFO] 目录不存在，无待打包文件: {scan_root}")
+            return 0
+
     DROP_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.datetime.now().strftime("%Y%m%d_%H%M")
 
-    # Merge all manifest.jsonl rows and collect all files deduplicated by sha256
+    # Merge manifest.jsonl rows under scan_root and collect all files deduplicated by sha256
     merged_rows: list[dict] = []
     seen_sha: set[str] = set()
     files_to_pack: list[tuple[pathlib.Path, str]] = []
 
-    for mf in sorted(OUT_ROOT.rglob("manifest.jsonl")):
+    for mf in sorted(scan_root.rglob("manifest.jsonl")):
         base = mf.parent / "files"
         for ln in mf.read_text(encoding="utf-8").splitlines():
             if not ln.strip():
@@ -52,7 +72,7 @@ def main() -> int:
                         files_to_pack.append((fp, f"files/{fn}"))
 
     if not merged_rows:
-        print("[INFO] manifest.jsonl 为空，暂无可打包的原件。")
+        print(f"[INFO] {scan_root} 下 manifest.jsonl 为空，暂无可打包的原件。")
         return 0
 
     # Deduplicate archive paths
@@ -78,7 +98,7 @@ def main() -> int:
 
     created = []
     for vi, items in enumerate(vols, 1):
-        zname = f"offline_dropoff_{ts}_vol{vi:02d}_{len(items)}files.zip"
+        zname = f"offline_dropoff_{ts}{tag}_vol{vi:02d}_{len(items)}files.zip"
         zpath = DROP_DIR / zname
         with zipfile.ZipFile(zpath, "w", compression=zipfile.ZIP_STORED) as zf:
             if vi == 1:

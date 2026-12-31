@@ -275,7 +275,7 @@ def main() -> int:
                 "province": rinfo.get("province", ""),
                 "cohort_year": yr,
                 "dest_rate": item["dest_rate"],
-                "total_grads": item["total_grads"],
+                "total_graduates": item["total_graduates"],
                 "further_study_rate": item["further_study_rate"],
                 "extraction_method": item["extraction_method"],
                 "source_url": surl,
@@ -290,8 +290,8 @@ def main() -> int:
             was_t1 = is_t1(ex.get("extraction_method", ""))
             was_dest_none = ex.get("dest_rate") is None
             ex["dest_rate"] = item["dest_rate"]
-            if item["total_grads"] is not None:
-                ex["total_grads"] = item["total_grads"]
+            if item["total_graduates"] is not None:
+                ex["total_graduates"] = item["total_graduates"]
             if item["further_study_rate"] is not None:
                 ex["further_study_rate"] = item["further_study_rate"]
             if not was_t1 or was_dest_none:
@@ -306,14 +306,14 @@ def main() -> int:
             elif was_dest_none:
                 filled_dest_t1 += 1
 
-    # --- STEP 2: Apply 46 verbatim-audited total_grads / further_study_rate enrichments ---
+    # --- STEP 2: Apply 46 verbatim-audited total_graduates / further_study_rate enrichments ---
     for uni, yr, ng, nfs, fname in VERBATIM_T1_ENRICHMENTS:
         ex = by_key.get((uni, yr))
         if not ex or not is_t1(ex.get("extraction_method", "")):
             continue
         changed = False
-        if ng is not None and ex.get("total_grads") is None:
-            ex["total_grads"] = ng
+        if ng is not None and ex.get("total_graduates") is None:
+            ex["total_graduates"] = ng
             enriched_grads += 1
             changed = True
         if nfs is not None and ex.get("further_study_rate") is None:
@@ -329,7 +329,7 @@ def main() -> int:
     PANEL_JSON.write_text(json.dumps(panel, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
         f"[STEP 1+2 MASTER PANEL DONE] added_t1={added_t1} | upgraded_t2_to_t1={upgraded_t1} | "
-        f"filled_t1_dest={filled_dest_t1} | +total_grads={enriched_grads} | +further_study_rate={enriched_fs} | "
+        f"filled_t1_dest={filled_dest_t1} | +total_graduates={enriched_grads} | +further_study_rate={enriched_fs} | "
         f"total_rows={len(panel)}",
         flush=True,
     )
