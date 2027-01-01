@@ -427,7 +427,7 @@
 
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">教育部 24365 × 企查查官方 MCP 微观企业核验总表（Tier 1 + Tier 2 全闭环）</h2>
+        <h2 class="card-title">教育部 24365 微观企业工商核验与社招对照总表（Tier 1 + Tier 2）</h2>
         <span class="kpi-note" id="qcc-count-note"></span>
       </div>
       <div class="tbl-wrap" style="max-height:480px">
@@ -1083,7 +1083,7 @@ function renderQcc() {
   const cl = s.cleaning;
 
   document.getElementById('qcc-kpis').innerHTML = `
-    <div class="card"><div class="kpi-label">企查查官方 MCP 闭环核验核心企业</div><div class="kpi-val">${fmt(s.matched_firms)} <span style="font-size:14px;color:var(--muted)">/ ${fmt(s.queried_core_firms)} 家</span></div><div class="kpi-note">Tier1 (100%) + Tier2 (100%) · 覆盖 ${s.matched_campus_postings_pct}% 校招岗 / ${s.matched_campus_headcount_pct}% 需求人数 · ${(s.total_insured_headcount/10000).toFixed(1)} 万参保职工</div></div>
+    <div class="card"><div class="kpi-label">工商与实控人穿透核验核心企业</div><div class="kpi-val">${fmt(s.matched_firms)} <span style="font-size:14px;color:var(--muted)">/ ${fmt(s.queried_core_firms)} 家</span></div><div class="kpi-note">Tier1 (100%) + Tier2 (100%) · 覆盖 ${s.matched_campus_postings_pct}% 校招岗 / ${s.matched_campus_headcount_pct}% 需求人数 · ${(s.total_insured_headcount/10000).toFixed(1)} 万参保职工</div></div>
     <div class="card"><div class="kpi-label">Firm-FE 校招人数压缩（剔除≤5人微企）</div><div class="kpi-val" style="color:var(--c2)">β̂ = ${cleanSpec.hc.beta.toFixed(3)} <span style="font-size:14px">(t=${cleanSpec.hc.t})</span></div><div class="kpi-note">${fmt(cleanSpec.hc.n_firms)} 家正规多岗位企业 · 大型企业(≥500人)更达 β̂=${largeSpec.hc.beta.toFixed(3)} (t=${largeSpec.hc.t})</div></div>
     <div class="card"><div class="kpi-label">Firm-FE 校招起薪刚性检验</div><div class="kpi-val" style="color:var(--c1)">β̂ = +${cleanSpec.pay.beta.toFixed(3)} <span style="font-size:14px;color:var(--muted)">(t=+${cleanSpec.pay.t})</span></div><div class="kpi-note">统计不显著 · 证实「起薪向下刚性 + 数量剧烈压缩」结构失衡</div></div>
     <div class="card"><div class="kpi-label">同企业「社招 vs 校招」剪刀差</div><div class="kpi-val" style="color:var(--c5)">${s.social_wage_premium_x}× <span style="font-size:14px;color:var(--muted)">社招月薪溢价</span></div><div class="kpi-note">${fmt(s.qcc_social_postings_total)} 条社招明细 (至 ${s.qcc_latest_posting_date}) · ${pct(s.social_exp_required_share,1)} 需经验 · 3年以上 ${pct(s.social_senior_3p_share,1)}</div></div>
@@ -1214,11 +1214,11 @@ async function init() {
     <span class="badge ok"><span class="dot"></span>MOE 24365 实时接口正常 (${m.report_date})</span>
     <span class="badge">US Indeed 截至 ${DATA.us_indeed.latest_date}</span>
     <span class="badge">全国 ${uniCount} 所高校 · ${(DATA.cn_uni_panel||[]).length} 份报告</span>
-    ${qccSum ? `<span class="badge ok">企查查 MCP ${fmt(qccSum.matched_firms)} 企闭环 · ${fmt(qccSum.qcc_social_postings_total)} 社招</span>` : ''}
+    ${qccSum ? `<span class="badge ok">微观企业实证 ${fmt(qccSum.matched_firms)} 企 · ${fmt(qccSum.qcc_social_postings_total)} 社招</span>` : ''}
     <span class="badge mono">SHA-256: ${m.latest_receipt_sha256.slice(0,12)}…</span>
   `;
   const repCount = (DATA.cn_uni_panel || []).length;
-  document.getElementById('footer-src').textContent = `数据来源：教育部 24365 (ncss.cn) · 企查查官方 MCP (1,230 核心企业工商/实控人/社招核验) · Indeed Hiring Lab (GitHub) · 全国 ${uniCount} 所分层高校就业质量报告 (${repCount} 份) · Eloundou et al. (2024 Science)`;
+  document.getElementById('footer-src').textContent = `数据来源：教育部 24365 (ncss.cn) · Indeed Hiring Lab (GitHub) · 全国 ${uniCount} 所高校就业与质量年度报告 (${repCount} 份) · 企业工商与社招记录引自企查查公开数据 · Eloundou et al. (2024 Science)`;
   document.getElementById('footer-hash').textContent = `Receipt SHA-256: ${m.latest_receipt_sha256}`;
 
   document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
@@ -1252,7 +1252,7 @@ async function init() {
     downloadCSV(`cn_${uniCount}uni_employment_panel_${m.report_date}.csv`, ['uni_name_cn','tier','province','year','evidence_tier','extraction_method','graduates','dest_rate','further_study','ba_further_study','direct_emp','flexible_emp','soe_rate','public_sector_rate','home_prov_emp_rate','it_rate','sha256','local_archive','source_url'], (window.__uniRows||[]).map(r=>[r.uni_name_cn,r.uni_tier,r.province,r.cohort_year,isTier1(r)?'Tier1_Primary':'Tier2_EOL_Verified',r.extraction_method||'',r.total_graduates,r.dest_rate,r.further_study_rate,r.ba_further_study_rate,r.direct_emp_rate,r.flexible_emp_rate,r.soe_emp_rate,r.public_sector_rate,r.home_prov_emp_rate,r.it_tech_ind_rate,r.sha256,r.local_archive||'',r.source_url]));
   });
   document.getElementById('btn-export-qcc').addEventListener('click', () => {
-    downloadCSV(`cn_24365_qcc_micro_firms_${m.report_date}.csv`, ['corp_name','tier','true_ownership','clean_status','gb_major_industry','province','est_year','insured_headcount','campus_postings','campus_headcount','eloundou_beta','campus_mean_pay_k','qcc_social_postings','qcc_exp_req_share','qcc_social_pay_k','uscc'], window.__qccRows||[]);
+    downloadCSV(`cn_24365_micro_firms_${m.report_date}.csv`, ['corp_name','tier','true_ownership','clean_status','gb_major_industry','province','est_year','insured_headcount','campus_postings','campus_headcount','eloundou_beta','campus_mean_pay_k','social_postings','social_exp_req_share','social_pay_k','uscc'], window.__qccRows||[]);
   });
   window.addEventListener('resize', renderActive);
   renderDual();
