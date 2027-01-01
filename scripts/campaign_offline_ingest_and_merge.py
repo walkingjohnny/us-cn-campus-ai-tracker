@@ -44,7 +44,7 @@ AUDIT_JSONL = INGEST_ROOT / "verbatim_audit_candidates.jsonl"
 
 
 def _list_dropoff_items() -> list[dict]:
-    out = run_gdrive_with_retry(["gdrive", "readonly", "ls", DRIVE_DROPOFF_FOLDER_ID, "--json"])
+    out = run_gdrive_with_retry(["gdrive", "readonly", "ls", DRIVE_DROPOFF_FOLDER_ID, "--max", "0", "--json"])
     if not out:
         return []
     try:
