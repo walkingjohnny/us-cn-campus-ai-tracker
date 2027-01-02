@@ -119,11 +119,14 @@ def find_snippets(txt: str) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", required=True, help="Campaign tag e.g. an_wave2b")
+    ap.add_argument("--max-zips", type=int, default=0, help="Max new ZIPs to pull this run (0 = all)")
     args = ap.parse_args()
     tag = args.tag
 
     scan = json.loads(SCAN_JSON.read_text(encoding="utf-8"))
     new_zips = scan.get("new_zips", [])
+    if args.max_zips > 0:
+        new_zips = new_zips[: args.max_zips]
     if not new_zips:
         print("[NO NEW ZIPS] Nothing to pull.", flush=True)
         return 0
@@ -136,18 +139,22 @@ def main() -> int:
 
     for z in new_zips:
         fid, name = z["id"], z["name"]
+        u_dir = drop_dir / f"u_{fid[:10]}"
+        if u_dir.exists() and any(u_dir.iterdir()):
+            print(f"  [RESUME-SKIP] {name} already unpacked -> {u_dir.name}", flush=True)
+            done_ids.add(fid)
+            INGESTED_JSON.write_text(json.dumps({"done_ids": sorted(done_ids)}, ensure_ascii=False, indent=2), encoding="utf-8")
+            continue
         zpath = drop_dir / f"{fid}.zip"
         print(f"  [PULL] {name} ({z.get('size','')}) -> {fid}", flush=True)
         gdrive_download_retry(fid, zpath)
-        u_dir = drop_dir / f"u_{fid[:10]}"
         u_dir.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(zpath, "r") as zf:
             zf.extractall(u_dir)
         zpath.unlink()
         done_ids.add(fid)
-        time.sleep(3)
-
-    INGESTED_JSON.write_text(json.dumps({"done_ids": sorted(done_ids)}, ensure_ascii=False, indent=2), encoding="utf-8")
+        INGESTED_JSON.write_text(json.dumps({"done_ids": sorted(done_ids)}, ensure_ascii=False, indent=2), encoding="utf-8")
+        time.sleep(5)
 
     # Build manifest url lookup & university registry
     reg = {r["uni_name_cn"]: r for r in json.loads(REG_JSON.read_text(encoding="utf-8"))}
