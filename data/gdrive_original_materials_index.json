@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2027-01-02T05:27:00Z",
-  "total_panel_rows": 15076,
-  "tier1_rows": 13060,
-  "tier2_rows": 2016,
-  "tier1_with_sha256": 13054,
+  "generated_at_utc": "2027-01-02T06:20:58Z",
+  "total_panel_rows": 15089,
+  "tier1_rows": 13088,
+  "tier2_rows": 2001,
+  "tier1_with_sha256": 13082,
   "tier1_with_sha256_pct": 99.95,
   "tier1_with_source_url": 12530,
-  "tier1_archived_gdrive": 13028,
-  "tier1_archived_gdrive_pct": 99.75,
-  "tier1_archived_any": 13044,
+  "tier1_archived_gdrive": 13056,
+  "tier1_archived_gdrive_pct": 99.76,
+  "tier1_archived_any": 13072,
   "tier1_archived_any_pct": 99.88,
   "drive_folders": {
     "undergrad_and_master_root": {
@@ -141,6 +141,14 @@
           "type": "application/zip",
           "size": "87.9 MB",
           "url": "https://drive.google.com/file/d/1tZ78dp_0dEQznLPZZ2SDp3G1HOvMXiBL/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "12u6yEuGJNcC6bbJBD7zVjq3n7UL9Lv1e",
+          "name": "campaign_ao_autosync_w2c_ug_files_vol...",
+          "type": "application/zip",
+          "size": "79.0 MB",
+          "url": "https://drive.google.com/file/d/12u6yEuGJNcC6bbJBD7zVjq3n7UL9Lv1e/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
         {
@@ -531,7 +539,7 @@
           "id": "1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP",
           "name": "cn_uni_major_year_panel.csv",
           "type": "text/csv",
-          "size": "35.3 MB",
+          "size": "35.4 MB",
           "url": "https://drive.google.com/file/d/1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -587,7 +595,7 @@
           "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
           "name": "gdrive_original_materials_index.json",
           "type": "application/json",
-          "size": "65.4 KB",
+          "size": "65.8 KB",
           "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
