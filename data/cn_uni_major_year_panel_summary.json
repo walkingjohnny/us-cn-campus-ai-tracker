@@ -1,18 +1,18 @@
 {
-  "total_major_year_rows": 149165,
+  "total_major_year_rows": 149209,
   "purged_noise_rows": 0,
-  "upgraded_discipline_rows": 4,
+  "upgraded_discipline_rows": 0,
   "unique_universities": 1369,
-  "unique_school_years": 3307,
+  "unique_school_years": 3310,
   "unique_majors_cn": 9097,
-  "rows_with_graduates": 105029,
+  "rows_with_graduates": 105073,
   "rows_with_further_study_rate": 7217,
-  "rows_with_eloundou_alpha": 149165,
+  "rows_with_eloundou_alpha": 149209,
   "year_breakdown": {
-    "2018": 24325,
+    "2018": 24335,
     "2019": 20785,
-    "2020": 17688,
-    "2021": 28640,
+    "2020": 17720,
+    "2021": 28642,
     "2022": 24853,
     "2023": 14645,
     "2024": 11287,
@@ -20,7 +20,7 @@
     "2026": 254
   },
   "degree_breakdown": {
-    "全体": 67034,
+    "全体": 67078,
     "本科": 46974,
     "硕士": 12846,
     "研究生": 9802,
@@ -29,9 +29,9 @@
     "高职": 6
   },
   "discipline_breakdown": {
-    "工学": 51080,
-    "管理学": 21647,
-    "文学": 13900,
+    "工学": 51120,
+    "管理学": 21650,
+    "文学": 13901,
     "艺术学": 12263,
     "医学": 10804,
     "理学": 10376,

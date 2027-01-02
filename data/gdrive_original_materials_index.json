@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2027-01-02T06:58:56Z",
-  "total_panel_rows": 15095,
-  "tier1_rows": 13099,
-  "tier2_rows": 1996,
-  "tier1_with_sha256": 13093,
+  "generated_at_utc": "2027-01-02T07:25:51Z",
+  "total_panel_rows": 15104,
+  "tier1_rows": 13109,
+  "tier2_rows": 1995,
+  "tier1_with_sha256": 13103,
   "tier1_with_sha256_pct": 99.95,
   "tier1_with_source_url": 12530,
-  "tier1_archived_gdrive": 13067,
+  "tier1_archived_gdrive": 13077,
   "tier1_archived_gdrive_pct": 99.76,
-  "tier1_archived_any": 13083,
+  "tier1_archived_any": 13093,
   "tier1_archived_any_pct": 99.88,
   "drive_folders": {
     "undergrad_and_master_root": {
@@ -157,6 +157,14 @@
           "type": "application/zip",
           "size": "41.7 MB",
           "url": "https://drive.google.com/file/d/1z6ZvWtS2oAsmgL2i2q5QXszxWgrDtXtG/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1C2YJY_jZKl6J9peFtDzzK3c3JQ1hi7p3",
+          "name": "campaign_aq_autosync_w2e_ug_files_vol...",
+          "type": "application/zip",
+          "size": "12.7 MB",
+          "url": "https://drive.google.com/file/d/1C2YJY_jZKl6J9peFtDzzK3c3JQ1hi7p3/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
         {
@@ -547,7 +555,7 @@
           "id": "1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP",
           "name": "cn_uni_major_year_panel.csv",
           "type": "text/csv",
-          "size": "35.4 MB",
+          "size": "35.5 MB",
           "url": "https://drive.google.com/file/d/1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -603,7 +611,7 @@
           "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
           "name": "gdrive_original_materials_index.json",
           "type": "application/json",
-          "size": "66.1 KB",
+          "size": "66.4 KB",
           "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
