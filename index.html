@@ -61,6 +61,10 @@
     .pill.q1 { background: rgba(5,150,105,.12); color: var(--c3); }
     .pill.mid { background: rgba(37,99,235,.10); color: var(--c1); }
     .hidden { display: none !important; }
+    .tier-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .tier-chip { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--card); color: var(--fg); user-select: none; transition: opacity .15s, border-color .15s; }
+    .tier-chip:hover { border-color: var(--accent); }
+    .tier-chip.off { opacity: .38; text-decoration: line-through; background: var(--card-alt); }
     footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
   </style>
 </head>
@@ -267,15 +271,53 @@
     <div class="kpis" id="uni-kpis"></div>
     <div class="card" style="margin-bottom:14px">
       <div class="card-head">
-        <h2 class="card-title">2018–2025 全国高校就业质量面板核心指标年度趋势</h2>
-        <span class="kpi-note" id="uni-trend-note">基于全量已审计 .edu.cn 官方就业质量报告</span>
+        <h2 class="card-title">2018–2025 全国高校就业质量面板 · 分办学层次核心指标年度趋势对比</h2>
+        <span class="kpi-note" id="uni-trend-note">按 985 / 211 / 双一流 / 公办本科 / 民办本科 / 高职分层对比 · 点击下方标签可自由搭配显示</span>
       </div>
-      <div class="chart-box" style="height:240px"><canvas id="cv-uni-trend"></canvas><div class="tooltip" id="tt-uni-trend"></div></div>
-      <div class="legend">
-        <span class="leg-item"><span class="swatch" style="background:var(--c1)"></span>毕业去向落实率中位数 (%)</span>
-        <span class="leg-item"><span class="swatch" style="background:var(--c5)"></span>本科深造率均值 (%)</span>
-        <span class="leg-item"><span class="swatch" style="background:var(--c2)"></span>IT/软件行业去向占比均值 (%)</span>
-        <span class="leg-item"><span class="swatch" style="background:var(--c4)"></span>灵活就业率均值 (%)</span>
+      <div class="controls" style="margin-bottom:10px">
+        <label>核心指标：
+          <select id="flt-uni-trend-metric">
+            <option value="dest_med">毕业去向落实率（中位数 %）</option>
+            <option value="dest_mean">毕业去向落实率（均值 %）</option>
+            <option value="fs_mean">升学 / 深造率（均值 %）</option>
+            <option value="it_mean">IT / 软件行业去向占比（均值 %）</option>
+            <option value="soe_mean">国企去向占比（均值 %）</option>
+            <option value="home_mean">留本省就业占比（均值 %）</option>
+            <option value="flex_mean">灵活就业率（均值 %）</option>
+          </select>
+        </label>
+        <label>分层预设：
+          <select id="flt-uni-trend-mode">
+            <option value="tiers6">六层精细对比（985 / 211 / 双一流 / 公办本科 / 民办本科 / 高职）</option>
+            <option value="macro3">宏观三线对比（双一流141 / 全部本科 / 全部高职）</option>
+            <option value="ug_voc">本高两线对比（全部本科 vs 全部高职）</option>
+            <option value="multi4">单口径四指标同图（联动下方筛选器）</option>
+          </select>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer">
+          <input type="checkbox" id="flt-uni-trend-zoom" checked />
+          自适应缩放纵轴（凸显层间差异）
+        </label>
+      </div>
+      <div class="chart-box" style="height:300px"><canvas id="cv-uni-trend"></canvas><div class="tooltip" id="tt-uni-trend"></div></div>
+      <div class="tier-chips" id="uni-tier-chips"></div>
+      <div id="uni-tier-summary-wrap" style="margin-top:14px">
+        <div class="tbl-wrap" style="max-height:260px">
+          <table>
+            <thead>
+              <tr>
+                <th>办学层次</th>
+                <th class="num">覆盖高校</th>
+                <th class="num">有效观测</th>
+                <th class="num">疫情前 (2018–19)</th>
+                <th class="num">疫情期 (2020–22)</th>
+                <th class="num">AI 时代 (2023–25)</th>
+                <th class="num">跨期变动 (23–25 vs 18–19)</th>
+              </tr>
+            </thead>
+            <tbody id="tb-uni-tier-summary"></tbody>
+          </table>
+        </div>
       </div>
     </div>
     <div class="card" style="margin-bottom:14px">
@@ -540,7 +582,10 @@ function drawLineChart(cvId, ttId, labels, seriesList, opts={}) {
   }
 
   seriesList.forEach(s => {
-    ctx.strokeStyle = css(s.colorVar); ctx.lineWidth = s.width || 2;
+    const col = s.color || css(s.colorVar);
+    ctx.save();
+    ctx.strokeStyle = col; ctx.lineWidth = s.width || 2;
+    if (s.dashed) ctx.setLineDash([6, 4]);
     ctx.beginPath(); let started = false;
     s.values.forEach((v, i) => {
       if (v === null || v === undefined || isNaN(v)) { started = false; return; }
@@ -548,6 +593,14 @@ function drawLineChart(cvId, ttId, labels, seriesList, opts={}) {
       if (!started) { ctx.moveTo(x, y); started = true; } else { ctx.lineTo(x, y); }
     });
     ctx.stroke();
+    ctx.restore();
+    if (opts.showDots) {
+      ctx.fillStyle = col;
+      s.values.forEach((v, i) => {
+        if (v === null || v === undefined || isNaN(v)) return;
+        ctx.beginPath(); ctx.arc(xPos(i), yPos(v), 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+    }
   });
 
   cv.onmousemove = (e) => {
@@ -556,11 +609,13 @@ function drawLineChart(cvId, ttId, labels, seriesList, opts={}) {
     const idx = Math.max(0, Math.min(labels.length - 1, Math.round(((mx - pad.l) / pw) * (labels.length - 1))));
     let html = `<div style="font-weight:700;margin-bottom:4px">${labels[idx]}</div>`;
     seriesList.forEach(s => {
+      const col = s.color || css(s.colorVar);
       const v = s.values[idx];
-      html += `<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:${css(s.colorVar)}">${s.name}</span><strong class="mono">${v==null?'—':(opts.valFmt?opts.valFmt(v):fmt(v,2))}</strong></div>`;
+      const cnt = s.counts && s.counts[idx] != null ? ` <span style="opacity:.65;font-weight:400">(n=${s.counts[idx]})</span>` : '';
+      html += `<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:${col}">${s.name}</span><strong class="mono">${v==null?'—':(opts.valFmt?opts.valFmt(v):fmt(v,2))}${cnt}</strong></div>`;
     });
     tt.innerHTML = html; tt.style.display = 'block';
-    tt.style.left = Math.min(w - 190, Math.max(8, mx + 12)) + 'px'; tt.style.top = '14px';
+    tt.style.left = Math.min(w - 220, Math.max(8, mx + 12)) + 'px'; tt.style.top = '14px';
   };
   cv.onmouseleave = () => { tt.style.display = 'none'; };
 }
@@ -815,6 +870,27 @@ const evLabel = r => {
   return 'Tier1·.edu.cn官网原件';
 };
 
+const UNI_TIER_BUCKET = r => {
+  const t = r.uni_tier || '';
+  if (t === '985_DoubleFirstClass_A' || t === '985_DoubleFirstClass_B') return 't985';
+  if (t === '211_DoubleFirstClass' || t === '211_DoubleFirstClass_Eng') return 't211';
+  if (t === 'DoubleFirstClass') return 'tdfc';
+  if (t === 'Provincial_Key_Public' || t === 'Regional_Applied_Public' || t === 'Vocational_Undergrad_Public' || t === '普通本科') return 'tpub_ug';
+  if (t === 'Regional_Applied_Private' || t === 'Vocational_Undergrad_Private' || t === 'SinoForeign_Joint_Univ') return 'tpriv_ug';
+  if (t === 'Vocational_College_Public' || t === 'Vocational_College_Private' || t === 'Vocational') return 'tvoc';
+  return 'tother';
+};
+const isUndergradRow = r => {
+  const b = UNI_TIER_BUCKET(r);
+  return b === 't985' || b === 't211' || b === 'tdfc' || b === 'tpub_ug' || b === 'tpriv_ug';
+};
+const isEliteRow = r => {
+  const b = UNI_TIER_BUCKET(r);
+  return b === 't985' || b === 't211' || b === 'tdfc';
+};
+
+const UNI_HIDDEN_SERIES = new Set();
+
 function renderUni() {
   const all = DATA.cn_uni_panel || [];
   const evSel = document.getElementById('flt-uni-ev');
@@ -822,6 +898,13 @@ function renderUni() {
   const provSel = document.getElementById('flt-uni-prov');
   const uniSel = document.getElementById('flt-uni');
   if (tierSel.options.length === 1) {
+    [
+      ['GROUP_ELITE', '★ 全部双一流 (985 / 211 / 双一流)'],
+      ['GROUP_UG', '★ 全部本科院校（含公办/民办/双一流）'],
+      ['GROUP_VOC', '★ 全部高职高专（含公办/民办）']
+    ].forEach(([val, label]) => {
+      const o = document.createElement('option'); o.value = val; o.textContent = label; tierSel.appendChild(o);
+    });
     [...new Set(all.map(r => r.uni_tier).filter(Boolean))].sort().forEach(t => {
       const o = document.createElement('option'); o.value = t; o.textContent = TIER_LABELS[t] || t; tierSel.appendChild(o);
     });
@@ -835,10 +918,20 @@ function renderUni() {
   const ev = evSel ? evSel.value : 'ALL';
   const tier = tierSel.value, prov = provSel.value, u = uniSel.value;
   const kw = document.getElementById('flt-uni-kw').value.trim().toLowerCase();
-  const rows = all.filter(r =>
+  const matchTierFilter = r => {
+    if (tier === 'ALL') return true;
+    if (tier === 'GROUP_ELITE') return isEliteRow(r);
+    if (tier === 'GROUP_UG') return isUndergradRow(r);
+    if (tier === 'GROUP_VOC') return UNI_TIER_BUCKET(r) === 'tvoc';
+    return r.uni_tier === tier;
+  };
+  // Base scope for multi-tier comparison (respects evidence tier & province filter, keeps all tiers comparable)
+  const baseRows = all.filter(r =>
     (ev === 'ALL' || (ev === 'TIER1' ? isTier1(r) : !isTier1(r))) &&
-    (tier === 'ALL' || r.uni_tier === tier) &&
-    (prov === 'ALL' || r.province === prov) &&
+    (prov === 'ALL' || r.province === prov)
+  );
+  const rows = baseRows.filter(r =>
+    matchTierFilter(r) &&
     (u === 'ALL' || r.uni_name_cn === u) &&
     (!kw || (r.uni_name_cn||'').toLowerCase().includes(kw) || (r.province||'').toLowerCase().includes(kw) || (r.uni_tier||'').toLowerCase().includes(kw))
   );
@@ -862,27 +955,156 @@ function renderUni() {
     <div class="card"><div class="kpi-label">IT/软件行业去向均值</div><div class="kpi-val" style="color:var(--c2)">${pct(meanIT,2)}</div><div class="kpi-note">有效观测 ${fmt(validIT.length)} 份原版 PDF/官微报告</div></div>
   `;
 
-  // Compute 2018-2025 annual trend from currently filtered rows
+  // Compute 2018-2025 stratified multi-tier trends
   const yrs = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
-  const calc = (arr, mode) => {
-    const v = arr.filter(x => x != null && !isNaN(x)).sort((a,b)=>a-b);
-    if (!v.length) return null;
-    return mode === 'med' ? +(v[Math.floor(v.length/2)]*100).toFixed(2) : +(v.reduce((a,b)=>a+b,0)/v.length*100).toFixed(2);
+  const metricSel = document.getElementById('flt-uni-trend-metric');
+  const modeSel = document.getElementById('flt-uni-trend-mode');
+  const zoomChk = document.getElementById('flt-uni-trend-zoom');
+  const metricKey = metricSel ? metricSel.value : 'dest_med';
+  const modeKey = modeSel ? modeSel.value : 'tiers6';
+  const autoZoom = zoomChk ? zoomChk.checked : true;
+
+  const METRIC_META = {
+    dest_med:  { label: '毕业去向落实率（中位数 %）', agg: 'med',  get: r => r.dest_rate },
+    dest_mean: { label: '毕业去向落实率（均值 %）',   agg: 'mean', get: r => r.dest_rate },
+    fs_mean:   { label: '升学 / 深造率（均值 %）',     agg: 'mean', get: r => r.further_study_rate != null ? r.further_study_rate : r.ba_further_study_rate },
+    it_mean:   { label: 'IT / 软件行业占比（均值 %）', agg: 'mean', get: r => r.it_tech_ind_rate },
+    soe_mean:  { label: '国企去向占比（均值 %）',      agg: 'mean', get: r => r.soe_emp_rate },
+    home_mean: { label: '留本省就业占比（均值 %）',    agg: 'mean', get: r => r.home_prov_emp_rate },
+    flex_mean: { label: '灵活就业率（均值 %）',        agg: 'mean', get: r => r.flexible_emp_rate }
   };
-  const sDest = [], sFS = [], sIT = [], sFlex = [];
-  yrs.forEach(yr => {
-    const sub = rows.filter(r => Number(r.cohort_year) === yr);
-    sDest.push(calc(sub.map(r => r.dest_rate), 'med'));
-    sFS.push(calc(sub.map(r => r.ba_further_study_rate), 'mean'));
-    sIT.push(calc(sub.map(r => r.it_tech_ind_rate), 'mean'));
-    sFlex.push(calc(sub.map(r => r.flexible_emp_rate), 'mean'));
+  const mm = METRIC_META[metricKey] || METRIC_META.dest_med;
+
+  const calcStat = (arr, agg) => {
+    const v = arr.filter(x => x != null && !isNaN(x)).sort((a,b)=>a-b);
+    if (!v.length) return { val: null, n: 0 };
+    const raw = agg === 'med' ? v[Math.floor(v.length/2)] : v.reduce((a,b)=>a+b,0)/v.length;
+    return { val: +(raw * 100).toFixed(2), n: v.length };
+  };
+
+  const GROUP_DEFS = {
+    tiers6: [
+      { id: 't985',    name: '985 高校',         colorVar: '--c2', width: 2.6, fn: r => UNI_TIER_BUCKET(r) === 't985' },
+      { id: 't211',    name: '211 高校',         colorVar: '--c5', width: 2.3, fn: r => UNI_TIER_BUCKET(r) === 't211' },
+      { id: 'tdfc',    name: '双一流学科',        colorVar: '--c6', width: 2.0, fn: r => UNI_TIER_BUCKET(r) === 'tdfc' },
+      { id: 'tpub_ug', name: '普通公办本科',      colorVar: '--c1', width: 2.4, fn: r => UNI_TIER_BUCKET(r) === 'tpub_ug' },
+      { id: 'tpriv_ug',name: '民办/合办本科',     colorVar: '--c4', width: 2.0, fn: r => UNI_TIER_BUCKET(r) === 'tpriv_ug' },
+      { id: 'tvoc',    name: '高职高专（全部）',  colorVar: '--c3', width: 2.5, dashed: true, fn: r => UNI_TIER_BUCKET(r) === 'tvoc' }
+    ],
+    macro3: [
+      { id: 'm_elite', name: '985 / 211 / 双一流 (141校)', colorVar: '--c2', width: 2.6, fn: isEliteRow },
+      { id: 'm_ug',    name: '全部普通本科',                colorVar: '--c1', width: 2.5, fn: isUndergradRow },
+      { id: 'm_voc',   name: '全部高职高专',                colorVar: '--c3', width: 2.5, dashed: true, fn: r => UNI_TIER_BUCKET(r) === 'tvoc' }
+    ],
+    ug_voc: [
+      { id: 'uv_ug',   name: '全部本科院校', colorVar: '--c1', width: 2.7, fn: isUndergradRow },
+      { id: 'uv_voc',  name: '全部高职高专', colorVar: '--c3', width: 2.7, fn: r => UNI_TIER_BUCKET(r) === 'tvoc' }
+    ]
+  };
+
+  const chipsEl = document.getElementById('uni-tier-chips');
+  const sumWrap = document.getElementById('uni-tier-summary-wrap');
+  const sumTbody = document.getElementById('tb-uni-tier-summary');
+  const noteEl = document.getElementById('uni-trend-note');
+
+  if (modeKey === 'multi4') {
+    const sDest = [], cDest = [], sFS = [], cFS = [], sIT = [], cIT = [], sFlex = [], cFlex = [];
+    yrs.forEach(yr => {
+      const sub = rows.filter(r => Number(r.cohort_year) === yr);
+      const a = calcStat(sub.map(r => r.dest_rate), 'med'); sDest.push(a.val); cDest.push(a.n);
+      const b = calcStat(sub.map(r => r.further_study_rate != null ? r.further_study_rate : r.ba_further_study_rate), 'mean'); sFS.push(b.val); cFS.push(b.n);
+      const c = calcStat(sub.map(r => r.it_tech_ind_rate), 'mean'); sIT.push(c.val); cIT.push(c.n);
+      const d = calcStat(sub.map(r => r.flexible_emp_rate), 'mean'); sFlex.push(d.val); cFlex.push(d.n);
+    });
+    const series4 = [
+      { id: 'm4_dest', name: '去向落实率中位数 (%)', values: sDest, counts: cDest, colorVar: '--c1', width: 2.4 },
+      { id: 'm4_fs',   name: '升学/深造率均值 (%)',  values: sFS,   counts: cFS,   colorVar: '--c5', width: 2.2 },
+      { id: 'm4_it',   name: 'IT/软件行业占比 (%)',  values: sIT,   counts: cIT,   colorVar: '--c2', width: 2.4 },
+      { id: 'm4_flex', name: '灵活就业率均值 (%)',   values: sFlex, counts: cFlex, colorVar: '--c4', width: 1.9 }
+    ];
+    const active4 = series4.filter(s => !UNI_HIDDEN_SERIES.has(s.id));
+    drawLineChart('cv-uni-trend', 'tt-uni-trend', yrs.map(y => y + '届'), active4.length ? active4 : series4, {
+      yMin: autoZoom ? undefined : 0, yMax: autoZoom ? undefined : 100,
+      yFmt: v => v.toFixed(0)+'%', valFmt: v => v.toFixed(2)+'%', showDots: true,
+      vlineDate: '2023届', vlineLabel: 'ChatGPT后首届'
+    });
+    chipsEl.innerHTML = `<span class="kpi-note" style="margin-right:4px">点击切换曲线：</span>` + series4.map(s =>
+      `<button type="button" class="tier-chip${UNI_HIDDEN_SERIES.has(s.id)?' off':''}" data-sid="${s.id}"><span class="swatch" style="background:var(${s.colorVar})"></span>${s.name}</button>`
+    ).join('');
+    if (sumWrap) sumWrap.classList.add('hidden');
+    if (noteEl) noteEl.textContent = `当前筛选样本：${uniqUnis} 校 · ${rows.length} 份报告（单口径四指标同图）`;
+  } else {
+    const defs = GROUP_DEFS[modeKey] || GROUP_DEFS.tiers6;
+    const allSeries = defs.map(g => {
+      const gRows = baseRows.filter(g.fn);
+      const vals = [], counts = [];
+      yrs.forEach(yr => {
+        const sub = gRows.filter(r => Number(r.cohort_year) === yr);
+        const st = calcStat(sub.map(mm.get), mm.agg);
+        // Hide ultra-sparse single-observation 2025 outlier points (n < 3) for clean trend readability
+        if (yr === 2025 && st.n > 0 && st.n < 3) {
+          vals.push(null); counts.push(st.n);
+        } else {
+          vals.push(st.val); counts.push(st.n);
+        }
+      });
+      return { ...g, values: vals, counts, gRows };
+    });
+    const activeSeries = allSeries.filter(s => !UNI_HIDDEN_SERIES.has(s.id));
+    const drawList = activeSeries.length ? activeSeries : allSeries;
+    let yMinOpt = autoZoom ? undefined : 0;
+    let yMaxOpt = autoZoom ? undefined : 100;
+    if (autoZoom) {
+      const flat = [];
+      drawList.forEach(s => s.values.forEach(v => { if (v != null && !isNaN(v)) flat.push(v); }));
+      if (flat.length) {
+        yMinOpt = Math.max(0, Math.floor((Math.min(...flat) - 2) / 5) * 5);
+        yMaxOpt = Math.min(100, Math.ceil((Math.max(...flat) + 2) / 5) * 5);
+        if (yMaxOpt - yMinOpt < 10) { yMinOpt = Math.max(0, yMinOpt - 5); yMaxOpt = Math.min(100, yMaxOpt + 5); }
+      }
+    }
+    drawLineChart('cv-uni-trend', 'tt-uni-trend', yrs.map(y => y + '届'), drawList, {
+      yMin: yMinOpt, yMax: yMaxOpt, yFmt: v => v.toFixed(0)+'%', valFmt: v => v.toFixed(2)+'%',
+      showDots: true, vlineDate: '2023届', vlineLabel: 'ChatGPT后首届'
+    });
+    chipsEl.innerHTML = `<span class="kpi-note" style="margin-right:4px">自由搭配层次（点击开关）：</span>` + allSeries.map(s => {
+      const nUnis = new Set(s.gRows.map(r => r.uni_name_cn)).size;
+      const dashStyle = s.dashed ? 'border-bottom:2px dashed var(' + s.colorVar + ');background:transparent;height:0;width:12px' : 'background:var(' + s.colorVar + ')';
+      return `<button type="button" class="tier-chip${UNI_HIDDEN_SERIES.has(s.id)?' off':''}" data-sid="${s.id}"><span class="swatch" style="${dashStyle}"></span>${s.name} <span style="opacity:.65">(${nUnis}校)</span></button>`;
+    }).join('');
+    if (sumWrap && sumTbody) {
+      sumWrap.classList.remove('hidden');
+      sumTbody.innerHTML = allSeries.map(s => {
+        const nUnis = new Set(s.gRows.map(r => r.uni_name_cn)).size;
+        const validObs = s.gRows.map(mm.get).filter(v => v != null && !isNaN(v)).length;
+        const p1 = calcStat(s.gRows.filter(r => r.cohort_year >= 2018 && r.cohort_year <= 2019).map(mm.get), mm.agg);
+        const p2 = calcStat(s.gRows.filter(r => r.cohort_year >= 2020 && r.cohort_year <= 2022).map(mm.get), mm.agg);
+        const p3 = calcStat(s.gRows.filter(r => r.cohort_year >= 2023 && r.cohort_year <= 2025).map(mm.get), mm.agg);
+        const diff = (p1.val != null && p3.val != null) ? +(p3.val - p1.val).toFixed(2) : null;
+        const diffHtml = diff == null ? '—' : `<span style="color:${diff>=0?'var(--ok)':'var(--bad)'};font-weight:600">${diff>=0?'+':''}${diff.toFixed(2)} pp</span>`;
+        return `<tr>
+          <td><span class="swatch" style="background:var(${s.colorVar});margin-right:6px;vertical-align:middle"></span>${s.name}</td>
+          <td class="num">${fmt(nUnis)}</td>
+          <td class="num">${fmt(validObs)}</td>
+          <td class="num mono">${p1.val==null?'—':p1.val.toFixed(2)+'%'} <span style="opacity:.55;font-size:11px">(${p1.n})</span></td>
+          <td class="num mono">${p2.val==null?'—':p2.val.toFixed(2)+'%'} <span style="opacity:.55;font-size:11px">(${p2.n})</span></td>
+          <td class="num mono">${p3.val==null?'—':p3.val.toFixed(2)+'%'} <span style="opacity:.55;font-size:11px">(${p3.n})</span></td>
+          <td class="num mono">${diffHtml}</td>
+        </tr>`;
+      }).join('');
+    }
+    const provLabel = prov === 'ALL' ? '全国31省' : prov;
+    const evTag = ev === 'ALL' ? '全部核验来源' : (ev === 'TIER1' ? '仅Tier1原件' : '仅Tier2');
+    if (noteEl) noteEl.textContent = `${mm.label} · ${provLabel} · ${evTag}（已自动隐藏2025届n<3极小样本点，悬停可看各年样本量 n）`;
+  }
+
+  chipsEl.querySelectorAll('.tier-chip').forEach(btn => {
+    btn.onclick = () => {
+      const sid = btn.dataset.sid;
+      if (UNI_HIDDEN_SERIES.has(sid)) UNI_HIDDEN_SERIES.delete(sid); else UNI_HIDDEN_SERIES.add(sid);
+      renderUni();
+    };
   });
-  drawLineChart('cv-uni-trend', 'tt-uni-trend', yrs.map(y => y + '届'), [
-    { name: '去向落实率中位数 (%)', values: sDest, colorVar: '--c1', width: 2.4 },
-    { name: '本科深造率均值 (%)', values: sFS, colorVar: '--c5', width: 2.2 },
-    { name: 'IT/软件行业去向 (%)', values: sIT, colorVar: '--c2', width: 2.4 },
-    { name: '灵活就业率均值 (%)', values: sFlex, colorVar: '--c4', width: 1.8 }
-  ], { yMin: 0, yMax: 100, yFmt: v => v.toFixed(0)+'%', valFmt: v => v.toFixed(2)+'%' });
 
   window.__uniShowAll = false;
   const renderUniTable = () => {
@@ -1230,7 +1452,8 @@ async function init() {
   ['us-range','us-scale','cn-flow-metric'].forEach(id => document.getElementById(id).addEventListener('change', renderDual));
   ['flt-own','flt-deg','flt-sort'].forEach(id => document.getElementById(id).addEventListener('change', renderCN));
   ['flt-us-q','flt-us-search'].forEach(id => document.getElementById(id).addEventListener('input', renderUS));
-  ['flt-uni-ev','flt-uni-tier','flt-uni-prov','flt-uni'].forEach(id => document.getElementById(id).addEventListener('change', renderUni));
+  ['flt-uni-ev','flt-uni-tier','flt-uni-prov','flt-uni','flt-uni-trend-metric','flt-uni-trend-zoom'].forEach(id => document.getElementById(id).addEventListener('change', renderUni));
+  document.getElementById('flt-uni-trend-mode').addEventListener('change', () => { UNI_HIDDEN_SERIES.clear(); renderUni(); });
   document.getElementById('flt-uni-kw').addEventListener('input', renderUni);
   ['qcc-fe-mode','qcc-sc-own','qcc-grp-mode','flt-qcc-own','flt-qcc-clean','flt-qcc-tier'].forEach(id => document.getElementById(id).addEventListener('change', renderQcc));
   document.getElementById('flt-qcc-kw').addEventListener('input', renderQcc);
