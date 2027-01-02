@@ -8,12 +8,12 @@
   },
   "batch2_regular_undergrad": {
     "file": "queues/batch2_undergrad_zerot1_and_2024_2025.csv",
-    "total_schools": 876,
-    "zero_t1_schools": 92
+    "total_schools": 862,
+    "zero_t1_schools": 85
   },
   "batch3_vocational": {
     "file": "queues/batch3_vocational_zerot1_and_2024_2025.csv",
-    "total_schools": 1006,
-    "zero_t1_schools": 40
+    "total_schools": 1005,
+    "zero_t1_schools": 39
   }
 }
