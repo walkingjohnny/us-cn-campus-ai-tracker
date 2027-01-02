@@ -180272,6 +180272,27 @@
     "uni_name_cn": "江苏电子信息职业学院",
     "uni_tier": "Vocational_College_Public",
     "province": "江苏",
+    "cohort_year": 2018,
+    "dest_rate": 0.9797,
+    "extraction_method": "campaign_ax_autosync_w3g_voc_pdf",
+    "source_url": "local_import://0000_江苏电子信息职业学院_2018_官方报告.pdf",
+    "local_archive": "gdrive:1qG_noosFtyytdloquqW3XvGX3a6saXXa/江苏电子信息职业学院_2018_3876ee77.pdf",
+    "sha256": "3876ee7710b8222956a13685c217164e25752b4c8d8c07d368417936bf4324d4",
+    "audit_evidence": "原淮安信息职院2018届就业质量年报: 毕业生3248人, 年终就业率97.97%(初次92.73%), 协议79.68%, 升学18.20%, 月均收入4176元, 相关度61.69%",
+    "total_graduates": 3248,
+    "monthly_income_rmb": 4176.0,
+    "major_match_rate": 0.6169,
+    "home_prov_emp_rate": 0.8499,
+    "further_study_rate": 0.182,
+    "direct_emp_rate": 0.7968,
+    "flexible_emp_rate": 0.0009,
+    "soe_emp_rate": 0.0242,
+    "it_tech_ind_rate": 0.1301
+  },
+  {
+    "uni_name_cn": "江苏电子信息职业学院",
+    "uni_tier": "Vocational_College_Public",
+    "province": "江苏",
     "cohort_year": 2019,
     "dest_rate": 0.9878,
     "extraction_method": "campaign_ar_autosync_w3a_voc_pdf",
@@ -249331,6 +249352,20 @@
     "monthly_income_rmb": 4640.0
   },
   {
+    "uni_name_cn": "盐城工业职业技术学院",
+    "uni_tier": "Vocational_College_Public",
+    "province": "江苏",
+    "cohort_year": 2025,
+    "dest_rate": 0.968,
+    "extraction_method": "campaign_ax_autosync_w3g_voc_pdf",
+    "source_url": "local_import://0001_盐城工业职业技术学院_2025_官方报告.pdf",
+    "local_archive": "gdrive:1-zyRrVW27qjTkCP4rEL0oGMlYZix2aZk/盐城工业职业技术学院_2025_465e46d7.pdf",
+    "sha256": "465e46d78aaf5407f2d8837a208f23f020ab858afd69935f1d2b5b87b2c48526",
+    "audit_evidence": "2025年度质量报告表1-5: 2025届初次落实率90.31%, 年终毕业去向落实率96.80%, 升学率7.22%, 用人单位满意91.43%",
+    "employer_satisfaction": 0.9143,
+    "further_study_rate": 0.0722
+  },
+  {
     "uni_name_cn": "盐城工学院",
     "uni_tier": "Regional_Applied_Public",
     "province": "江苏",
@@ -287596,6 +287631,18 @@
     "extraction_method": "tech_net_cn_official_pdf",
     "monthly_income_rmb": 3582.0,
     "major_match_rate": 0.5986
+  },
+  {
+    "uni_name_cn": "连云港师范高等专科学校",
+    "uni_tier": "Vocational_College_Public",
+    "province": "江苏",
+    "cohort_year": 2025,
+    "dest_rate": 0.81,
+    "extraction_method": "campaign_ax_autosync_w3g_voc_pdf",
+    "source_url": "local_import://0002_连云港师范高等专科学校_2025_官方报告.pdf",
+    "local_archive": "gdrive:1-zyRrVW27qjTkCP4rEL0oGMlYZix2aZk/连云港师范高等专科学校_2025_8ccd8fe4.pdf",
+    "sha256": "8ccd8fe45f8a1825778317ee11d7641052f84e3fc7c8064cc976d06e4d45dbb6",
+    "audit_evidence": "2025年度质量报告(连云港师范学院): 2025届毕业生初次就业去向落实率81.00%"
   },
   {
     "uni_name_cn": "连云港职业技术学院",

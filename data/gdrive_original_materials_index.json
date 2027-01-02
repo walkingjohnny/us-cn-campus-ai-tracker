@@ -1,20 +1,885 @@
 {
-  "generated_at_utc": "2027-01-02T12:34:56Z",
-  "total_panel_rows": 15193,
-  "tier1_rows": 13214,
+  "generated_at_utc": "2027-01-02T12:54:14Z",
+  "total_panel_rows": 15196,
+  "tier1_rows": 13217,
   "tier2_rows": 1979,
-  "tier1_with_sha256": 13208,
+  "tier1_with_sha256": 13211,
   "tier1_with_sha256_pct": 99.95,
   "tier1_with_source_url": 12530,
-  "tier1_archived_gdrive": 13182,
+  "tier1_archived_gdrive": 13185,
   "tier1_archived_gdrive_pct": 99.76,
-  "tier1_archived_any": 13198,
+  "tier1_archived_any": 13201,
   "tier1_archived_any_pct": 99.88,
   "drive_folders": {
     "undergrad_and_master_root": {
       "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN",
       "url": "https://drive.google.com/drive/folders/1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN",
-      "items": []
+      "items": [
+        {
+          "id": "1nZzzWhvLDHrvkSB4v9UeZ8PzG3LNPwqq",
+          "name": "00_Offline_China_IP_Dropoff",
+          "type": "folder",
+          "size": "0 B",
+          "url": "https://drive.google.com/file/d/1nZzzWhvLDHrvkSB4v9UeZ8PzG3LNPwqq/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1AdpNw1p0-_96vGwpxQT-ndV96rYIcTJ1",
+          "name": "campaign_aa_undergrad_official_pdfs_v...",
+          "type": "application/zip",
+          "size": "248.6 MB",
+          "url": "https://drive.google.com/file/d/1AdpNw1p0-_96vGwpxQT-ndV96rYIcTJ1/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "17btKXlZpmknhbSQWyf1-CdN7L7zQyqrE",
+          "name": "campaign_ab_official_html_doc_docx_sn...",
+          "type": "application/zip",
+          "size": "5.1 MB",
+          "url": "https://drive.google.com/file/d/17btKXlZpmknhbSQWyf1-CdN7L7zQyqrE/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1iTCumJ-reNaDk3J27vjyzDALwA6GH3c-",
+          "name": "campaign_ab_undergrad_official_pdfs_v...",
+          "type": "application/zip",
+          "size": "200.2 MB",
+          "url": "https://drive.google.com/file/d/1iTCumJ-reNaDk3J27vjyzDALwA6GH3c-/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1H6OeznNbsLe56udzX3IHZJEKIy0L1A-f",
+          "name": "campaign_ac_wechat_official_html_snap...",
+          "type": "application/zip",
+          "size": "25.5 MB",
+          "url": "https://drive.google.com/file/d/1H6OeznNbsLe56udzX3IHZJEKIy0L1A-f/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "11v-pDZ2gkfjbP8jnY3QfQd6_-VEBIHeJ",
+          "name": "campaign_ac_wechat_official_undergrad...",
+          "type": "application/zip",
+          "size": "23.1 MB",
+          "url": "https://drive.google.com/file/d/11v-pDZ2gkfjbP8jnY3QfQd6_-VEBIHeJ/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_",
+          "name": "campaign_ad_offline_b1_official_pdfs_...",
+          "type": "application/zip",
+          "size": "24.1 MB",
+          "url": "https://drive.google.com/file/d/1IraknfdAK5fa5hCC95fswwWA8tKA3BJ_/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1_5NCLigOvvHNnyua-IiY7Q9tgHFFMIvr",
+          "name": "campaign_ae_offline_b2_official_htmls...",
+          "type": "application/zip",
+          "size": "483.0 KB",
+          "url": "https://drive.google.com/file/d/1_5NCLigOvvHNnyua-IiY7Q9tgHFFMIvr/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1",
+          "name": "campaign_ae_offline_b2_official_pdfs_...",
+          "type": "application/zip",
+          "size": "172.2 MB",
+          "url": "https://drive.google.com/file/d/1e_NW3E1nHn6uZOGf1uekbWcGAqFH_Kg1/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1ZBNFCUFSTimSPThJdPoky65YiGtVt2Hw",
+          "name": "campaign_af_offline_b2b_official_docs...",
+          "type": "application/zip",
+          "size": "2.1 MB",
+          "url": "https://drive.google.com/file/d/1ZBNFCUFSTimSPThJdPoky65YiGtVt2Hw/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1wKqcSYXs-mSpNMLEbPf6TH9tHLqUeeI-",
+          "name": "campaign_af_offline_b2b_official_pdfs...",
+          "type": "application/zip",
+          "size": "185.0 MB",
+          "url": "https://drive.google.com/file/d/1wKqcSYXs-mSpNMLEbPf6TH9tHLqUeeI-/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "14v4ZyCRU3e09CrgzzPG20fa7DHh74EtI",
+          "name": "campaign_ai_agent_reach_ug_pdfs_vol01...",
+          "type": "application/zip",
+          "size": "13.4 MB",
+          "url": "https://drive.google.com/file/d/14v4ZyCRU3e09CrgzzPG20fa7DHh74EtI/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1Ljp6UuEuAT2pnLdSKCbm7ZxBerXnCVab",
+          "name": "campaign_aj_agent_reach_ug_files_vol0...",
+          "type": "application/zip",
+          "size": "18.1 MB",
+          "url": "https://drive.google.com/file/d/1Ljp6UuEuAT2pnLdSKCbm7ZxBerXnCVab/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1F0bcLMc6TZyDLGEQDTkeCaL04RwDYzpw",
+          "name": "campaign_ak_autosync_w1_ug_files_vol0...",
+          "type": "application/zip",
+          "size": "339.2 MB",
+          "url": "https://drive.google.com/file/d/1F0bcLMc6TZyDLGEQDTkeCaL04RwDYzpw/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1J_KrQ1bowT6Wc0sof65zSSHQBS63XrX8",
+          "name": "campaign_am_autosync_w2a_ug_files_vol...",
+          "type": "application/zip",
+          "size": "225.0 MB",
+          "url": "https://drive.google.com/file/d/1J_KrQ1bowT6Wc0sof65zSSHQBS63XrX8/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1tZ78dp_0dEQznLPZZ2SDp3G1HOvMXiBL",
+          "name": "campaign_an_autosync_w2b_ug_files_vol...",
+          "type": "application/zip",
+          "size": "87.9 MB",
+          "url": "https://drive.google.com/file/d/1tZ78dp_0dEQznLPZZ2SDp3G1HOvMXiBL/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "12u6yEuGJNcC6bbJBD7zVjq3n7UL9Lv1e",
+          "name": "campaign_ao_autosync_w2c_ug_files_vol...",
+          "type": "application/zip",
+          "size": "79.0 MB",
+          "url": "https://drive.google.com/file/d/12u6yEuGJNcC6bbJBD7zVjq3n7UL9Lv1e/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1z6ZvWtS2oAsmgL2i2q5QXszxWgrDtXtG",
+          "name": "campaign_ap_autosync_w2d_ug_files_vol...",
+          "type": "application/zip",
+          "size": "41.7 MB",
+          "url": "https://drive.google.com/file/d/1z6ZvWtS2oAsmgL2i2q5QXszxWgrDtXtG/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1C2YJY_jZKl6J9peFtDzzK3c3JQ1hi7p3",
+          "name": "campaign_aq_autosync_w2e_ug_files_vol...",
+          "type": "application/zip",
+          "size": "12.7 MB",
+          "url": "https://drive.google.com/file/d/1C2YJY_jZKl6J9peFtDzzK3c3JQ1hi7p3/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "11VPBinpHc81Y4AnN58scdROut5iGznyD",
+          "name": "campaign_g_undergrad_2024_2026_offici...",
+          "type": "application/zip",
+          "size": "443.8 MB",
+          "url": "https://drive.google.com/file/d/11VPBinpHc81Y4AnN58scdROut5iGznyD/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1tNR1CRNM6oq8hkH8EcTHO8OvBsgqP3d5",
+          "name": "campaign_g_undergrad_2024_2026_offici...",
+          "type": "application/zip",
+          "size": "13.2 MB",
+          "url": "https://drive.google.com/file/d/1tNR1CRNM6oq8hkH8EcTHO8OvBsgqP3d5/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1afBf7rWLLw9H2YSzM2d1EDjhTO7Lf3Wz",
+          "name": "campaign_h_undergrad_2018_2026_offici...",
+          "type": "application/zip",
+          "size": "449.4 MB",
+          "url": "https://drive.google.com/file/d/1afBf7rWLLw9H2YSzM2d1EDjhTO7Lf3Wz/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1CXyaSO4p7ek6SM4oGZXGW4Vl74kG8OZk",
+          "name": "campaign_h_undergrad_2018_2026_offici...",
+          "type": "application/zip",
+          "size": "291.1 MB",
+          "url": "https://drive.google.com/file/d/1CXyaSO4p7ek6SM4oGZXGW4Vl74kG8OZk/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1KYtY7cjRnfFxmyZwnp33ctpti35OfzSZ",
+          "name": "campaign_i_undergrad_2018_2026_offici...",
+          "type": "application/zip",
+          "size": "20.2 MB",
+          "url": "https://drive.google.com/file/d/1KYtY7cjRnfFxmyZwnp33ctpti35OfzSZ/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1Uw3ijkeC8XUuQmucXXH8jwVNLH9S4rFi",
+          "name": "campaign_j_undergrad_2018_2026_offici...",
+          "type": "application/zip",
+          "size": "407.4 MB",
+          "url": "https://drive.google.com/file/d/1Uw3ijkeC8XUuQmucXXH8jwVNLH9S4rFi/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1i7x9V7l6krH3DL3Pv_Tzyjnl2JL5mKCj",
+          "name": "campaign_j_undergrad_2018_2026_offici...",
+          "type": "application/zip",
+          "size": "164.9 MB",
+          "url": "https://drive.google.com/file/d/1i7x9V7l6krH3DL3Pv_Tzyjnl2JL5mKCj/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1hGM1uwkCk--OiP0pQta_fuAApvrk9Uai",
+          "name": "campaign_k_official_html_and_docx_sna...",
+          "type": "application/zip",
+          "size": "1.4 MB",
+          "url": "https://drive.google.com/file/d/1hGM1uwkCk--OiP0pQta_fuAApvrk9Uai/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "17NG0gP5fj8-bsBhxq8HfGbIGAyc5PM9-",
+          "name": "campaign_k_undergrad_2024_2026_offici...",
+          "type": "application/zip",
+          "size": "405.7 MB",
+          "url": "https://drive.google.com/file/d/17NG0gP5fj8-bsBhxq8HfGbIGAyc5PM9-/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1cCaPcP4VBKsrOBfZn-ZoEG8QwrULTn7p",
+          "name": "campaign_l_official_html_and_docx_sna...",
+          "type": "application/zip",
+          "size": "380.1 KB",
+          "url": "https://drive.google.com/file/d/1cCaPcP4VBKsrOBfZn-ZoEG8QwrULTn7p/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1BZQ07PBX4WL-BZ2mMswnygrlSpEaBKzW",
+          "name": "campaign_l_undergrad_deep_homepage_of...",
+          "type": "application/zip",
+          "size": "414.8 MB",
+          "url": "https://drive.google.com/file/d/1BZQ07PBX4WL-BZ2mMswnygrlSpEaBKzW/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1cCokQKY3K3kn6QPSguSqP8-v8yvxA984",
+          "name": "campaign_l_undergrad_deep_homepage_of...",
+          "type": "application/zip",
+          "size": "394.1 MB",
+          "url": "https://drive.google.com/file/d/1cCokQKY3K3kn6QPSguSqP8-v8yvxA984/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1JZkJSJVzRyw437MglCeB2c5Fwy-GPx9G",
+          "name": "campaign_m_official_html_and_docx_sna...",
+          "type": "application/zip",
+          "size": "15.9 MB",
+          "url": "https://drive.google.com/file/d/1JZkJSJVzRyw437MglCeB2c5Fwy-GPx9G/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1GiEk-RVT7LNZUzyYrCK__d7RvRdx3e6w",
+          "name": "campaign_m_undergrad_2018_2026_longit...",
+          "type": "application/zip",
+          "size": "433.4 MB",
+          "url": "https://drive.google.com/file/d/1GiEk-RVT7LNZUzyYrCK__d7RvRdx3e6w/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "18-sF3uhE_yM8jzRTRJQay_HTSX3GOuOt",
+          "name": "campaign_m_undergrad_2018_2026_longit...",
+          "type": "application/zip",
+          "size": "418.1 MB",
+          "url": "https://drive.google.com/file/d/18-sF3uhE_yM8jzRTRJQay_HTSX3GOuOt/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1U0EvHgoTRu3Q5J_0gtqmukwbV65u1Wz-",
+          "name": "campaign_m_undergrad_2018_2026_longit...",
+          "type": "application/zip",
+          "size": "324.4 MB",
+          "url": "https://drive.google.com/file/d/1U0EvHgoTRu3Q5J_0gtqmukwbV65u1Wz-/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "11SSReGAcEgknesp1A1GgL6JH8O4zK-Ux",
+          "name": "campaign_n_official_html_and_docx_sna...",
+          "type": "application/zip",
+          "size": "85.4 KB",
+          "url": "https://drive.google.com/file/d/11SSReGAcEgknesp1A1GgL6JH8O4zK-Ux/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1Jt3oz48W2wF3SKf0PijhfP_Y2tP0nJ_o",
+          "name": "campaign_n_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "369.5 MB",
+          "url": "https://drive.google.com/file/d/1Jt3oz48W2wF3SKf0PijhfP_Y2tP0nJ_o/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "15ymwx9rYgMg2XolWuqR18Ml0-j-371Yv",
+          "name": "campaign_o_official_html_and_docx_sna...",
+          "type": "application/zip",
+          "size": "582.4 KB",
+          "url": "https://drive.google.com/file/d/15ymwx9rYgMg2XolWuqR18Ml0-j-371Yv/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1rEODv4ReXYkAkTiJiILNATAZmWOGvYeb",
+          "name": "campaign_o_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "244.9 MB",
+          "url": "https://drive.google.com/file/d/1rEODv4ReXYkAkTiJiILNATAZmWOGvYeb/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1_dS-_5hel4nNUUEKk5xsWDT6gTSeGNnO",
+          "name": "campaign_p_official_html_and_docx_sna...",
+          "type": "application/zip",
+          "size": "573.9 KB",
+          "url": "https://drive.google.com/file/d/1_dS-_5hel4nNUUEKk5xsWDT6gTSeGNnO/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1cwE_Mft0EmFwc7oQ6-zb_3u4Ub2v2pnS",
+          "name": "campaign_p_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "407.3 MB",
+          "url": "https://drive.google.com/file/d/1cwE_Mft0EmFwc7oQ6-zb_3u4Ub2v2pnS/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1DuZzM_WpNHUcdQbm_F0rufB0TGidOUM8",
+          "name": "campaign_p_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "56.1 MB",
+          "url": "https://drive.google.com/file/d/1DuZzM_WpNHUcdQbm_F0rufB0TGidOUM8/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1T2nIlXQAcilY-RD8BvCuhJxYLioTlYPM",
+          "name": "campaign_q_official_html_doc_docx_sna...",
+          "type": "application/zip",
+          "size": "21.5 MB",
+          "url": "https://drive.google.com/file/d/1T2nIlXQAcilY-RD8BvCuhJxYLioTlYPM/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1hEZbZqAcsk0sqatW-WRm2xLvxjrhoqKt",
+          "name": "campaign_q_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "314.0 MB",
+          "url": "https://drive.google.com/file/d/1hEZbZqAcsk0sqatW-WRm2xLvxjrhoqKt/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1sq2rJ8YO5eeuw3bRdNYFkCSr9TRyMkW5",
+          "name": "campaign_r_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "188.1 MB",
+          "url": "https://drive.google.com/file/d/1sq2rJ8YO5eeuw3bRdNYFkCSr9TRyMkW5/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1HuSiXsDWW5uzPInPqLbyMZxY6phILKEO",
+          "name": "campaign_s_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "103.8 MB",
+          "url": "https://drive.google.com/file/d/1HuSiXsDWW5uzPInPqLbyMZxY6phILKEO/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1hevMTvNJxSMqJVGGZ6Xu9yx4INKj0bOH",
+          "name": "campaign_t_official_html_doc_docx_sna...",
+          "type": "application/zip",
+          "size": "851.7 KB",
+          "url": "https://drive.google.com/file/d/1hevMTvNJxSMqJVGGZ6Xu9yx4INKj0bOH/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1PSknRLAyxo5nHSs_Y0FkXdZomN4_nsBv",
+          "name": "campaign_t_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "64.4 MB",
+          "url": "https://drive.google.com/file/d/1PSknRLAyxo5nHSs_Y0FkXdZomN4_nsBv/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1-SlE-TdwjT76kuptCt7ag6YiScIWu3l1",
+          "name": "campaign_u_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "8.6 MB",
+          "url": "https://drive.google.com/file/d/1-SlE-TdwjT76kuptCt7ag6YiScIWu3l1/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1ut3j2mWy7GKVX97xE7aaHcVOxlOq4FVl",
+          "name": "campaign_v_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "198.8 MB",
+          "url": "https://drive.google.com/file/d/1ut3j2mWy7GKVX97xE7aaHcVOxlOq4FVl/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1Ps4scg10_UZpVQDe_AaOFRMqEWojjLRM",
+          "name": "campaign_w_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "69.8 MB",
+          "url": "https://drive.google.com/file/d/1Ps4scg10_UZpVQDe_AaOFRMqEWojjLRM/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1T5Tb0pYRy6KNDvI0Oi2qbu6RR2If-H9p",
+          "name": "campaign_x_official_html_doc_docx_sna...",
+          "type": "application/zip",
+          "size": "7.0 MB",
+          "url": "https://drive.google.com/file/d/1T5Tb0pYRy6KNDvI0Oi2qbu6RR2If-H9p/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1FKfxJOMLzEn5pb-p-Sk3DomAeNymzCda",
+          "name": "campaign_x_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "323.6 MB",
+          "url": "https://drive.google.com/file/d/1FKfxJOMLzEn5pb-p-Sk3DomAeNymzCda/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1NcTiDWYuRy92MyepqYGxvLLSq_Em6QdJ",
+          "name": "campaign_y_official_html_doc_docx_sna...",
+          "type": "application/zip",
+          "size": "8.4 MB",
+          "url": "https://drive.google.com/file/d/1NcTiDWYuRy92MyepqYGxvLLSq_Em6QdJ/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1gX1F7f2f_-iSY1v_L07xTIJj2Lz_4euq",
+          "name": "campaign_y_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "158.6 MB",
+          "url": "https://drive.google.com/file/d/1gX1F7f2f_-iSY1v_L07xTIJj2Lz_4euq/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "13_tJBSKgp3u5uS3kIq_MsG3urFpOcMYA",
+          "name": "campaign_z_official_html_doc_docx_sna...",
+          "type": "application/zip",
+          "size": "3.2 MB",
+          "url": "https://drive.google.com/file/d/13_tJBSKgp3u5uS3kIq_MsG3urFpOcMYA/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1XuqoK_c497DCbGWH7go9MU0z2-YwhVmL",
+          "name": "campaign_z_undergrad_official_pdfs_vo...",
+          "type": "application/zip",
+          "size": "122.6 MB",
+          "url": "https://drive.google.com/file/d/1XuqoK_c497DCbGWH7go9MU0z2-YwhVmL/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "438.9 MB",
+          "url": "https://drive.google.com/file/d/1L0UXVbVVHVuaBK9xae3qbSSF9mqq2fde/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "439.8 MB",
+          "url": "https://drive.google.com/file/d/10NA4jP1LfngryG5mnjs6-tqFg5sLpxvG/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "430.9 MB",
+          "url": "https://drive.google.com/file/d/1RJGzTKQxZRotS26ymJ_nbWmTdrolW4kJ/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "10jykhM2ejhbxaI__SHBcL7a8F_mP5FCd",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "398.6 MB",
+          "url": "https://drive.google.com/file/d/10jykhM2ejhbxaI__SHBcL7a8F_mP5FCd/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "18FItnGD2HwAXTEkpr1LIZMDUq_8MCG_G",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "439.6 MB",
+          "url": "https://drive.google.com/file/d/18FItnGD2HwAXTEkpr1LIZMDUq_8MCG_G/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1lpbGJMOG2YU4FGsONCNZkZ7qEDBAKrke",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "439.3 MB",
+          "url": "https://drive.google.com/file/d/1lpbGJMOG2YU4FGsONCNZkZ7qEDBAKrke/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1TTjlKcHoe4EvGSNha2UKaDG9sRiQL9OK",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "438.5 MB",
+          "url": "https://drive.google.com/file/d/1TTjlKcHoe4EvGSNha2UKaDG9sRiQL9OK/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1HWLnQyafrVE2hhuonVyiqPnS176xzx5K",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "438.3 MB",
+          "url": "https://drive.google.com/file/d/1HWLnQyafrVE2hhuonVyiqPnS176xzx5K/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1hYhmqvao0JeY30rjzY8zKYFlM1T-RqNs",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "430.2 MB",
+          "url": "https://drive.google.com/file/d/1hYhmqvao0JeY30rjzY8zKYFlM1T-RqNs/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1JwleurUROrKlBsm9KhQ5sB8-gyNrzH1H",
+          "name": "cn_uni_archive_official_employment_pd...",
+          "type": "application/zip",
+          "size": "38.7 MB",
+          "url": "https://drive.google.com/file/d/1JwleurUROrKlBsm9KhQ5sB8-gyNrzH1H/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP",
+          "name": "cn_uni_major_year_panel.csv",
+          "type": "text/csv",
+          "size": "35.5 MB",
+          "url": "https://drive.google.com/file/d/1OX8_kTisJlBXlkJj3aJXvN1eRfCCXIxP/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1fdPgP6pZ4sMr0P1xIXhOLhIgfw3DCPT-",
+          "name": "cn_uni_major_year_panel.csv",
+          "type": "text/csv",
+          "size": "10.2 MB",
+          "url": "https://drive.google.com/file/d/1fdPgP6pZ4sMr0P1xIXhOLhIgfw3DCPT-/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1jwyNJMEDC_eX14GHxv9CgS0FHZvMI1UJ",
+          "name": "cn_uni_major_year_panel.parquet",
+          "type": "application/octet-stream",
+          "size": "1.7 MB",
+          "url": "https://drive.google.com/file/d/1jwyNJMEDC_eX14GHxv9CgS0FHZvMI1UJ/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1qDoFybSd8RoF1p2AOuepx4BxQiOjIZV7",
+          "name": "cn_uni_major_year_panel.parquet",
+          "type": "application/octet-stream",
+          "size": "530.1 KB",
+          "url": "https://drive.google.com/file/d/1qDoFybSd8RoF1p2AOuepx4BxQiOjIZV7/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1D0UHAcbDTTLmVhueHHQi5MAf8gy0eoA-",
+          "name": "cn_uni_provenance_ledger.csv",
+          "type": "text/csv",
+          "size": "6.5 MB",
+          "url": "https://drive.google.com/file/d/1D0UHAcbDTTLmVhueHHQi5MAf8gy0eoA-/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "17e-YeoK_jgqqksb9Y0zKLatC2y6fMZx4",
+          "name": "cn_uni_provenance_ledger.csv",
+          "type": "text/csv",
+          "size": "6.5 MB",
+          "url": "https://drive.google.com/file/d/17e-YeoK_jgqqksb9Y0zKLatC2y6fMZx4/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1BoCRy92PaMNLMIsGChWRgDny6fbMLSuN",
+          "name": "cn_uni_provenance_ledger.parquet",
+          "type": "application/octet-stream",
+          "size": "1.9 MB",
+          "url": "https://drive.google.com/file/d/1BoCRy92PaMNLMIsGChWRgDny6fbMLSuN/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1AadxldCwbwwXJHMTUONBTtRBGh8fEc8n",
+          "name": "cn_uni_provenance_ledger.parquet",
+          "type": "application/octet-stream",
+          "size": "1.9 MB",
+          "url": "https://drive.google.com/file/d/1AadxldCwbwwXJHMTUONBTtRBGh8fEc8n/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1TJ00FjLlCgr49gM3ZIlIzczShfeZDy0I",
+          "name": "Elite_Emp_Quality_2019_2025_eol_8pdfs...",
+          "type": "application/zip",
+          "size": "115.5 MB",
+          "url": "https://drive.google.com/file/d/1TJ00FjLlCgr49gM3ZIlIzczShfeZDy0I/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1ZUGB5Ni9Izqh77Tv7cYU1gcNyY5Kr5yg",
+          "name": "gdrive_original_materials_index.json",
+          "type": "application/json",
+          "size": "34.8 KB",
+          "url": "https://drive.google.com/file/d/1ZUGB5Ni9Izqh77Tv7cYU1gcNyY5Kr5yg/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
+          "name": "gdrive_original_materials_index.json",
+          "type": "application/json",
+          "size": "70.2 KB",
+          "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1kqux9WCd1tahKWPEgufi82XHGrC635g6",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "439.9 MB",
+          "url": "https://drive.google.com/file/d/1kqux9WCd1tahKWPEgufi82XHGrC635g6/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "19bUtQDTYEotYYu29q7AIPSGZxm4pYod_",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "429.7 MB",
+          "url": "https://drive.google.com/file/d/19bUtQDTYEotYYu29q7AIPSGZxm4pYod_/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "18xj5CSfVJ19ZP374gjoQOUBjIXAfdzfr",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "437.2 MB",
+          "url": "https://drive.google.com/file/d/18xj5CSfVJ19ZP374gjoQOUBjIXAfdzfr/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1NS3i73BzY7b5aI_pXBphZNv_-_wYa1fw",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "439.7 MB",
+          "url": "https://drive.google.com/file/d/1NS3i73BzY7b5aI_pXBphZNv_-_wYa1fw/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1actLrNFun5dxIW9Q8WjWT9jE4M_UHSQH",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "429.9 MB",
+          "url": "https://drive.google.com/file/d/1actLrNFun5dxIW9Q8WjWT9jE4M_UHSQH/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1Ay-Y7qqa_uzqhG5Y2B1LrmYg93Y91N-V",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "425.0 MB",
+          "url": "https://drive.google.com/file/d/1Ay-Y7qqa_uzqhG5Y2B1LrmYg93Y91N-V/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1DkHOTmNM7f8IIq1jz0D0G8yjwSV993Uf",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "438.2 MB",
+          "url": "https://drive.google.com/file/d/1DkHOTmNM7f8IIq1jz0D0G8yjwSV993Uf/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1ARBt1YYzJijg3MFmHIlqln_t5p_cccig",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "439.2 MB",
+          "url": "https://drive.google.com/file/d/1ARBt1YYzJijg3MFmHIlqln_t5p_cccig/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1RzrCmlGdKAmAEBGKolzIeyIKLCOnndS_",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "439.6 MB",
+          "url": "https://drive.google.com/file/d/1RzrCmlGdKAmAEBGKolzIeyIKLCOnndS_/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1-26mXAWTAogw76ZakSJhGDst0oN7Gjdy",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "436.3 MB",
+          "url": "https://drive.google.com/file/d/1-26mXAWTAogw76ZakSJhGDst0oN7Gjdy/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1CnIGavfxJCZyuIknKLMzsJfeOu96qFhb",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "436.8 MB",
+          "url": "https://drive.google.com/file/d/1CnIGavfxJCZyuIknKLMzsJfeOu96qFhb/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1oeREkrVVXvquaaeag7t7uEd0oSFdxe06",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "438.3 MB",
+          "url": "https://drive.google.com/file/d/1oeREkrVVXvquaaeag7t7uEd0oSFdxe06/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1SV6XL-hxYZJ2zRAzeRXwn8mHMArpgPue",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "430.8 MB",
+          "url": "https://drive.google.com/file/d/1SV6XL-hxYZJ2zRAzeRXwn8mHMArpgPue/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "181UJR1RlLwjZsD2tcHQjNXFti7BG0O-V",
+          "name": "jiuye_net_2018_2023_official_employme...",
+          "type": "application/zip",
+          "size": "95.2 MB",
+          "url": "https://drive.google.com/file/d/181UJR1RlLwjZsD2tcHQjNXFti7BG0O-V/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1Fyc_Fa9m8YLqS_b2EpFrvzUBXQN_OFHc",
+          "name": "official_edu_html_and_docx_snapshots_...",
+          "type": "application/zip",
+          "size": "108.5 MB",
+          "url": "https://drive.google.com/file/d/1Fyc_Fa9m8YLqS_b2EpFrvzUBXQN_OFHc/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "192Th2-whgjS-Dz1TgEoIIyLOzGDhZa0C",
+          "name": "undergrad_quality_all_2018_2025.csv",
+          "type": "text/csv",
+          "size": "774.7 KB",
+          "url": "https://drive.google.com/file/d/192Th2-whgjS-Dz1TgEoIIyLOzGDhZa0C/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1xle9TbW451m_0kBO0umlUbzylrUSzA0f",
+          "name": "undergrad_quality_all_2018_2025.parquet",
+          "type": "application/octet-stream",
+          "size": "295.0 KB",
+          "url": "https://drive.google.com/file/d/1xle9TbW451m_0kBO0umlUbzylrUSzA0f/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1GxlzyTiwMrFlZESdCX_tJ_6X_eTvkPSe",
+          "name": "Undergrad_Quality_CampaignF_2018_2026...",
+          "type": "application/zip",
+          "size": "417.0 MB",
+          "url": "https://drive.google.com/file/d/1GxlzyTiwMrFlZESdCX_tJ_6X_eTvkPSe/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1kB7Pagu3GNoqQ_gr3HB1g309fg2esbGH",
+          "name": "Undergrad_Quality_CampaignF_2018_2026...",
+          "type": "application/zip",
+          "size": "288.4 MB",
+          "url": "https://drive.google.com/file/d/1kB7Pagu3GNoqQ_gr3HB1g309fg2esbGH/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1xJLQgY97uE9JOURDtya-XF6nZNClSbX6",
+          "name": "undergrad_quality_elite_2018_2025.csv",
+          "type": "text/csv",
+          "size": "119.4 KB",
+          "url": "https://drive.google.com/file/d/1xJLQgY97uE9JOURDtya-XF6nZNClSbX6/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1UtDEDbh_tbYHrS7SdQVGjxdUtxTTqqGb",
+          "name": "undergrad_quality_elite_2018_2025.par...",
+          "type": "application/octet-stream",
+          "size": "64.2 KB",
+          "url": "https://drive.google.com/file/d/1UtDEDbh_tbYHrS7SdQVGjxdUtxTTqqGb/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1H-0xUgic3Kne2KAYlEK5F0sgQIbvYzZ1",
+          "name": "Undergrad_Quality_elite_2018_2025_par...",
+          "type": "application/zip",
+          "size": "431.0 MB",
+          "url": "https://drive.google.com/file/d/1H-0xUgic3Kne2KAYlEK5F0sgQIbvYzZ1/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "11F_cFOtRq_LfNz0sz4g4hx1DINnUVBxx",
+          "name": "Undergrad_Quality_elite_2018_2025_par...",
+          "type": "application/zip",
+          "size": "113.9 MB",
+          "url": "https://drive.google.com/file/d/11F_cFOtRq_LfNz0sz4g4hx1DINnUVBxx/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "11todNbrlRDX-DjGiyvikQzt_aiGv3yRg",
+          "name": "undergrad_quality_regular_2018_2025.csv",
+          "type": "text/csv",
+          "size": "653.2 KB",
+          "url": "https://drive.google.com/file/d/11todNbrlRDX-DjGiyvikQzt_aiGv3yRg/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1qLDNmBkCOLKpXC4mlTwN8xrT9-FBGkAc",
+          "name": "undergrad_quality_regular_2018_2025.p...",
+          "type": "application/octet-stream",
+          "size": "247.0 KB",
+          "url": "https://drive.google.com/file/d/1qLDNmBkCOLKpXC4mlTwN8xrT9-FBGkAc/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1ZbEXkXnBjoBCFzcJv95YX_M-OXS3xKU5",
+          "name": "Undergrad_Quality_regular_2018_2025_p...",
+          "type": "application/zip",
+          "size": "449.2 MB",
+          "url": "https://drive.google.com/file/d/1ZbEXkXnBjoBCFzcJv95YX_M-OXS3xKU5/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1ZfstH0FSmcMwEdEQyH1AZ7jwKBk_LT6E",
+          "name": "Undergrad_Quality_regular_2018_2025_p...",
+          "type": "application/zip",
+          "size": "449.3 MB",
+          "url": "https://drive.google.com/file/d/1ZfstH0FSmcMwEdEQyH1AZ7jwKBk_LT6E/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1Y7WYPuZy3rFWL3mt7xFTlpxgVK4gzX6H",
+          "name": "Undergrad_Quality_regular_2018_2025_p...",
+          "type": "application/zip",
+          "size": "445.4 MB",
+          "url": "https://drive.google.com/file/d/1Y7WYPuZy3rFWL3mt7xFTlpxgVK4gzX6H/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1YQOzUnDFs0aFE-i5CvjygnGyDuY0NQK2",
+          "name": "Undergrad_Quality_regular_2018_2025_p...",
+          "type": "application/zip",
+          "size": "446.7 MB",
+          "url": "https://drive.google.com/file/d/1YQOzUnDFs0aFE-i5CvjygnGyDuY0NQK2/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "13BV0LAXglD3Ht3O7mbevu5KFT-VyFKsS",
+          "name": "Undergrad_Quality_regular_2018_2025_p...",
+          "type": "application/zip",
+          "size": "93.5 MB",
+          "url": "https://drive.google.com/file/d/13BV0LAXglD3Ht3O7mbevu5KFT-VyFKsS/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        }
+      ]
     },
     "vocational_2024": {
       "folder_id": "1qZ2xbSjvdQfpSw51AXmevyplcGMV9yDe",
@@ -467,6 +1332,14 @@
           "folder_id": "1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy"
         },
         {
+          "id": "1-zyRrVW27qjTkCP4rEL0oGMlYZix2aZk",
+          "name": "campaign_ax_autosync_w3g_voc_2025_fil...",
+          "type": "application/zip",
+          "size": "32.5 MB",
+          "url": "https://drive.google.com/file/d/1-zyRrVW27qjTkCP4rEL0oGMlYZix2aZk/view",
+          "folder_id": "1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy"
+        },
+        {
           "id": "13zSkbnYasxkHei8VhIiaxMUMm9-ZIkFN",
           "name": "campaign_g_vocational_2025_official_p...",
           "type": "application/zip",
@@ -814,6 +1687,14 @@
           "type": "application/zip",
           "size": "44.1 MB",
           "url": "https://drive.google.com/file/d/15lOkES8SDoEtnZx3zY4q9t4_CfrJVWHM/view",
+          "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
+        },
+        {
+          "id": "1qG_noosFtyytdloquqW3XvGX3a6saXXa",
+          "name": "campaign_ax_autosync_w3g_voc_hist_fil...",
+          "type": "application/zip",
+          "size": "1001.2 KB",
+          "url": "https://drive.google.com/file/d/1qG_noosFtyytdloquqW3XvGX3a6saXXa/view",
           "folder_id": "1kWNQ9iwX7WHLUgwOQ97BPscENkEYPVyU"
         },
         {
