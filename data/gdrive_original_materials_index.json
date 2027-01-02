@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2027-01-02T10:47:02Z",
-  "total_panel_rows": 15170,
-  "tier1_rows": 13178,
-  "tier2_rows": 1992,
-  "tier1_with_sha256": 13172,
+  "generated_at_utc": "2027-01-02T11:02:24Z",
+  "total_panel_rows": 15182,
+  "tier1_rows": 13195,
+  "tier2_rows": 1987,
+  "tier1_with_sha256": 13189,
   "tier1_with_sha256_pct": 99.95,
   "tier1_with_source_url": 12530,
-  "tier1_archived_gdrive": 13146,
+  "tier1_archived_gdrive": 13163,
   "tier1_archived_gdrive_pct": 99.76,
-  "tier1_archived_any": 13162,
+  "tier1_archived_any": 13179,
   "tier1_archived_any_pct": 99.88,
   "drive_folders": {
     "undergrad_and_master_root": {
@@ -611,7 +611,7 @@
           "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
           "name": "gdrive_original_materials_index.json",
           "type": "application/json",
-          "size": "66.8 KB",
+          "size": "68.2 KB",
           "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
@@ -950,6 +950,14 @@
           "folder_id": "1qZ2xbSjvdQfpSw51AXmevyplcGMV9yDe"
         },
         {
+          "id": "1IujnIv1xhW2h7bmez0l6JQSy5IErpRW_",
+          "name": "campaign_at_autosync_w3c_voc_2024_fil...",
+          "type": "application/zip",
+          "size": "132.4 MB",
+          "url": "https://drive.google.com/file/d/1IujnIv1xhW2h7bmez0l6JQSy5IErpRW_/view",
+          "folder_id": "1qZ2xbSjvdQfpSw51AXmevyplcGMV9yDe"
+        },
+        {
           "id": "1Jh1KqFiBZ-xCiRUFQsfQzQ3PQp9JMzfJ",
           "name": "campaign_g_vocational_2024_official_p...",
           "type": "application/zip",
@@ -1241,6 +1249,14 @@
           "type": "application/zip",
           "size": "88.4 MB",
           "url": "https://drive.google.com/file/d/1o5WwHW1bPLQ8CqMwKRNNaket-a8wJ-FN/view",
+          "folder_id": "1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy"
+        },
+        {
+          "id": "1polxgT0eJEPIdupuIKXn3N93zGzQ4zS-",
+          "name": "campaign_at_autosync_w3c_voc_2025_fil...",
+          "type": "application/zip",
+          "size": "43.4 MB",
+          "url": "https://drive.google.com/file/d/1polxgT0eJEPIdupuIKXn3N93zGzQ4zS-/view",
           "folder_id": "1nEW8JbMHAk3Jg-9FMF3-cdAioO5g3bMy"
         },
         {

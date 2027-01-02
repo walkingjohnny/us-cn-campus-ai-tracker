@@ -13,7 +13,7 @@
   },
   "batch3_vocational": {
     "file": "queues/batch3_vocational_zerot1_and_2024_2025.csv",
-    "total_schools": 999,
+    "total_schools": 988,
     "zero_t1_schools": 35
   }
 }
