@@ -1,14 +1,14 @@
 {
-  "generated_at_utc": "2027-01-02T06:20:58Z",
-  "total_panel_rows": 15089,
-  "tier1_rows": 13088,
-  "tier2_rows": 2001,
-  "tier1_with_sha256": 13082,
+  "generated_at_utc": "2027-01-02T06:58:56Z",
+  "total_panel_rows": 15095,
+  "tier1_rows": 13099,
+  "tier2_rows": 1996,
+  "tier1_with_sha256": 13093,
   "tier1_with_sha256_pct": 99.95,
   "tier1_with_source_url": 12530,
-  "tier1_archived_gdrive": 13056,
+  "tier1_archived_gdrive": 13067,
   "tier1_archived_gdrive_pct": 99.76,
-  "tier1_archived_any": 13072,
+  "tier1_archived_any": 13083,
   "tier1_archived_any_pct": 99.88,
   "drive_folders": {
     "undergrad_and_master_root": {
@@ -149,6 +149,14 @@
           "type": "application/zip",
           "size": "79.0 MB",
           "url": "https://drive.google.com/file/d/12u6yEuGJNcC6bbJBD7zVjq3n7UL9Lv1e/view",
+          "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
+        },
+        {
+          "id": "1z6ZvWtS2oAsmgL2i2q5QXszxWgrDtXtG",
+          "name": "campaign_ap_autosync_w2d_ug_files_vol...",
+          "type": "application/zip",
+          "size": "41.7 MB",
+          "url": "https://drive.google.com/file/d/1z6ZvWtS2oAsmgL2i2q5QXszxWgrDtXtG/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
         {
@@ -595,7 +603,7 @@
           "id": "1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8",
           "name": "gdrive_original_materials_index.json",
           "type": "application/json",
-          "size": "65.8 KB",
+          "size": "66.1 KB",
           "url": "https://drive.google.com/file/d/1-CGS9lCbWTM_v82zQKMlnPPP5strpj-8/view",
           "folder_id": "1jbm1pTAS46uQtP85yKvybcj6PD1jiLlN"
         },
